@@ -10,55 +10,32 @@ interface Kline {
   close: number;
 }
 
-interface Trade {
+interface BackendTrade {
   id: string;
-  side: "LONG" | "SHORT";
+  side: "BUY" | "SELL";
   entryPrice: number;
-  entryTime: number; // UTC timestamp in milliseconds
   exitPrice?: number;
   pnl?: number;
   status: "OPEN" | "CLOSED";
-}
-
-interface KlineSsePayload {
-  openTime: number;
-  open: string;
-  high: string;
-  low: string;
-  close: string;
-}
-
-interface SseEvent {
-  type: "kline.updated" | "fsm.event" | string;
-  payload: SsePayload;
-}
-
-// --- Composable Function ---
-
-// /Users/manuelmeneses/dev/binance-bot/binance-front/src/logic/useBacktesting.ts
-
-// --- Type Definitions ---
-
-interface Kline {
-  time: number; // UTC timestamp in seconds
-  open: number;
-  high: number;
-  low: number;
-  close: number;
+  timestamp?: number; // The authoritative time of the event from the backend
 }
 
 interface Trade {
   id: string;
   side: "LONG" | "SHORT";
   entryPrice: number;
-  entryTime: number; // UTC timestamp in milliseconds
+  entryTime: number; // For a new trade, this is the sync timestamp.
   exitPrice?: number;
+  exitTime?: number; // For a closed trade, this is the sync timestamp.
   pnl?: number;
   status: "OPEN" | "CLOSED";
+  // The timestamp of the event that needs to be synced with a kline.
+  syncTime: number; 
 }
 
 interface FsmEventPayload {
-  trade: Trade;
+  trade: BackendTrade;
+  type: string;
   [key: string]: any;
 }
 
@@ -70,18 +47,13 @@ interface KlineSsePayload {
   close: string;
 }
 
-type SsePayload = KlineSsePayload | FsmEventPayload | { [key: string]: any };
-
-interface SseEvent {
-  type: "kline.updated" | "fsm.event" | string;
-  payload: SsePayload;
-}
-
 // --- Composable Function ---
 
 export function createBacktesting() {
   const klineQueue: Kline[] = [];
-  const tradeQueue: Trade[] = [];
+  // A single, unified queue for ALL trade-related events.
+  const tradeEventsQueue: Trade[] = [];
+
   let playbackInterval: number = 200;
   let intervalId: number | null = null;
   let isPlaying: boolean = false;
@@ -91,27 +63,43 @@ export function createBacktesting() {
     document.dispatchEvent(new CustomEvent(eventName, { detail }));
   }
 
-  function handleTradeUpdate(trade: Trade, isNew: boolean) {
-    // Only dispatch to the chart marker when the trade is new
-    if (isNew) {
-      dispatch("trade-update", trade);
-    }
-    // Always dispatch to the positions table
-    dispatch("positions-update", trade);
-  }
-
+  /**
+   * The main playback loop. It is the ONLY function that sends data to the UI,
+   * ensuring perfect synchronization between klines and trades.
+   */
   function tick() {
     if (klineQueue.length === 0) return;
 
+    // 1. Always process one kline first. This sets the "current time" for the UI.
     const kline = klineQueue.shift()!;
     dispatch("kline-update", kline);
 
-    // Note: The logic to sync trades with klines via a queue has been removed
-    // as we are now handling trades as soon as they arrive for simplicity.
+    // 2. Check the unified queue for any event that matches the kline we just drew.
+    let i = tradeEventsQueue.length;
+    while (i--) {
+      const tradeEvent = tradeEventsQueue[i];
+      
+      // Compare the event's authoritative sync time with the kline's time.
+      if (tradeEvent.syncTime / 1000 === kline.time) {
+        // Match found! Process this event now.
+        if (tradeEvent.status === "OPEN") {
+          // It's a new trade. Create the marker and the table row.
+          dispatch("trade-update", tradeEvent);
+          dispatch("positions-update", tradeEvent);
+        } else {
+          // It's an update to an existing trade (e.g., 'CLOSED').
+          // Just update the positions table.
+          dispatch("positions-update", tradeEvent);
+        }
+        
+        // The event has been processed, remove it from the queue.
+        tradeEventsQueue.splice(i, 1);
+      }
+    }
   }
 
   function startPlayback() {
-    if (isPlaying) return; // Already playing
+    if (isPlaying) return;
     if (intervalId) clearInterval(intervalId);
     intervalId = window.setInterval(tick, playbackInterval);
     isPlaying = true;
@@ -137,48 +125,58 @@ export function createBacktesting() {
 
     eventSource.onopen = () => {
       klineQueue.length = 0;
+      tradeEventsQueue.length = 0; // Clear the unified queue
       if (onOpen) onOpen();
-    };
-
-    eventSource.onmessage = (event: MessageEvent) => {
-      try {
-        if (!isPlaying && !intervalId) {
-          startPlayback();
-        }
-
-        const eventData: SseEvent = JSON.parse(event.data);
-
-        if (eventData.type === "kline.updated") {
-          const klinePayload = eventData.payload as KlineSsePayload;
-          klineQueue.push({
-            time: klinePayload.openTime / 1000,
-            open: parseFloat(klinePayload.open),
-            high: parseFloat(klinePayload.high),
-            low: parseFloat(klinePayload.low),
-            close: parseFloat(klinePayload.close),
-          });
-          return;
-        }
-
-        if (eventData.type === "fsm.event") {
-          const payload = eventData.payload as FsmEventPayload;
-          const trade = payload.trade;
-
-          if (trade) {
-            const isNewTrade = payload.type === "ORDER_FILLED";
-            const tradeForUi = {
-              ...trade,
-              side: trade.side === "BUY" ? "LONG" : "SHORT",
-              entryTime: trade.timestamp,
-            };
-            handleTradeUpdate(tradeForUi, isNewTrade);
-          }
-          return;
-        }
-      } catch (error) {
-        console.error("Failed to parse or process SSE event:", error);
+      if (!isPlaying && !intervalId) {
+        startPlayback();
       }
     };
+
+    // Listener for klines: Just add them to the kline queue.
+    eventSource.addEventListener("kline.updated", (event: MessageEvent) => {
+      try {
+        const klinePayload = JSON.parse(event.data) as KlineSsePayload;
+        klineQueue.push({
+          time: klinePayload.openTime / 1000,
+          open: parseFloat(klinePayload.open),
+          high: parseFloat(klinePayload.high),
+          low: parseFloat(klinePayload.low),
+          close: parseFloat(klinePayload.close),
+        });
+      } catch (error) {
+        console.error("Failed to parse kline.updated event:", error);
+      }
+    });
+
+    // Listener for ALL trade events: Just parse and queue them. No logic, no dispatching.
+    eventSource.addEventListener("fsm.event", (event: MessageEvent) => {
+      try {
+        const data = JSON.parse(event.data) as FsmEventPayload;
+        const backendTrade = data.payload.trade;
+
+        if (backendTrade) {
+          const syncTimestamp = backendTrade.timestamp || Date.now();
+          
+          const tradeForUi: Trade = {
+            id: backendTrade.id,
+            side: backendTrade.side === "BUY" ? "LONG" : "SHORT",
+            entryPrice: backendTrade.entryPrice,
+            entryTime: backendTrade.status === 'OPEN' ? syncTimestamp : 0, // Set later if needed
+            exitPrice: backendTrade.exitPrice,
+            exitTime: backendTrade.status === 'CLOSED' ? syncTimestamp : undefined,
+            pnl: backendTrade.pnl,
+            status: backendTrade.status,
+            syncTime: syncTimestamp,
+          };
+          
+          // Simply add the fully-formed event to the queue. 
+          // The tick() function will handle all display logic.
+          tradeEventsQueue.push(tradeForUi);
+        }
+      } catch (error) {
+        console.error("Failed to parse fsm.event event:", error);
+      }
+    });
 
     eventSource.onerror = (err) => {
       console.error("EventSource failed:", err);
@@ -200,7 +198,6 @@ export function createBacktesting() {
       playbackInterval = speed;
       dispatch("speed-change", { speed });
       if (isPlaying) {
-        // Restart with new speed
         if (intervalId) clearInterval(intervalId);
         intervalId = window.setInterval(tick, playbackInterval);
       }
