@@ -12,6 +12,7 @@
     "@tailwindcss/vite": "4.1.11",
     "astro": "^5.12.3",
     "lightweight-charts": "^5.0.8",
-    "tailwindcss": "4.1.11"
+    "tailwindcss": "4.1.11",
+    "technicalindicators": "3.1.0"
   }
 }

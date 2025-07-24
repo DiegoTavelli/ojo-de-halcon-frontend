@@ -14,6 +14,12 @@ import TradingChart from '../components/TradingChart.astro';
         </button>
       </div>
       
+      <div id="indicator-controls" class="flex items-center gap-2">
+        <button id="toggle-ema-btn" class="px-3 py-1.5 text-xs font-medium text-white bg-gray-700 rounded-md hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-indigo-500 transition-all">EMA</button>
+        <button id="toggle-rsi-btn" class="px-3 py-1.5 text-xs font-medium text-white bg-gray-700 rounded-md hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-indigo-500 transition-all">RSI</button>
+        <button id="toggle-macd-btn" class="px-3 py-1.5 text-xs font-medium text-white bg-gray-700 rounded-md hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-indigo-500 transition-all">MACD</button>
+      </div>
+
       <div id="controls-container" class="flex items-center gap-4 text-white">
         <button id="play-pause-btn" class="w-9 h-9 flex items-center justify-center rounded-full bg-gray-700 hover:bg-gray-600 transition-colors focus:outline-none focus:ring-2 focus:ring-purple-500">
           <svg id="pause-icon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6" /></svg>
@@ -73,6 +79,26 @@ import TradingChart from '../components/TradingChart.astro';
     const speedValue = document.getElementById("speed-value");
 
     const backtesting = createBacktesting();
+
+    // --- Indicator Toggles ---
+    const indicatorButtons = {
+      ema: document.getElementById('toggle-ema-btn'),
+      rsi: document.getElementById('toggle-rsi-btn'),
+      macd: document.getElementById('toggle-macd-btn'),
+    };
+
+    Object.entries(indicatorButtons).forEach(([indicator, button]) => {
+      if (button) {
+        button.addEventListener('click', () => {
+          const isActive = button.classList.toggle('bg-indigo-600');
+          button.classList.toggle('bg-gray-700', !isActive);
+          
+          document.dispatchEvent(new CustomEvent('toggle-indicator', {
+            detail: { indicator, visible: isActive }
+          }));
+        });
+      }
+    });
 
     // --- Initialize Connection on Page Load ---
     startBtn.disabled = true;
