@@ -12,32 +12,24 @@ interface Kline {
 
 interface Trade {
   id: string;
-  side: 'LONG' | 'SHORT';
+  side: "LONG" | "SHORT";
   entryPrice: number;
   entryTime: number; // UTC timestamp in milliseconds
   exitPrice?: number;
   pnl?: number;
-  status: 'OPEN' | 'CLOSED';
-}
-
-interface FsmEventPayload {
-  trade: Trade;
-  // Other potential properties from the FSM event
-  [key: string]: any;
+  status: "OPEN" | "CLOSED";
 }
 
 interface KlineSsePayload {
-    openTime: number;
-    open: string;
-    high: string;
-    low: string;
-    close: string;
+  openTime: number;
+  open: string;
+  high: string;
+  low: string;
+  close: string;
 }
 
-type SsePayload = KlineSsePayload | FsmEventPayload | { [key: string]: any };
-
 interface SseEvent {
-  type: 'kline.updated' | 'fsm.event' | string;
+  type: "kline.updated" | "fsm.event" | string;
   payload: SsePayload;
 }
 
@@ -57,12 +49,12 @@ interface Kline {
 
 interface Trade {
   id: string;
-  side: 'LONG' | 'SHORT';
+  side: "LONG" | "SHORT";
   entryPrice: number;
   entryTime: number; // UTC timestamp in milliseconds
   exitPrice?: number;
   pnl?: number;
-  status: 'OPEN' | 'CLOSED';
+  status: "OPEN" | "CLOSED";
 }
 
 interface FsmEventPayload {
@@ -71,17 +63,17 @@ interface FsmEventPayload {
 }
 
 interface KlineSsePayload {
-    openTime: number;
-    open: string;
-    high: string;
-    low: string;
-    close: string;
+  openTime: number;
+  open: string;
+  high: string;
+  low: string;
+  close: string;
 }
 
 type SsePayload = KlineSsePayload | FsmEventPayload | { [key: string]: any };
 
 interface SseEvent {
-  type: 'kline.updated' | 'fsm.event' | string;
+  type: "kline.updated" | "fsm.event" | string;
   payload: SsePayload;
 }
 
@@ -99,23 +91,23 @@ export function createBacktesting() {
     document.dispatchEvent(new CustomEvent(eventName, { detail }));
   }
 
-  function handleTradeUpdate(trade: Trade) {
-    dispatch('trade-update', trade);
-    dispatch('positions-update', trade);
+  function handleTradeUpdate(trade: Trade, isNew: boolean) {
+    // Only dispatch to the chart marker when the trade is new
+    if (isNew) {
+      dispatch("trade-update", trade);
+    }
+    // Always dispatch to the positions table
+    dispatch("positions-update", trade);
   }
 
   function tick() {
     if (klineQueue.length === 0) return;
 
     const kline = klineQueue.shift()!;
-    const candleTime = kline.time * 1000;
+    dispatch("kline-update", kline);
 
-    dispatch('kline-update', kline);
-
-    while (tradeQueue.length > 0 && tradeQueue[0].entryTime === candleTime) {
-      const trade = tradeQueue.shift()!;
-      handleTradeUpdate(trade);
-    }
+    // Note: The logic to sync trades with klines via a queue has been removed
+    // as we are now handling trades as soon as they arrive for simplicity.
   }
 
   function startPlayback() {
@@ -123,7 +115,7 @@ export function createBacktesting() {
     if (intervalId) clearInterval(intervalId);
     intervalId = window.setInterval(tick, playbackInterval);
     isPlaying = true;
-    dispatch('playback-state-change', { isPlaying });
+    dispatch("playback-state-change", { isPlaying });
   }
 
   function pausePlayback() {
@@ -131,31 +123,31 @@ export function createBacktesting() {
     if (intervalId) clearInterval(intervalId);
     intervalId = null;
     isPlaying = false;
-    dispatch('playback-state-change', { isPlaying });
+    dispatch("playback-state-change", { isPlaying });
   }
 
   function connect(onOpen: () => void) {
     if (eventSource) {
       eventSource.close();
     }
-    
-    eventSource = new EventSource("http://localhost:3000/api/backtesting/events");
+
+    eventSource = new EventSource(
+      "http://localhost:3000/api/backtesting/events"
+    );
 
     eventSource.onopen = () => {
       klineQueue.length = 0;
-      tradeQueue.length = 0;
       if (onOpen) onOpen();
     };
 
     eventSource.onmessage = (event: MessageEvent) => {
       try {
-        // Start playback on the very first message received
         if (!isPlaying && !intervalId) {
           startPlayback();
         }
 
         const eventData: SseEvent = JSON.parse(event.data);
-        
+
         if (eventData.type === "kline.updated") {
           const klinePayload = eventData.payload as KlineSsePayload;
           klineQueue.push({
@@ -165,8 +157,23 @@ export function createBacktesting() {
             low: parseFloat(klinePayload.low),
             close: parseFloat(klinePayload.close),
           });
-        } else if (eventData.type === "fsm.event" && (eventData.payload as FsmEventPayload).trade) {
-          tradeQueue.push((eventData.payload as FsmEventPayload).trade);
+          return;
+        }
+
+        if (eventData.type === "fsm.event") {
+          const payload = eventData.payload as FsmEventPayload;
+          const trade = payload.trade;
+
+          if (trade) {
+            const isNewTrade = payload.type === "ORDER_FILLED";
+            const tradeForUi = {
+              ...trade,
+              side: trade.side === "BUY" ? "LONG" : "SHORT",
+              entryTime: trade.timestamp,
+            };
+            handleTradeUpdate(tradeForUi, isNewTrade);
+          }
+          return;
         }
       } catch (error) {
         console.error("Failed to parse or process SSE event:", error);
@@ -191,7 +198,7 @@ export function createBacktesting() {
     },
     changeSpeed: (speed: number) => {
       playbackInterval = speed;
-      dispatch('speed-change', { speed });
+      dispatch("speed-change", { speed });
       if (isPlaying) {
         // Restart with new speed
         if (intervalId) clearInterval(intervalId);
@@ -200,4 +207,3 @@ export function createBacktesting() {
     },
   };
 }
-

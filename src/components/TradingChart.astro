@@ -57,7 +57,8 @@
       }
     );
 
-    let markers = [];
+    // Create a series markers primitive
+    const seriesMarkers = LightweightCharts.createSeriesMarkers(candlestickSeries);
 
     // Listen for kline updates from the parent page
     document.addEventListener('kline-update', (e) => {
@@ -68,17 +69,21 @@
     // Listen for trade updates to draw markers
     document.addEventListener('trade-update', (e) => {
       const trade = (e as CustomEvent).detail;
-      
-      const newMarker = {
-        time: trade.entryTime / 1000,
+
+      const newMarker: LightweightCharts.SeriesMarker<LightweightCharts.Time> = {
+        time: (trade.entryTime / 1000) as LightweightCharts.UTCTimestamp,
         position: trade.side === 'LONG' ? 'belowBar' : 'aboveBar',
         color: trade.side === 'LONG' ? '#26a69a' : '#ef5350',
         shape: trade.side === 'LONG' ? 'arrowUp' : 'arrowDown',
-        text: trade.side === 'LONG' ? `Buy @ ${trade.entryPrice}` : `Sell @ ${trade.entryPrice}`,
+        text:
+          trade.side === 'LONG'
+            ? `Buy @ ${trade.entryPrice}`
+            : `Sell @ ${trade.entryPrice}`,
       };
-      
-      markers.push(newMarker);
-      candlestickSeries.setMarkers(markers);
+
+      // Get the current markers and add the new one
+      const currentMarkers = seriesMarkers.markers();
+      seriesMarkers.setMarkers([...currentMarkers, newMarker]);
     });
 
     // Use ResizeObserver for robust resizing.
