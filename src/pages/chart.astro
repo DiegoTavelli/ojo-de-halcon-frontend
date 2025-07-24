@@ -1,0 +1,180 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TradingChart from '../components/TradingChart.astro';
+---
+
+<Layout>
+  <main class="flex flex-col h-screen bg-gray-900 text-gray-200">
+    <!-- Header / Toolbar -->
+    <header class="flex-shrink-0 bg-gray-800 border-b border-gray-700 p-2 flex items-center justify-between shadow-md z-20">
+      <div class="flex items-center gap-4">
+        <h1 class="text-xl font-bold text-white px-2">Simulador</h1>
+        <button id="start-backtest-btn" class="px-6 py-2 text-sm font-bold text-white rounded-md bg-gradient-to-r from-purple-600 to-blue-500 hover:from-purple-700 hover:to-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-purple-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 ease-in-out transform hover:scale-105">
+          Iniciar
+        </button>
+      </div>
+      
+      <div id="controls-container" class="flex items-center gap-4 text-white">
+        <button id="play-pause-btn" class="w-9 h-9 flex items-center justify-center rounded-full bg-gray-700 hover:bg-gray-600 transition-colors focus:outline-none focus:ring-2 focus:ring-purple-500">
+          <svg id="pause-icon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6" /></svg>
+          <svg id="play-icon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /></svg>
+        </button>
+        <div class="flex items-center space-x-2">
+          <label for="speed-slider" class="text-sm font-medium">Velocidad</label>
+          <input type="range" id="speed-slider" min="1" max="500" value="200" class="w-32 h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer" style="direction: rtl;">
+          <span id="speed-value" class="text-sm w-14 text-center">200 ms</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <div class="flex-grow flex gap-6 p-4 overflow-hidden">
+      <!-- Left Column: Chart -->
+      <div class="w-3/4 flex">
+        <TradingChart />
+      </div>
+
+      <!-- Right Column: Positions Table -->
+      <div class="w-1/4 flex flex-col">
+        <div class="bg-gray-800 rounded-lg shadow-xl flex-grow overflow-hidden">
+          <div class="h-full overflow-y-auto">
+            <table class="w-full text-sm text-left text-gray-300">
+              <thead class="text-xs text-gray-400 uppercase bg-gray-700 sticky top-0 z-10">
+                <tr>
+                  <th scope="col" class="px-4 py-2">ID</th>
+                  <th scope="col" class="px-4 py-2">Tipo</th>
+                  <th scope="col" class="px-4 py-2">Entrada</th>
+                  <th scope="col" class="px-4 py-2">Salida</th>
+                  <th scope="col" class="px-4 py-2">Estado</th>
+                  <th scope="col" class="px-4 py-2">PnL</th>
+                </tr>
+              </thead>
+              <tbody id="positions-tbody" class="divide-y divide-gray-700">
+                <!-- Rows will be inserted here -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<script>
+  import { createBacktesting } from '../logic/useBacktesting';
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const startBtn = document.getElementById('start-backtest-btn');
+    const positionsTbody = document.getElementById('positions-tbody');
+    const playPauseBtn = document.getElementById("play-pause-btn");
+    const playIcon = document.getElementById("play-icon");
+    const pauseIcon = document.getElementById("pause-icon");
+    const speedSlider = document.getElementById("speed-slider");
+    const speedValue = document.getElementById("speed-value");
+
+    const backtesting = createBacktesting();
+
+    // --- Initialize Connection on Page Load ---
+    startBtn.disabled = true;
+    startBtn.textContent = 'Conectando...';
+
+    backtesting.connect(() => {
+      // This callback runs when the SSE connection is open and ready.
+      startBtn.disabled = false;
+      startBtn.textContent = 'Iniciar';
+      console.log("SSE connection established. Ready to start backtesting.");
+    });
+
+    // --- UI Event Listeners ---
+
+    startBtn.addEventListener('click', async () => {
+      startBtn.disabled = true;
+      startBtn.innerHTML = `
+        <span class="flex items-center justify-center">
+          <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+          Iniciando...
+        </span>
+      `;
+
+      try {
+        // This fetch call tells the backend to start sending data on the already open connection.
+        const response = await fetch('http://localhost:3000/api/backtesting/start', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            filePath: 'data/backtesting/BTCUSDT-15m-2020-01-01-to-2025-01-01.csv',
+          }),
+        });
+
+        if (response.ok) {
+          startBtn.textContent = 'En Progreso';
+          // Playback will start automatically when the first message arrives.
+        } else {
+          console.error('Failed to start backtesting:', await response.text());
+          startBtn.disabled = false;
+          startBtn.textContent = 'Iniciar';
+        }
+      } catch (error) {
+        console.error('Error starting backtesting:', error);
+        startBtn.disabled = false;
+        startBtn.textContent = 'Iniciar';
+      }
+    });
+
+    playPauseBtn.addEventListener("click", backtesting.togglePlayback);
+
+    speedSlider.addEventListener("input", (e) => {
+      const speed = parseInt((e.target as HTMLInputElement).value, 10);
+      backtesting.changeSpeed(speed);
+    });
+
+    // --- Listen for state changes from the backtesting logic ---
+
+    document.addEventListener('positions-update', (e) => {
+      const trade = (e as CustomEvent).detail;
+      const existingRow = document.getElementById(`trade-${trade.id}`);
+
+      if (existingRow) {
+        existingRow.cells[3].textContent = trade.exitPrice.toFixed(2);
+        existingRow.cells[4].innerHTML = `<span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-500 text-gray-100">CERRADA</span>`;
+        const pnl = trade.pnl || 0;
+        const pnlCell = existingRow.cells[5];
+        pnlCell.textContent = pnl.toFixed(2);
+        pnlCell.className = `px-4 py-2 font-bold ${pnl >= 0 ? 'text-green-400' : 'text-red-400'}`;
+      } else {
+        const newRow = positionsTbody.insertRow(0);
+        newRow.id = `trade-${trade.id}`;
+        newRow.className = 'bg-gray-800 hover:bg-gray-700 transition-colors duration-200';
+        newRow.innerHTML = `
+          <td class="px-4 py-2 font-medium text-gray-50 whitespace-nowrap">${trade.id}</td>
+          <td class="px-4 py-2 font-semibold ${trade.side === 'LONG' ? 'text-green-400' : 'text-red-400'}">${trade.side}</td>
+          <td class="px-4 py-2">${trade.entryPrice.toFixed(2)}</td>
+          <td class="px-4 py-2">-</td>
+          <td class="px-4 py-2"><span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-500 text-blue-100">ABIERTA</span></td>
+          <td class="px-4 py-2">-</td>
+        `;
+      }
+    });
+
+    document.addEventListener('playback-state-change', (e) => {
+      const { isPlaying } = (e as CustomEvent).detail;
+      if (isPlaying) {
+        playIcon.classList.add("hidden");
+        pauseIcon.classList.remove("hidden");
+      } else {
+        pauseIcon.classList.add("hidden");
+        playIcon.classList.remove("hidden");
+      }
+    });
+
+    document.addEventListener('speed-change', (e) => {
+      const { speed } = (e as CustomEvent).detail;
+      speedValue.textContent = `${speed} ms`;
+    });
+  });
+</script>

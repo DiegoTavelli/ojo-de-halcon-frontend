@@ -1,0 +1,97 @@
+---
+// src/components/TradingChart.astro
+---
+
+<div id="chart-container" class="w-full h-full rounded-lg overflow-hidden shadow-2xl"></div>
+
+<script>
+  import * as LightweightCharts from "lightweight-charts";
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const container = document.getElementById("chart-container")!;
+
+    const chartOptions: LightweightCharts.DeepPartial<LightweightCharts.ChartOptions> = {
+      layout: {
+        textColor: "rgba(255, 255, 255, 0.9)",
+        background: { type: LightweightCharts.ColorType.Solid, color: "#1a1e26" },
+      },
+      grid: {
+        vertLines: {
+          color: "rgba(197, 203, 206, 0.2)",
+        },
+        horzLines: {
+          color: "rgba(197, 203, 206, 0.2)",
+        },
+      },
+      crosshair: {
+        mode: LightweightCharts.CrosshairMode.Normal,
+      },
+      localization: {
+        priceFormatter: (price: number) => {
+          const formattedPrice = price.toLocaleString('de-DE', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          });
+          return `${formattedPrice}`
+        },
+      },
+      timeScale: {
+        borderColor: "rgba(197, 203, 206, 0.8)",
+        timeVisible: true,
+        secondsVisible: false,
+      },
+      autoSize: true
+    };
+
+    const chart = LightweightCharts.createChart(container, chartOptions);
+
+    const candlestickSeries = chart.addSeries(
+      LightweightCharts.CandlestickSeries,
+      {
+        upColor: "#26a69a",
+        downColor: "#ef5350",
+        borderDownColor: "#ef5350",
+        borderUpColor: "#26a69a",
+        wickDownColor: "#ef5350",
+        wickUpColor: "#26a69a",
+      }
+    );
+
+    let markers = [];
+
+    // Listen for kline updates from the parent page
+    document.addEventListener('kline-update', (e) => {
+      const kline = (e as CustomEvent).detail;
+      candlestickSeries.update(kline);
+    });
+
+    // Listen for trade updates to draw markers
+    document.addEventListener('trade-update', (e) => {
+      const trade = (e as CustomEvent).detail;
+      
+      const newMarker = {
+        time: trade.entryTime / 1000,
+        position: trade.side === 'LONG' ? 'belowBar' : 'aboveBar',
+        color: trade.side === 'LONG' ? '#26a69a' : '#ef5350',
+        shape: trade.side === 'LONG' ? 'arrowUp' : 'arrowDown',
+        text: trade.side === 'LONG' ? `Buy @ ${trade.entryPrice}` : `Sell @ ${trade.entryPrice}`,
+      };
+      
+      markers.push(newMarker);
+      candlestickSeries.setMarkers(markers);
+    });
+
+    // Use ResizeObserver for robust resizing.
+    const resizeObserver = new ResizeObserver(entries => {
+      if (entries.length === 0 || entries[0].contentRect.width === 0 || entries[0].contentRect.height === 0) {
+        return;
+      }
+      const { width, height } = entries[0].contentRect;
+      chart.applyOptions({ width, height });
+    });
+
+    resizeObserver.observe(container);
+
+    chart.timeScale().fitContent();
+  });
+</script>
