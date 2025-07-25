@@ -30,7 +30,7 @@ interface Trade {
   pnl?: number;
   status: "OPEN" | "CLOSED";
   // The timestamp of the event that needs to be synced with a kline.
-  syncTime: number; 
+  syncTime: number;
 }
 
 interface FsmEventPayload {
@@ -78,7 +78,7 @@ export function createBacktesting() {
     let i = tradeEventsQueue.length;
     while (i--) {
       const tradeEvent = tradeEventsQueue[i];
-      
+
       // Compare the event's authoritative sync time with the kline's time.
       if (tradeEvent.syncTime / 1000 === kline.time) {
         // Match found! Process this event now.
@@ -91,7 +91,7 @@ export function createBacktesting() {
           // Just update the positions table.
           dispatch("positions-update", tradeEvent);
         }
-        
+
         // The event has been processed, remove it from the queue.
         tradeEventsQueue.splice(i, 1);
       }
@@ -156,20 +156,21 @@ export function createBacktesting() {
 
         if (backendTrade) {
           const syncTimestamp = backendTrade.timestamp || Date.now();
-          
+
           const tradeForUi: Trade = {
             id: backendTrade.id,
             side: backendTrade.side === "BUY" ? "LONG" : "SHORT",
             entryPrice: backendTrade.entryPrice,
-            entryTime: backendTrade.status === 'OPEN' ? syncTimestamp : 0, // Set later if needed
+            entryTime: backendTrade.status === "OPEN" ? syncTimestamp : 0, // Set later if needed
             exitPrice: backendTrade.exitPrice,
-            exitTime: backendTrade.status === 'CLOSED' ? syncTimestamp : undefined,
+            exitTime:
+              backendTrade.status === "CLOSED" ? syncTimestamp : undefined,
             pnl: backendTrade.pnl,
             status: backendTrade.status,
             syncTime: syncTimestamp,
           };
-          
-          // Simply add the fully-formed event to the queue. 
+
+          // Simply add the fully-formed event to the queue.
           // The tick() function will handle all display logic.
           tradeEventsQueue.push(tradeForUi);
         }
