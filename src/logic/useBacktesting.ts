@@ -1,51 +1,5 @@
 // /Users/manuelmeneses/dev/binance-bot/binance-front/src/logic/useBacktesting.ts
-
-// --- Type Definitions ---
-
-interface Kline {
-  time: number; // UTC timestamp in seconds
-  open: number;
-  high: number;
-  low: number;
-  close: number;
-}
-
-interface BackendTrade {
-  id: string;
-  side: "BUY" | "SELL";
-  entryPrice: number;
-  exitPrice?: number;
-  pnl?: number;
-  status: "OPEN" | "CLOSED";
-  timestamp?: number; // The authoritative time of the event from the backend
-}
-
-interface Trade {
-  id: string;
-  side: "LONG" | "SHORT";
-  entryPrice: number;
-  entryTime: number; // For a new trade, this is the sync timestamp.
-  exitPrice?: number;
-  exitTime?: number; // For a closed trade, this is the sync timestamp.
-  pnl?: number;
-  status: "OPEN" | "CLOSED";
-  // The timestamp of the event that needs to be synced with a kline.
-  syncTime: number;
-}
-
-interface FsmEventPayload {
-  trade: BackendTrade;
-  type: string;
-  [key: string]: any;
-}
-
-interface KlineSsePayload {
-  openTime: number;
-  open: string;
-  high: string;
-  low: string;
-  close: string;
-}
+import type { Kline, Trade, KlineSsePayload, FsmEventPayload } from '../types';
 
 // --- Composable Function ---
 
@@ -82,6 +36,7 @@ export function createBacktesting() {
       // Compare the event's authoritative sync time with the kline's time.
       if (tradeEvent.syncTime / 1000 === kline.time) {
         // Match found! Process this event now.
+        debugger
         if (tradeEvent.status === "OPEN") {
           // It's a new trade. Create the marker and the table row.
           dispatch("trade-update", tradeEvent);
@@ -151,6 +106,7 @@ export function createBacktesting() {
     // Listener for ALL trade events: Just parse and queue them. No logic, no dispatching.
     eventSource.addEventListener("fsm.event", (event: MessageEvent) => {
       try {
+        debugger
         const data = JSON.parse(event.data) as FsmEventPayload;
         const backendTrade = data.payload.trade;
 

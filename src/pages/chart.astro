@@ -68,15 +68,16 @@ import TradingChart from '../components/TradingChart.astro';
 
 <script>
   import { createBacktesting } from '../logic/useBacktesting';
+  import type { Trade } from '../types';
 
   document.addEventListener('DOMContentLoaded', () => {
-    const startBtn = document.getElementById('start-backtest-btn');
-    const positionsTbody = document.getElementById('positions-tbody');
-    const playPauseBtn = document.getElementById("play-pause-btn");
-    const playIcon = document.getElementById("play-icon");
-    const pauseIcon = document.getElementById("pause-icon");
-    const speedSlider = document.getElementById("speed-slider");
-    const speedValue = document.getElementById("speed-value");
+    const startBtn = document.getElementById('start-backtest-btn') as HTMLButtonElement;
+    const positionsTbody = document.getElementById('positions-tbody') as HTMLTableSectionElement;
+    const playPauseBtn = document.getElementById("play-pause-btn") as HTMLButtonElement;
+    const playIcon = document.getElementById("play-icon") as HTMLElement;
+    const pauseIcon = document.getElementById("pause-icon") as HTMLElement;
+    const speedSlider = document.getElementById("speed-slider") as HTMLInputElement;
+    const speedValue = document.getElementById("speed-value") as HTMLSpanElement;
 
     const backtesting = createBacktesting();
 
@@ -162,11 +163,11 @@ import TradingChart from '../components/TradingChart.astro';
     // --- Listen for state changes from the backtesting logic ---
 
     document.addEventListener('positions-update', (e) => {
-      const trade = (e as CustomEvent).detail;
-      const existingRow = document.getElementById(`trade-${trade.id}`);
+      const trade = (e as CustomEvent<Trade>).detail;
+      const existingRow = document.getElementById(`trade-${trade.id}`) as HTMLTableRowElement | null;
 
       if (existingRow) {
-        existingRow.cells[3].textContent = trade.exitPrice.toFixed(2);
+        existingRow.cells[3].textContent = trade.exitPrice!.toFixed(2);
         existingRow.cells[4].innerHTML = `<span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-500 text-gray-100">CERRADA</span>`;
         const pnl = trade.pnl || 0;
         const pnlCell = existingRow.cells[5];
@@ -188,7 +189,7 @@ import TradingChart from '../components/TradingChart.astro';
     });
 
     document.addEventListener('playback-state-change', (e) => {
-      const { isPlaying } = (e as CustomEvent).detail;
+      const { isPlaying } = (e as CustomEvent<{isPlaying: boolean}>).detail;
       if (isPlaying) {
         playIcon.classList.add("hidden");
         pauseIcon.classList.remove("hidden");
@@ -199,7 +200,7 @@ import TradingChart from '../components/TradingChart.astro';
     });
 
     document.addEventListener('speed-change', (e) => {
-      const { speed } = (e as CustomEvent).detail;
+      const { speed } = (e as CustomEvent<{speed: number}>).detail;
       speedValue.textContent = `${speed} ms`;
     });
   });

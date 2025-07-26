@@ -76,7 +76,7 @@
     const rsiSeries = chart.addSeries(LightweightCharts.LineSeries, {
       color: "rgba(225, 100, 255, 0.8)",
       lineWidth: 2,
-      priceScaleId: 'rsi-scale', // Use a separate price scale for RSI
+      priceScaleId: "rsi-scale", // Use a separate price scale for RSI
       visible: false,
     });
 
@@ -164,6 +164,7 @@
 
     // Listen for trade updates to draw markers
     document.addEventListener("trade-update", (e) => {
+      debugger;
       const trade = (e as CustomEvent).detail;
 
       const newMarker: LightweightCharts.SeriesMarker<LightweightCharts.Time> =
@@ -185,6 +186,7 @@
 
     // --- Listen for indicator toggles from the parent page ---
     document.addEventListener("toggle-indicator", (e) => {
+      debugger;
       const { indicator, visible } = (e as CustomEvent).detail;
 
       switch (indicator) {
