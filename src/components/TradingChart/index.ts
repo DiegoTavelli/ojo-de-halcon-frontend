@@ -153,7 +153,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Listen for trade updates to draw markers
   document.addEventListener("trade-update", (e) => {
-    debugger;
     const trade = (e as CustomEvent).detail;
 
     const newMarker: LightweightCharts.SeriesMarker<LightweightCharts.Time> = {
