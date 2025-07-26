@@ -1,15 +1,23 @@
 // /Users/manuelmeneses/dev/binance-bot/binance-front/src/logic/useBacktesting.ts
-import type { Kline, Trade, KlineSsePayload, FsmEventPayload } from '../types';
+import type { Kline, Trade, KlineSsePayload, FsmEventPayload } from "../types";
 
 // --- Composable Function ---
 
 export function createBacktesting() {
   const klineQueue: Kline[] = [];
   // A single, unified queue for ALL trade-related events.
-  const tradeEventsQueue: (Trade & { type: 'trade' })[] = [];
-  const balanceEventsQueue: ({ balance: number, syncTime: number, type: 'balance' })[] = [];
-  const pnlUpdateQueue: ({ symbol: string, pnl: number, syncTime: number, type: 'pnl' })[] = [];
-
+  const tradeEventsQueue: (Trade & { type: "trade" })[] = [];
+  const balanceEventsQueue: {
+    balance: number;
+    syncTime: number;
+    type: "balance";
+  }[] = [];
+  const pnlUpdateQueue: {
+    symbol: string;
+    pnl: number;
+    syncTime: number;
+    type: "pnl";
+  }[] = [];
 
   let playbackInterval: number = 200;
   let intervalId: number | null = null;
@@ -58,12 +66,14 @@ export function createBacktesting() {
 
     // 4. Check the PnL queue for any event that matches the kline
     let k = pnlUpdateQueue.length;
+    debugger;
     while (k--) {
-        const pnlEvent = pnlUpdateQueue[k];
-        if (pnlEvent.syncTime / 1000 === kline.time) {
-            dispatch("pnl-update", { symbol: pnlEvent.symbol, pnl: pnlEvent.pnl });
-            pnlUpdateQueue.splice(k, 1);
-        }
+      debugger;
+      const pnlEvent = pnlUpdateQueue[k];
+      if (pnlEvent.syncTime / 1000 === kline.time) {
+        dispatch("pnl-update", { symbol: pnlEvent.symbol, pnl: pnlEvent.pnl });
+        pnlUpdateQueue.splice(k, 1);
+      }
     }
   }
 
@@ -143,43 +153,50 @@ export function createBacktesting() {
 
           // Simply add the fully-formed event to the queue.
           // The tick() function will handle all display logic.
-          tradeEventsQueue.push({ ...tradeForUi, type: 'trade' });
+          tradeEventsQueue.push({ ...tradeForUi, type: "trade" });
         }
       } catch (error) {
         console.error("Failed to parse fsm.event event:", error);
       }
     });
 
-    eventSource.addEventListener('balance.updated', (event: MessageEvent) => {
+    eventSource.addEventListener("balance.updated", (event: MessageEvent) => {
       try {
         const data = JSON.parse(event.data);
         if (data.balance && data.klineTimestamp) {
           balanceEventsQueue.push({
             balance: data.balance,
             syncTime: data.klineTimestamp,
-            type: 'balance'
+            type: "balance",
           });
         }
       } catch (error) {
-        console.error('Failed to parse balance.updated event:', error);
+        console.error("Failed to parse balance.updated event:", error);
       }
     });
 
-    eventSource.addEventListener('position.pnl.updated', (event: MessageEvent) => {
+    eventSource.addEventListener(
+      "position.pnl.updated",
+      (event: MessageEvent) => {
         try {
-            const data = JSON.parse(event.data);
-            if (data.symbol && data.unrealizedPnL !== undefined && data.klineTimestamp) {
-                pnlUpdateQueue.push({
-                    symbol: data.symbol,
-                    pnl: data.unrealizedPnL,
-                    syncTime: data.klineTimestamp,
-                    type: 'pnl'
-                });
-            }
+          const data = JSON.parse(event.data);
+          if (
+            data.symbol &&
+            data.unrealizedPnL !== undefined &&
+            data.klineTimestamp
+          ) {
+            pnlUpdateQueue.push({
+              symbol: data.symbol,
+              pnl: data.unrealizedPnL,
+              syncTime: data.klineTimestamp,
+              type: "pnl",
+            });
+          }
         } catch (error) {
-            console.error('Failed to parse position.pnl.updated event:', error);
+          console.error("Failed to parse position.pnl.updated event:", error);
         }
-    });
+      }
+    );
 
     eventSource.onerror = (err) => {
       console.error("EventSource failed:", err);

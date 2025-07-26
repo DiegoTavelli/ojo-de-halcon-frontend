@@ -63,6 +63,7 @@ function createChartStore() {
   });
 
   document.addEventListener('pnl-update', (e: Event) => {
+    debugger
     const { symbol, pnl } = (e as CustomEvent<{ symbol: string, pnl: number }>).detail;
     const tradeIndex = state.trades.findIndex(t => t.symbol === symbol && t.status === 'OPEN');
     
