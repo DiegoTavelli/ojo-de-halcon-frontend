@@ -36,8 +36,9 @@ export function createBacktesting() {
       // Compare the event's authoritative sync time with the kline's time.
       if (tradeEvent.syncTime / 1000 === kline.time) {
         // Match found! Process this event now.
-        debugger
+        // debugger
         if (tradeEvent.status === "OPEN") {
+          debugger
           // It's a new trade. Create the marker and the table row.
           dispatch("trade-update", tradeEvent);
           dispatch("positions-update", tradeEvent);
@@ -106,7 +107,6 @@ export function createBacktesting() {
     // Listener for ALL trade events: Just parse and queue them. No logic, no dispatching.
     eventSource.addEventListener("fsm.event", (event: MessageEvent) => {
       try {
-        debugger
         const data = JSON.parse(event.data) as FsmEventPayload;
         const backendTrade = data.payload.trade;
 

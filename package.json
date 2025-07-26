@@ -10,9 +10,14 @@
   },
   "dependencies": {
     "@astrojs/check": "^0.9.4",
+    "@astrojs/react": "4.3.0",
     "@tailwindcss/vite": "4.1.11",
+    "@types/react": "19.1.8",
+    "@types/react-dom": "19.1.6",
     "astro": "^5.12.3",
     "lightweight-charts": "^5.0.8",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
     "tailwindcss": "4.1.11",
     "technicalindicators": "3.1.0",
     "typescript": "^5.8.3"
