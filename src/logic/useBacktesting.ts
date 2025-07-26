@@ -6,7 +6,8 @@ import type { Kline, Trade, KlineSsePayload, FsmEventPayload } from '../types';
 export function createBacktesting() {
   const klineQueue: Kline[] = [];
   // A single, unified queue for ALL trade-related events.
-  const tradeEventsQueue: Trade[] = [];
+  const tradeEventsQueue: (Trade & { type: 'trade' })[] = [];
+  const balanceEventsQueue: ({ balance: number, syncTime: number, type: 'balance' })[] = [];
 
   let playbackInterval: number = 200;
   let intervalId: number | null = null;
@@ -28,26 +29,28 @@ export function createBacktesting() {
     const kline = klineQueue.shift()!;
     dispatch("kline-update", kline);
 
-    // 2. Check the unified queue for any event that matches the kline we just drew.
+    // 2. Check the trade queue for any event that matches the kline we just drew.
     let i = tradeEventsQueue.length;
     while (i--) {
       const tradeEvent = tradeEventsQueue[i];
-
-      // Compare the event's authoritative sync time with the kline's time.
       if (tradeEvent.syncTime / 1000 === kline.time) {
-        // Match found! Process this event now.
         if (tradeEvent.status === "OPEN") {
-          // It's a new trade. Create the marker and the table row.
           dispatch("trade-update", tradeEvent);
           dispatch("positions-update", tradeEvent);
         } else {
-          // It's an update to an existing trade (e.g., 'CLOSED').
-          // Just update the positions table.
           dispatch("positions-update", tradeEvent);
         }
-
-        // The event has been processed, remove it from the queue.
         tradeEventsQueue.splice(i, 1);
+      }
+    }
+
+    // 3. Check the balance queue for any event that matches the kline
+    let j = balanceEventsQueue.length;
+    while (j--) {
+      const balanceEvent = balanceEventsQueue[j];
+      if (balanceEvent.syncTime / 1000 === kline.time) {
+        dispatch("balance-update", { balance: balanceEvent.balance });
+        balanceEventsQueue.splice(j, 1);
       }
     }
   }
@@ -79,7 +82,8 @@ export function createBacktesting() {
 
     eventSource.onopen = () => {
       klineQueue.length = 0;
-      tradeEventsQueue.length = 0; // Clear the unified queue
+      tradeEventsQueue.length = 0;
+      balanceEventsQueue.length = 0;
       if (onOpen) onOpen();
       if (!isPlaying && !intervalId) {
         startPlayback();
@@ -126,10 +130,25 @@ export function createBacktesting() {
 
           // Simply add the fully-formed event to the queue.
           // The tick() function will handle all display logic.
-          tradeEventsQueue.push(tradeForUi);
+          tradeEventsQueue.push({ ...tradeForUi, type: 'trade' });
         }
       } catch (error) {
         console.error("Failed to parse fsm.event event:", error);
+      }
+    });
+
+    eventSource.addEventListener('balance.updated', (event: MessageEvent) => {
+      try {
+        const data = JSON.parse(event.data);
+        if (data.balance && data.klineTimestamp) {
+          balanceEventsQueue.push({
+            balance: data.balance,
+            syncTime: data.klineTimestamp,
+            type: 'balance'
+          });
+        }
+      } catch (error) {
+        console.error('Failed to parse balance.updated event:', error);
       }
     });
 

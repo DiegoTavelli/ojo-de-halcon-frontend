@@ -4,6 +4,7 @@ import type { Trade } from '../types';
 
 type State = {
   trades: Trade[];
+  balance: number;
   isPlaying: boolean;
   speed: number;
   isConnected: boolean;
@@ -19,6 +20,7 @@ function createChartStore() {
   const backtesting = createBacktesting();
   let state: State = {
     trades: [],
+    balance: 1000, // Starting balance
     isPlaying: true,
     speed: 200,
     isConnected: false,
@@ -43,6 +45,11 @@ function createChartStore() {
       newTrades = [trade, ...state.trades];
     }
     setState({ trades: newTrades });
+  });
+
+  document.addEventListener('balance-update', (e: Event) => {
+    const { balance } = (e as CustomEvent<{ balance: number }>).detail;
+    setState({ balance });
   });
 
   document.addEventListener('playback-state-change', (e: Event) => {

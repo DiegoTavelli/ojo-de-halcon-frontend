@@ -4,6 +4,7 @@ import Layout from "../layouts/Layout.astro";
 import TradingChart from "../components/TradingChart/index.astro";
 import { ChartHeader } from "../components/chart/ChartHeader.tsx";
 import { PositionsTable } from "../components/chart/PositionsTable.tsx";
+import { BalanceDisplay } from "../components/chart/BalanceDisplay.tsx";
 ---
 
 <Layout>
@@ -12,14 +13,15 @@ import { PositionsTable } from "../components/chart/PositionsTable.tsx";
     <ChartHeader client:only="react" />
 
     <!-- Main Content Area -->
-    <div class="flex-grow flex gap-6 p-4 overflow-hidden">
+    <div class="flex-grow flex gap-4 p-4 overflow-hidden">
       <!-- Left Column: Astro Chart -->
       <div class="w-3/4 flex">
         <TradingChart />
       </div>
 
-      <!-- Right Column: React Positions Table will be mounted here -->
-      <div id="positions-table-root" class="w-1/4 flex flex-col">
+      <!-- Right Column: Balance and Positions Table -->
+      <div id="right-column" class="w-1/4 flex flex-col gap-4">
+        <BalanceDisplay client:only="react" />
         <PositionsTable client:only="react" />
       </div>
     </div>
