@@ -62,6 +62,17 @@ function createChartStore() {
     setState({ speed });
   });
 
+  document.addEventListener('pnl-update', (e: Event) => {
+    const { symbol, pnl } = (e as CustomEvent<{ symbol: string, pnl: number }>).detail;
+    const tradeIndex = state.trades.findIndex(t => t.symbol === symbol && t.status === 'OPEN');
+    
+    if (tradeIndex !== -1) {
+      const newTrades = [...state.trades];
+      newTrades[tradeIndex] = { ...newTrades[tradeIndex], pnl };
+      setState({ trades: newTrades });
+    }
+  });
+
   // --- Public API ---
   const store = {
     subscribe: (listener: Listener): (() => void) => {

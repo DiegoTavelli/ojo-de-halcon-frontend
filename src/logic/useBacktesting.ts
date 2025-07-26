@@ -8,6 +8,8 @@ export function createBacktesting() {
   // A single, unified queue for ALL trade-related events.
   const tradeEventsQueue: (Trade & { type: 'trade' })[] = [];
   const balanceEventsQueue: ({ balance: number, syncTime: number, type: 'balance' })[] = [];
+  const pnlUpdateQueue: ({ symbol: string, pnl: number, syncTime: number, type: 'pnl' })[] = [];
+
 
   let playbackInterval: number = 200;
   let intervalId: number | null = null;
@@ -53,6 +55,16 @@ export function createBacktesting() {
         balanceEventsQueue.splice(j, 1);
       }
     }
+
+    // 4. Check the PnL queue for any event that matches the kline
+    let k = pnlUpdateQueue.length;
+    while (k--) {
+        const pnlEvent = pnlUpdateQueue[k];
+        if (pnlEvent.syncTime / 1000 === kline.time) {
+            dispatch("pnl-update", { symbol: pnlEvent.symbol, pnl: pnlEvent.pnl });
+            pnlUpdateQueue.splice(k, 1);
+        }
+    }
   }
 
   function startPlayback() {
@@ -84,6 +96,7 @@ export function createBacktesting() {
       klineQueue.length = 0;
       tradeEventsQueue.length = 0;
       balanceEventsQueue.length = 0;
+      pnlUpdateQueue.length = 0;
       if (onOpen) onOpen();
       if (!isPlaying && !intervalId) {
         startPlayback();
@@ -150,6 +163,22 @@ export function createBacktesting() {
       } catch (error) {
         console.error('Failed to parse balance.updated event:', error);
       }
+    });
+
+    eventSource.addEventListener('position.pnl.updated', (event: MessageEvent) => {
+        try {
+            const data = JSON.parse(event.data);
+            if (data.symbol && data.unrealizedPnL !== undefined && data.klineTimestamp) {
+                pnlUpdateQueue.push({
+                    symbol: data.symbol,
+                    pnl: data.unrealizedPnL,
+                    syncTime: data.klineTimestamp,
+                    type: 'pnl'
+                });
+            }
+        } catch (error) {
+            console.error('Failed to parse position.pnl.updated event:', error);
+        }
     });
 
     eventSource.onerror = (err) => {
