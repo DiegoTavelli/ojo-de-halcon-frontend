@@ -2,6 +2,21 @@
 import React, { useState, useEffect } from 'react';
 import { chartStore } from '../../logic/chartStore';
 import type { Trade } from '../../types';
+import { match, P } from 'ts-pattern';
+
+const StatusBadge: React.FC<{ status: Trade['status'] }> = ({ status }) =>
+  match(status)
+    .with('OPEN', () => (
+      <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-500 text-blue-100">
+        ABIERTA
+      </span>
+    ))
+    .with('CLOSED', () => (
+      <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-500 text-gray-100">
+        CERRADA
+      </span>
+    ))
+    .exhaustive();
 
 export const PositionsTable: React.FC = () => {
   const [trades, setTrades] = useState<Trade[]>(chartStore.getState().trades);
@@ -12,6 +27,22 @@ export const PositionsTable: React.FC = () => {
     });
     return unsubscribe;
   }, []);
+
+  const getSideClass = (side: Trade['side']) =>
+    match(side)
+      .with('LONG', () => 'text-green-400')
+      .otherwise(() => 'text-red-400');
+
+  const getPnlClass = (pnl: Trade['pnl']) =>
+    match(pnl)
+      .with(P.when(p => p != null && p > 0), () => 'text-green-400')
+      .with(P.when(p => p != null && p < 0), () => 'text-red-400')
+      .otherwise(() => 'text-gray-400');
+
+  const formatOptionalNumber = (value: number | null | undefined) =>
+    match(value)
+      .with(P.number, v => v.toFixed(2))
+      .otherwise(() => '-');
 
   return (
     <div className="bg-gray-800 rounded-lg shadow-xl flex-grow overflow-hidden">
@@ -31,18 +62,14 @@ export const PositionsTable: React.FC = () => {
             {trades.map((trade) => (
               <tr key={trade.id} id={`trade-${trade.id}`} className="bg-gray-800 hover:bg-gray-700 transition-colors duration-200">
                 <td className="px-4 py-2 font-medium text-gray-50 whitespace-nowrap">{trade.id}</td>
-                <td className={`px-4 py-2 font-semibold ${trade.side === 'LONG' ? 'text-green-400' : 'text-red-400'}`}>{trade.side}</td>
+                <td className={`px-4 py-2 font-semibold ${getSideClass(trade.side)}`}>{trade.side}</td>
                 <td className="px-4 py-2">{trade.entryPrice.toFixed(2)}</td>
-                <td className="px-4 py-2">{trade.exitPrice ? trade.exitPrice.toFixed(2) : '-'}</td>
+                <td className="px-4 py-2">{formatOptionalNumber(trade.exitPrice)}</td>
                 <td className="px-4 py-2">
-                  {trade.status === 'OPEN' ? (
-                    <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-500 text-blue-100">ABIERTA</span>
-                  ) : (
-                    <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-500 text-gray-100">CERRADA</span>
-                  )}
+                  <StatusBadge status={trade.status} />
                 </td>
-                <td className={`px-4 py-2 font-bold ${trade.pnl && trade.pnl >= 0 ? 'text-green-400' : 'text-red-400'}`}>
-                  {trade.pnl ? trade.pnl.toFixed(2) : '-'}
+                <td className={`px-4 py-2 font-bold ${getPnlClass(trade.pnl)}`}>
+                  {formatOptionalNumber(trade.pnl)}
                 </td>
               </tr>
             ))}

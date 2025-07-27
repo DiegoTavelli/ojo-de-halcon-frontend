@@ -15,12 +15,12 @@ import { BalanceDisplay } from "../components/chart/BalanceDisplay.tsx";
     <!-- Main Content Area -->
     <div class="flex-grow flex gap-4 p-4 overflow-hidden">
       <!-- Left Column: Astro Chart -->
-      <div class="w-3/4 flex">
+      <div class="w-14/20 flex">
         <TradingChart />
       </div>
 
       <!-- Right Column: Balance and Positions Table -->
-      <div id="right-column" class="w-1/4 flex flex-col gap-4">
+      <div id="right-column" class="w-6/20 flex flex-col gap-4">
         <BalanceDisplay client:only="react" />
         <PositionsTable client:only="react" />
       </div>
