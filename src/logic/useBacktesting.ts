@@ -1,8 +1,21 @@
 // /Users/manuelmeneses/dev/binance-bot/front/src/logic/useBacktesting.ts
-import type { Kline, Trade, KlineSsePayload, FsmEventPayload } from '../types';
+import type {
+  Kline,
+  Trade,
+  FsmEventPayload,
+  TickSsePayload,
+} from '../types';
+import { createMultiTimeframeAggregator } from './klineAggregator';
+import type { Timeframe } from '../types';
+export type { Timeframe };
 
 export function createBacktesting() {
   let eventSource: EventSource | null = null;
+  let aggregator = createMultiTimeframeAggregator(
+    (kline: Kline, timeframe: Timeframe) => {
+      dispatch('kline-aggregated', { kline, timeframe });
+    },
+  );
 
   function dispatch<T>(eventName: string, detail: T) {
     document.dispatchEvent(new CustomEvent(eventName, { detail }));
@@ -21,19 +34,18 @@ export function createBacktesting() {
       if (onOpen) onOpen();
     };
 
-    // Listener for klines: Dispatch immediately.
-    eventSource.addEventListener('kline.updated', (event: MessageEvent) => {
+    // Listener for ticks: Dispatch a global event for other modules to consume.
+    eventSource.addEventListener('tick.updated', (event: MessageEvent) => {
       try {
-        const klinePayload = JSON.parse(event.data) as KlineSsePayload;
-        dispatch('kline-update', {
-          time: klinePayload.openTime / 1000,
-          open: parseFloat(klinePayload.open),
-          high: parseFloat(klinePayload.high),
-          low: parseFloat(klinePayload.low),
-          close: parseFloat(klinePayload.close),
-        });
+        const tickPayload = JSON.parse(event.data) as TickSsePayload;
+        const tick = {
+          time: tickPayload.time,
+          price: parseFloat(tickPayload.price),
+          qty: parseFloat(tickPayload.qty),
+        };
+        dispatch('tick-received', { tick });
       } catch (error) {
-        console.error('Failed to parse kline.updated event:', error);
+        console.error('Failed to parse tick.updated event:', error);
       }
     });
 
@@ -50,7 +62,10 @@ export function createBacktesting() {
             entryPrice: backendTrade.entryPrice,
             entryTime: backendTrade.timestamp,
             exitPrice: backendTrade.exitPrice,
-            exitTime: backendTrade.status === 'CLOSED' ? backendTrade.timestamp : undefined,
+            exitTime:
+              backendTrade.status === 'CLOSED'
+                ? backendTrade.timestamp
+                : undefined,
             pnl: backendTrade.pnl,
             status: backendTrade.status,
             syncTime: backendTrade.timestamp,
@@ -100,7 +115,6 @@ export function createBacktesting() {
 
   return {
     connect,
-    // This function now calls the backend to change the speed.
     changeSpeed: async (speed: number) => {
       try {
         await fetch('http://localhost:3000/api/backtesting/speed', {
@@ -108,11 +122,13 @@ export function createBacktesting() {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ speed }),
         });
-        // Dispatch an event so the UI can update the slider display if needed
         dispatch('speed-change', { speed });
       } catch (error) {
         console.error('Failed to change speed:', error);
       }
+    },
+    resetAggregators: () => {
+      aggregator.reset();
     },
   };
 }

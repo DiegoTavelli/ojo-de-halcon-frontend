@@ -19,7 +19,7 @@ const PlaybackControls: React.FC<PlaybackControlsProps> = ({
         <input
           type="range"
           id="speed-slider"
-          min="10"
+          min="5"
           max="1000"
           value={speed}
           onChange={(e) => onChangeSpeed(parseInt(e.target.value, 10))}

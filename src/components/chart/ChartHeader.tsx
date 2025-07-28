@@ -1,9 +1,34 @@
 // src/components/chart/ChartHeader.tsx
 import React, { useState, useEffect } from 'react';
 import { chartStore } from '../../logic/chartStore';
+import type { Timeframe } from '../../types';
 import IndicatorControls from './IndicatorControls';
 import PlaybackControls from './PlaybackControls';
 import { match } from 'ts-pattern';
+
+const TimeframeControl: React.FC<{
+  currentTimeframe: Timeframe;
+  onChange: (tf: Timeframe) => void;
+}> = ({ currentTimeframe, onChange }) => {
+  const timeframes: Timeframe[] = ['1m', '5m', '15m', '1h', '4h'];
+  return (
+    <div className="flex items-center bg-gray-700 rounded-md p-1">
+      {timeframes.map((tf) => (
+        <button
+          key={tf}
+          onClick={() => onChange(tf)}
+          className={`px-3 py-1 text-sm font-bold rounded-md transition-colors duration-200 ${
+            currentTimeframe === tf
+              ? 'bg-indigo-600 text-white'
+              : 'text-gray-300 hover:bg-gray-600'
+          }`}
+        >
+          {tf}
+        </button>
+      ))}
+    </div>
+  );
+};
 
 export const ChartHeader: React.FC = () => {
   const [state, setState] = useState(chartStore.getState());
@@ -50,9 +75,12 @@ export const ChartHeader: React.FC = () => {
               </span>
             ))
             .with({ isConnected: false }, () => 'Conectando...')
-            .otherwise(() => 'Iniciar')
-          }
+            .otherwise(() => 'Iniciar')}
         </button>
+        <TimeframeControl
+          currentTimeframe={state.currentTimeframe}
+          onChange={chartStore.changeTimeframe}
+        />
       </div>
 
       <IndicatorControls />

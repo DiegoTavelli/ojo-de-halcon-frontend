@@ -8,6 +8,7 @@
     "dist"
   ],
   "compilerOptions": {
+    "esModuleInterop": true,
     "jsx": "react-jsx",
     "jsxImportSource": "react"
   }

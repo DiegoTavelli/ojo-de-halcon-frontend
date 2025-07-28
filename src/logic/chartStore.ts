@@ -1,16 +1,28 @@
-// src/logic/chartStore.ts
 import { createBacktesting } from './useBacktesting';
-import type { Trade } from '../types';
+import type { Timeframe } from './useBacktesting';
+export type { Timeframe };
+import type { Trade, Kline, Tick } from '../types';
 
 type State = {
   trades: Trade[];
   balance: number;
-  speed: number; // Speed is still tracked for the UI slider
+  speed: number;
   isConnected: boolean;
   isStarting: boolean;
+  currentTimeframe: Timeframe;
+  klineHistory: Record<Timeframe, Kline[]>;
+  liveKline: Kline | null;
 };
 
 type Listener = (state: State) => void;
+
+const TIMEFRAME_MS: Record<Timeframe, number> = {
+  '1m': 1 * 60 * 1000,
+  '5m': 5 * 60 * 1000,
+  '15m': 15 * 60 * 1000,
+  '1h': 60 * 60 * 1000,
+  '4h': 4 * 60 * 60 * 1000,
+};
 
 // --- Create a singleton store ---
 let instance: ReturnType<typeof createChartStore>;
@@ -23,6 +35,9 @@ function createChartStore() {
     speed: 200, // Default speed
     isConnected: false,
     isStarting: false,
+    currentTimeframe: '15m',
+    klineHistory: { '1m': [], '5m': [], '15m': [], '1h': [], '4h': [] },
+    liveKline: null,
   };
   const listeners = new Set<Listener>();
 
@@ -31,7 +46,78 @@ function createChartStore() {
     listeners.forEach((listener) => listener(state));
   };
 
-  // --- Event Handlers from Backtesting Logic ---
+  // --- Event Handlers ---
+
+  // Listen for completed klines from the background aggregator
+  document.addEventListener('kline-aggregated', (e: Event) => {
+    const { kline, timeframe } = (e as CustomEvent<{ kline: Kline; timeframe: Timeframe }>).detail;
+    
+    // Only update history if it's not the currently active timeframe,
+    // as the active one is handled by the live tick processing.
+    if (timeframe !== state.currentTimeframe) {
+      const newHistory = [...(state.klineHistory[timeframe] || [])];
+      const lastKline = newHistory[newHistory.length - 1];
+      if (lastKline && lastKline.time === kline.time) {
+        newHistory[newHistory.length - 1] = kline;
+      } else {
+        newHistory.push(kline);
+      }
+      setState({
+        klineHistory: { ...state.klineHistory, [timeframe]: newHistory },
+      });
+    }
+  });
+
+  // Listen for live ticks to update the current candle
+  document.addEventListener('tick-received', (e: Event) => {
+    const { tick } = (e as CustomEvent<{ tick: Tick }>).detail;
+    const intervalMs = TIMEFRAME_MS[state.currentTimeframe];
+    const klineOpenTime = Math.floor(tick.time / intervalMs) * intervalMs;
+
+    const liveKline = state.liveKline;
+
+    // Case 1: The tick belongs to the currently active live kline
+    if (liveKline && liveKline.time * 1000 === klineOpenTime) {
+      const updatedKline = {
+        ...liveKline,
+        high: Math.max(liveKline.high, tick.price),
+        low: Math.min(liveKline.low, tick.price),
+        close: tick.price,
+        volume: (liveKline.volume || 0) + tick.qty,
+      };
+      setState({ liveKline: updatedKline });
+      document.dispatchEvent(new CustomEvent('kline-update', { detail: updatedKline }));
+    } else {
+      // Case 2: A new kline begins.
+      const newLiveKline = {
+        time: klineOpenTime / 1000,
+        open: tick.price,
+        high: tick.price,
+        low: tick.price,
+        close: tick.price,
+        volume: tick.qty,
+      };
+
+      let newHistory = state.klineHistory;
+      // If there was a previous kline, finalize it and add it to the history.
+      if (liveKline) {
+        const completedHistory = [...(state.klineHistory[state.currentTimeframe] || []), liveKline];
+        newHistory = {
+          ...state.klineHistory,
+          [state.currentTimeframe]: completedHistory,
+        };
+      }
+      
+      // Atomically update the history with the old kline and set the new live kline
+      setState({ 
+        klineHistory: newHistory,
+        liveKline: newLiveKline 
+      });
+
+      document.dispatchEvent(new CustomEvent('kline-update', { detail: newLiveKline }));
+    }
+  });
+
   document.addEventListener('positions-update', (e: Event) => {
     const trade = (e as CustomEvent<Trade>).detail;
     const existingTradeIndex = state.trades.findIndex((t) => t.id === trade.id);
@@ -84,7 +170,13 @@ function createChartStore() {
     },
 
     start: async () => {
-      setState({ isStarting: true });
+      setState({ 
+        isStarting: true, 
+        trades: [], 
+        klineHistory: { '1m': [], '5m': [], '15m': [], '1h': [], '4h': [] },
+        liveKline: null 
+      });
+      backtesting.resetAggregators();
       try {
         const response = await fetch(
           'http://localhost:3000/api/backtesting/start',
@@ -93,7 +185,7 @@ function createChartStore() {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               filePath:
-                'data/backtesting/BTCUSDT-15m-2020-01-01-to-2025-01-01.csv',
+                'data/backtesting/BNBUSDT-trades-2025-07-26.csv',
             }),
           },
         );
@@ -102,15 +194,22 @@ function createChartStore() {
           console.error('Failed to start backtesting:', await response.text());
           setState({ isStarting: false });
         }
-        // isStarting remains true to show "In Progress"
       } catch (error) {
         console.error('Error starting backtesting:', error);
         setState({ isStarting: false });
       }
     },
 
-    // No longer toggles playback, just changes speed on the backend
     changeSpeed: backtesting.changeSpeed,
+
+    changeTimeframe: (timeframe: Timeframe) => {
+      setState({ currentTimeframe: timeframe, liveKline: null });
+      // Dispatch an event to reset the chart with the historical data for the new timeframe
+      document.dispatchEvent(new CustomEvent('kline-reset', {
+        detail: { klines: state.klineHistory[timeframe] }
+      }));
+    },
+
     getState: () => state,
   };
 

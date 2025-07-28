@@ -43,33 +43,31 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const chart = LightweightCharts.createChart(container, chartOptions);
 
-  const candlestickSeries = chart.addSeries(
-    LightweightCharts.CandlestickSeries,
-    {
-      upColor: "#26a69a",
-      downColor: "#ef5350",
-      borderDownColor: "#ef5350",
-      borderUpColor: "#26a69a",
-      wickDownColor: "#ef5350",
-      wickUpColor: "#26a69a",
-    }
-  );
+  let candlestickSeries = chart.addSeries(
+    LightweightCharts.CandlestickSeries,{
+    upColor: "#26a69a",
+    downColor: "#ef5350",
+    borderDownColor: "#ef5350",
+    borderUpColor: "#26a69a",
+    wickDownColor: "#ef5350",
+    wickUpColor: "#26a69a",
+  });
 
   // Indicator Series
-  const emaSeries = chart.addSeries(LightweightCharts.LineSeries, {
+  let emaSeries = chart.addSeries(LightweightCharts.LineSeries,{
     color: "rgba(255, 215, 0, 0.8)",
     lineWidth: 2,
     visible: false,
   });
 
-  const rsiSeries = chart.addSeries(LightweightCharts.LineSeries, {
+  let rsiSeries = chart.addSeries(LightweightCharts.LineSeries, {
     color: "rgba(225, 100, 255, 0.8)",
     lineWidth: 2,
     priceScaleId: "rsi-scale", // Use a separate price scale for RSI
     visible: false,
   });
 
-  const macdSeries = chart.addSeries(LightweightCharts.HistogramSeries, {
+  let macdSeries = chart.addSeries(LightweightCharts.HistogramSeries, {
     color: "rgba(100, 150, 255, 0.8)",
     // pane: 2, // MACD in a separate pane
     visible: false,
@@ -82,20 +80,17 @@ document.addEventListener("DOMContentLoaded", () => {
     },
   });
 
-  chart.priceScale("right").applyOptions({
-    scaleMargins: {
-      top: 0.1, // 10% margin at the top
-      bottom: 0.4, // 40% margin at the bottom
-    },
-  });
-
   // Create a series markers primitive
-  const seriesMarkers =
-    LightweightCharts.createSeriesMarkers(candlestickSeries);
+  // let seriesMarkers = 
+  //     LightweightCharts.createSeriesMarkers(candlestickSeries);
+  // candlestickSeries.createPriceLine();
 
-  const historicalData = {
-    closes: [] as number[],
-    klines: [] as any[],
+  let historicalData: {
+    closes: number[];
+    klines: any[];
+  } = {
+    closes: [],
+    klines: [],
   };
 
   // Listen for kline updates from the parent page
@@ -104,12 +99,72 @@ document.addEventListener("DOMContentLoaded", () => {
     candlestickSeries.update(kline);
 
     // Store data for indicator calculation
-    historicalData.klines.push(kline);
-    historicalData.closes.push(kline.close);
+    const existingKlineIndex = historicalData.klines.findIndex(
+      (k) => k.time === kline.time
+    );
+    if (existingKlineIndex !== -1) {
+      historicalData.klines[existingKlineIndex] = kline;
+      historicalData.closes[existingKlineIndex] = kline.close;
+    } else {
+      historicalData.klines.push(kline);
+      historicalData.closes.push(kline.close);
+    }
 
     // Calculate and update indicators
     updateIndicators();
   });
+
+  document.addEventListener("kline-reset", (e) => {
+    const { klines } = (e as CustomEvent).detail;
+    historicalData = {
+      klines: [...klines],
+      closes: klines.map((k: any) => k.close),
+    };
+    candlestickSeries.setData(historicalData.klines);
+    updateAllIndicators();
+  });
+
+  function updateAllIndicators() {
+    const closes = historicalData.closes;
+    if (closes.length < 1) return;
+
+    // EMA
+    if (closes.length >= 20) {
+      const emaResult = EMA.calculate({ period: 20, values: closes });
+      const emaData = historicalData.klines
+        .slice(historicalData.klines.length - emaResult.length)
+        .map((k, i) => ({ time: k.time, value: emaResult[i] }));
+      emaSeries.setData(emaData);
+    }
+
+    // RSI
+    if (closes.length >= 14) {
+      const rsiResult = RSI.calculate({ period: 14, values: closes });
+      const rsiData = historicalData.klines
+        .slice(historicalData.klines.length - rsiResult.length)
+        .map((k, i) => ({ time: k.time, value: rsiResult[i] }));
+      rsiSeries.setData(rsiData);
+    }
+
+    // MACD
+    if (closes.length >= 26) {
+      const macdResult = MACD.calculate({
+        values: closes,
+        fastPeriod: 12,
+        slowPeriod: 26,
+        signalPeriod: 9,
+        SimpleMAOscillator: false,
+        SimpleMASignal: false,
+      });
+      const macdData = historicalData.klines
+        .slice(historicalData.klines.length - macdResult.length)
+        .map((k, i) => ({
+          time: k.time,
+          value: macdResult[i].histogram,
+        }));
+      macdSeries.setData(macdData as any);
+    }
+  }
 
   function updateIndicators() {
     const closes = historicalData.closes;
@@ -165,10 +220,9 @@ document.addEventListener("DOMContentLoaded", () => {
           ? `Buy @ ${trade.entryPrice}`
           : `Sell @ ${trade.entryPrice}`,
     };
-
-    // Get the current markers and add the new one
-    const currentMarkers = seriesMarkers.markers();
-    seriesMarkers.setMarkers([...currentMarkers, newMarker]);
+    // This is a workaround as the original seriesMarkers is not available
+    // candlestickSeries.setMarkers([...candlestickSeries.markers(), newMarker]);
+    console.log('Trade marker to add:', newMarker);
   });
 
   // --- Listen for indicator toggles from the parent page ---

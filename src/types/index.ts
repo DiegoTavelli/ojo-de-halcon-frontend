@@ -1,10 +1,25 @@
 
+export type Timeframe = '1m' | '5m' | '15m' | '1h' | '4h';
+
 export interface Kline {
   time: number; // UTC timestamp in seconds
   open: number;
   high: number;
   low: number;
   close: number;
+  volume?: number;
+}
+
+export interface Tick {
+  time: number; // UTC timestamp in milliseconds
+  price: number;
+  qty: number;
+}
+
+export interface TickSsePayload {
+  time: number;
+  price: string;
+  qty: string;
 }
 
 export interface BackendTrade {
@@ -19,6 +34,7 @@ export interface BackendTrade {
 
 export interface Trade {
   id: string;
+  symbol?: string;
   side: "LONG" | "SHORT";
   entryPrice: number;
   entryTime: number; // For a new trade, this is the sync timestamp.
