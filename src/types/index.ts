@@ -23,27 +23,32 @@ export interface TickSsePayload {
 }
 
 export interface BackendTrade {
-  id: string;
-  side: "BUY" | "SELL";
+  id: number;
+  symbol: string;
+  side: 'LONG' | 'SHORT';
+  quantity: number;
   entryPrice: number;
   exitPrice?: number;
   pnl?: number;
-  status: "OPEN" | "CLOSED";
+  status: 'OPEN' | 'CLOSED';
   timestamp?: number; // The authoritative time of the event from the backend
+  takeProfitPrice?: number;
 }
 
 export interface Trade {
-  id: string;
-  symbol?: string;
-  side: "LONG" | "SHORT";
+  id: number;
+  symbol: string;
+  quantity: number;
+  side: 'LONG' | 'SHORT';
   entryPrice: number;
   entryTime: number; // For a new trade, this is the sync timestamp.
   exitPrice?: number;
   exitTime?: number; // For a closed trade, this is the sync timestamp.
   pnl?: number;
-  status: "OPEN" | "CLOSED";
+  status: 'OPEN' | 'CLOSED';
   // The timestamp of the event that needs to be synced with a kline.
   syncTime: number;
+  takeProfitPrice?: number;
 }
 
 export interface FsmEventPayload {

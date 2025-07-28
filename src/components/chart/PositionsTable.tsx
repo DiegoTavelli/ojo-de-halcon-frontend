@@ -52,6 +52,8 @@ export const PositionsTable: React.FC = () => {
             <tr>
               <th scope="col" className="px-4 py-2">ID</th>
               <th scope="col" className="px-4 py-2">Tipo</th>
+              <th scope="col" className="px-4 py-2">Cantidad</th>
+              <th scope="col" className="px-4 py-2">Inversión (USDT)</th>
               <th scope="col" className="px-4 py-2">Entrada</th>
               <th scope="col" className="px-4 py-2">Salida</th>
               <th scope="col" className="px-4 py-2">Estado</th>
@@ -59,20 +61,37 @@ export const PositionsTable: React.FC = () => {
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-700">
-            {trades.map((trade) => (
-              <tr key={trade.id} id={`trade-${trade.id}`} className="bg-gray-800 hover:bg-gray-700 transition-colors duration-200">
-                <td className="px-4 py-2 font-medium text-gray-50 whitespace-nowrap">{trade.id}</td>
-                <td className={`px-4 py-2 font-semibold ${getSideClass(trade.side)}`}>{trade.side}</td>
-                <td className="px-4 py-2">{trade.entryPrice.toFixed(2)}</td>
-                <td className="px-4 py-2">{formatOptionalNumber(trade.exitPrice)}</td>
-                <td className="px-4 py-2">
-                  <StatusBadge status={trade.status} />
-                </td>
-                <td className={`px-4 py-2 font-bold ${getPnlClass(trade.pnl)}`}>
-                  {formatOptionalNumber(trade.pnl)}
-                </td>
-              </tr>
-            ))}
+            {trades.map((trade) => {
+              const investment = trade.quantity * trade.entryPrice;
+              const assetName = trade.symbol.replace('USDT', '');
+              return (
+                <tr key={`${trade.id}-${trade.pnl}`} id={`trade-${trade.id}`} className="bg-gray-800 hover:bg-gray-700 transition-colors duration-200">
+                  <td className="px-4 py-2 font-medium text-gray-50 whitespace-nowrap">{trade.id}</td>
+                  <td className={`px-4 py-2 font-semibold ${getSideClass(trade.side)}`}>{trade.side}</td>
+                  <td className="px-4 py-2">{`${trade.quantity.toFixed(3)} ${assetName}`}</td>
+                  <td className="px-4 py-2">{`${investment.toFixed(2)}`}</td>
+                  <td className="px-4 py-2">{trade.entryPrice.toFixed(2)}</td>
+                  <td className="px-4 py-2">
+                    {trade.status === 'OPEN' && trade.takeProfitPrice ? (
+                      <span
+                        className="text-yellow-400"
+                        title="Take Profit Target"
+                      >
+                        {`→ ${trade.takeProfitPrice.toFixed(2)}`}
+                      </span>
+                    ) : (
+                      formatOptionalNumber(trade.exitPrice)
+                    )}
+                  </td>
+                  <td className="px-4 py-2">
+                    <StatusBadge status={trade.status} />
+                  </td>
+                  <td className={`px-4 py-2 font-bold ${getPnlClass(trade.pnl)}`}>
+                    {formatOptionalNumber(trade.pnl)}
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>

@@ -58,6 +58,8 @@ export function createBacktesting() {
         if (backendTrade) {
           const tradeForUi: Trade = {
             id: backendTrade.id,
+            symbol: backendTrade.symbol,
+            quantity: backendTrade.quantity,
             side: backendTrade.side,
             entryPrice: backendTrade.entryPrice,
             entryTime: backendTrade.timestamp,
@@ -69,6 +71,7 @@ export function createBacktesting() {
             pnl: backendTrade.pnl,
             status: backendTrade.status,
             syncTime: backendTrade.timestamp,
+            takeProfitPrice: backendTrade.takeProfitPrice,
           };
           dispatch('positions-update', tradeForUi);
         }
@@ -103,6 +106,27 @@ export function createBacktesting() {
           }
         } catch (error) {
           console.error('Failed to parse position.pnl.updated event:', error);
+        }
+      },
+    );
+
+    // Listener for account summary events
+    eventSource.addEventListener(
+      'account.summary.updated',
+      (event: MessageEvent) => {
+        try {
+          const data = JSON.parse(event.data);
+          if (data.equity !== undefined && data.unrealizedPnL !== undefined) {
+            dispatch('account-summary-update', {
+              equity: data.equity,
+              unrealizedPnL: data.unrealizedPnL,
+            });
+          }
+        } catch (error) {
+          console.error(
+            'Failed to parse account.summary.updated event:',
+            error,
+          );
         }
       },
     );

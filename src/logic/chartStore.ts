@@ -6,6 +6,8 @@ import type { Trade, Kline, Tick } from '../types';
 type State = {
   trades: Trade[];
   balance: number;
+  equity: number;
+  unrealizedPnL: number;
   speed: number;
   isConnected: boolean;
   isStarting: boolean;
@@ -32,6 +34,8 @@ function createChartStore() {
   let state: State = {
     trades: [],
     balance: 1000, // Starting balance
+    equity: 1000,
+    unrealizedPnL: 0,
     speed: 200, // Default speed
     isConnected: false,
     isStarting: false,
@@ -134,6 +138,13 @@ function createChartStore() {
   document.addEventListener('balance-update', (e: Event) => {
     const { balance } = (e as CustomEvent<{ balance: number }>).detail;
     setState({ balance });
+  });
+
+  document.addEventListener('account-summary-update', (e: Event) => {
+    const { equity, unrealizedPnL } = (
+      e as CustomEvent<{ equity: number; unrealizedPnL: number }>
+    ).detail;
+    setState({ equity, unrealizedPnL });
   });
 
   document.addEventListener('speed-change', (e: Event) => {
