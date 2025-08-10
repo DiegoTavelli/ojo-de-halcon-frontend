@@ -1,0 +1,20 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ExaminationChart from "../components/ExaminationChart/index.astro";
+---
+
+<Layout title="Examination Chart" classNames='bg-gray-900 mx-auto'>
+  <main class="p-4 bg-gray-900">
+    <!-- <h1 class="text-2xl font-bold mb-4">Trading Data Examination</h1> -->
+    
+    <div class="h-[600px]">
+      <ExaminationChart />
+    </div>
+
+    <!-- <div class="size-20 bg-amber-50"></div> -->
+
+    <div id="operations-container" class="">
+      <!-- Operations list will be injected here -->
+    </div>
+  </main>
+</Layout>
