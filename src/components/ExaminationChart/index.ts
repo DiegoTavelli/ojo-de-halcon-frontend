@@ -1,4 +1,15 @@
 import * as LightweightCharts from "lightweight-charts";
+import { createGrid, type GridOptions, ModuleRegistry, AllCommunityModule, CellStyleModule, InfiniteRowModelModule, ValidationModule, colorSchemeDarkBlue, themeQuartz } from "ag-grid-community";
+import { AG_GRID_LOCALE_ES } from "@ag-grid-community/locale";
+// import "ag-grid-community/styles/ag-grid.css";
+// import "ag-grid-community/styles/ag-theme-alpine-dark.css";
+
+ModuleRegistry.registerModules([
+  AllCommunityModule,
+  // CellStyleModule,
+  // InfiniteRowModelModule,
+  // ValidationModule,
+]);
 
 // Function to parse candle CSV data
 function parseCandleCSV(csvText: string) {
@@ -45,6 +56,20 @@ function parseSummaryCSV(csvText: string) {
   });
 }
 
+function createStatsCard(title: string, value: string) {
+  const card = document.createElement("div");
+  card.className = "bg-gray-800 p-4 rounded-lg shadow-md text-center";
+  const titleEl = document.createElement("h2");
+  titleEl.className = "text-lg font-semibold text-gray-400";
+  titleEl.textContent = title;
+  const valueEl = document.createElement("p");
+  valueEl.className = "text-2xl font-bold";
+  valueEl.textContent = value;
+  card.appendChild(titleEl);
+  card.appendChild(valueEl);
+  return card;
+}
+
 function createOperationsTable(summaryData: any[]) {
   const operationsContainer = document.getElementById("operations-container");
   if (!operationsContainer) return;
@@ -55,57 +80,81 @@ function createOperationsTable(summaryData: any[]) {
     return;
   }
 
-  const table = document.createElement("table");
-  table.className = "min-w-full bg-gray-800 text-white rounded-lg shadow-md rounded-[8px]";
-  table.innerHTML = `
-    <thead class="bg-gray-700">
-      <tr>
-        <th class="py-2 px-4 text-left">ID</th>
-        <th class="py-2 px-4 text-left">Type</th>
-        <th class="py-2 px-4 text-left">Entry Time</th>
-        <th class="py-2 px-4 text-left">Entry Price</th>
-        <th class="py-2 px-4 text-left">Exit Time</th>
-        <th class="py-2 px-4 text-left">Exit Price</th>
-        <th class="py-2 px-4 text-left">PnL</th>
-        <th class="py-2 px-4 text-left">Accum. PnL</th>
-        <th class="py-2 px-4 text-left">Exit Reason</th>
-      </tr>
-    </thead>
-    <tbody>
-    </tbody>
-  `;
-  const tbody = table.querySelector("tbody")!;
+  const title = document.createElement("h2");
+  title.className = "text-xl font-bold mb-4 text-white";
+  title.textContent = "Operations History";
 
-  summaryData.forEach((op) => {
-    const row = document.createElement("tr");
-    row.className = "border-b border-gray-700";
-
-    const pnlColor = op.pnl > 0 ? "text-green-500" : "text-red-500";
-
-    row.innerHTML = `
-      <td class="py-2 px-4">${op.operation_id}</td>
-      <td class="py-2 px-4">${op.type}</td>
-      <td class="py-2 px-4">${new Date(
-        op.entry_timestamp * 1000
-      ).toLocaleString()}</td>
-      <td class="py-2 px-4">${op.entry_price.toFixed(2)}</td>
-      <td class="py-2 px-4">${new Date(
-        op.exit_timestamp * 1000
-      ).toLocaleString()}</td>
-      <td class="py-2 px-4">${op.exit_price.toFixed(2)}</td>
-      <td class="py-2 px-4 ${pnlColor}">${op.pnl.toFixed(2)}</td>
-      <td class="py-2 px-4">${op.accumulated_pnl.toFixed(2)}</td>
-      <td class="py-2 px-4">${op.exit_reason}</td>
-    `;
-    tbody.appendChild(row);
-  });
+  const gridDiv = document.createElement("div");
+  gridDiv.className = "ag-theme-alpine-dark h-96 w-full";
 
   operationsContainer.innerHTML = ""; // Clear previous content
-  operationsContainer.appendChild(table);
+  operationsContainer.appendChild(title);
+  operationsContainer.appendChild(gridDiv);
+
+  const gridOptions: GridOptions = {
+    rowData: summaryData,
+    theme: themeQuartz.withPart(colorSchemeDarkBlue),
+    localeText: AG_GRID_LOCALE_ES,
+    columnDefs: [
+      { field: "operation_id", headerName: "ID", filter: true, sortable: true },
+      { field: "type", filter: true, sortable: true },
+      {
+        field: "entry_timestamp",
+        headerName: "Entry Time",
+        valueFormatter: (params) =>
+          new Date(params.value * 1000).toLocaleString(),
+        filter: true,
+        sortable: true,
+      },
+      {
+        field: "entry_price",
+        headerName: "Entry Price",
+        valueFormatter: (params) => params.value.toFixed(2),
+        filter: true,
+        sortable: true,
+      },
+      {
+        field: "exit_timestamp",
+        headerName: "Exit Time",
+        valueFormatter: (params) =>
+          new Date(params.value * 1000).toLocaleString(),
+        filter: true,
+        sortable: true,
+      },
+      {
+        field: "exit_price",
+        headerName: "Exit Price",
+        valueFormatter: (params) => params.value.toFixed(2),
+        filter: true,
+        sortable: true,
+      },
+      {
+        field: "pnl",
+        headerName: "PnL",
+        valueFormatter: (params) => params.value.toFixed(2),
+        cellStyle: (params) =>
+          params.value > 0 ? { color: "green" } : { color: "red" },
+        filter: true,
+        sortable: true,
+      },
+      {
+        field: "accumulated_pnl",
+        headerName: "Accum. PnL",
+        valueFormatter: (params) => params.value.toFixed(2),
+        filter: true,
+        sortable: true,
+      },
+      { field: "exit_reason", headerName: "Exit Reason", filter: true, sortable: true },
+    ],
+    domLayout: "autoHeight",
+  };
+
+  createGrid(gridDiv, gridOptions);
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
   const container = document.getElementById("chart-container")!;
+  const statsContainer = document.getElementById("stats-container")!;
 
   const chartOptions: LightweightCharts.DeepPartial<LightweightCharts.ChartOptions> =
     {
@@ -244,14 +293,14 @@ document.addEventListener("DOMContentLoaded", async () => {
         position: op.type === "long" ? "belowBar" : "aboveBar",
         color: op.type === "long" ? "#26a69a" : "#ef5350",
         shape: op.type === "long" ? "arrowUp" : "arrowDown",
-        text: `${op.operation_id} Enter ${op.type} @ ${op.entry_price.toFixed(2)}`,
+        text: `Enter ${op.type} @ ${op.entry_price.toFixed(2)}`,
       },
       {
         time: op.exit_timestamp as LightweightCharts.UTCTimestamp,
         position: op.type === "long" ? "aboveBar" : "belowBar",
         color: "#555",
         shape: "square",
-        text: `${op.operation_id} Exit ${op.type} @ ${op.exit_price.toFixed(2)}`,
+        text: `Exit ${op.type} @ ${op.exit_price.toFixed(2)}`,
       },
     ]);
 
@@ -271,6 +320,13 @@ document.addEventListener("DOMContentLoaded", async () => {
         : 0;
     const totalOperations = summaryData.length;
 
+    // statsContainer.innerHTML = ""; // Clear existing stats
+    // statsContainer.appendChild(
+    //   createStatsCard("Total Realized PnL", `${lastPnl.toFixed(2)}`)
+    // );
+    // statsContainer.appendChild(
+    //   createStatsCard("Total Operations", totalOperations.toString())
+    // );
     createOperationsTable(summaryData);
   } catch (error) {
     console.error("Error fetching or parsing CSV data:", error);
