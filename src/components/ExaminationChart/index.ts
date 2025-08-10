@@ -91,6 +91,21 @@ function createOperationsTable(summaryData: any[]) {
   operationsContainer.appendChild(title);
   operationsContainer.appendChild(gridDiv);
 
+  const dateFilterParams = {
+    comparator: (filterLocalDateAtMidnight: Date, cellValue: number) => {
+      const cellDate = new Date(cellValue * 1000);
+      cellDate.setHours(0, 0, 0, 0);
+      const filterTime = filterLocalDateAtMidnight.getTime();
+      const cellTime = cellDate.getTime();
+      if (cellTime < filterTime) {
+        return -1;
+      } else if (cellTime > filterTime) {
+        return 1;
+      }
+      return 0;
+    },
+  };
+
   const gridOptions: GridOptions = {
     rowData: summaryData,
     theme: themeQuartz.withPart(colorSchemeDarkBlue),
@@ -103,7 +118,8 @@ function createOperationsTable(summaryData: any[]) {
         headerName: "Entry Time",
         valueFormatter: (params) =>
           new Date(params.value * 1000).toLocaleString(),
-        filter: true,
+        filter: "agDateColumnFilter",
+        filterParams: dateFilterParams,
         sortable: true,
       },
       {
@@ -118,7 +134,8 @@ function createOperationsTable(summaryData: any[]) {
         headerName: "Exit Time",
         valueFormatter: (params) =>
           new Date(params.value * 1000).toLocaleString(),
-        filter: true,
+        filter: "agDateColumnFilter",
+        filterParams: dateFilterParams,
         sortable: true,
       },
       {
@@ -293,14 +310,14 @@ document.addEventListener("DOMContentLoaded", async () => {
         position: op.type === "long" ? "belowBar" : "aboveBar",
         color: op.type === "long" ? "#26a69a" : "#ef5350",
         shape: op.type === "long" ? "arrowUp" : "arrowDown",
-        text: `Enter ${op.type} @ ${op.entry_price.toFixed(2)}`,
+        text: `${op.operation_id} Enter ${op.type} @ ${op.entry_price.toFixed(2)}`,
       },
       {
         time: op.exit_timestamp as LightweightCharts.UTCTimestamp,
         position: op.type === "long" ? "aboveBar" : "belowBar",
         color: "#555",
         shape: "square",
-        text: `Exit ${op.type} @ ${op.exit_price.toFixed(2)}`,
+        text: `${op.operation_id} Exit ${op.type} @ ${op.exit_price.toFixed(2)}`,
       },
     ]);
 
