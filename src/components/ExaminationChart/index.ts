@@ -1,5 +1,5 @@
 import * as LightweightCharts from "lightweight-charts";
-import { createGrid, type GridOptions, ModuleRegistry, AllCommunityModule, CellStyleModule, InfiniteRowModelModule, ValidationModule, colorSchemeDarkBlue, themeQuartz } from "ag-grid-community";
+import { createGrid, type GridOptions, ModuleRegistry, AllCommunityModule, colorSchemeDarkBlue, themeQuartz } from "ag-grid-community";
 import { AG_GRID_LOCALE_ES } from "@ag-grid-community/locale";
 // import "ag-grid-community/styles/ag-grid.css";
 // import "ag-grid-community/styles/ag-theme-alpine-dark.css";
@@ -49,20 +49,6 @@ function parseSummaryCSV(csvText: string) {
     });
     return row;
   });
-}
-
-function createStatsCard(title: string, value: string) {
-  const card = document.createElement("div");
-  card.className = "bg-gray-800 p-4 rounded-lg shadow-md text-center";
-  const titleEl = document.createElement("h2");
-  titleEl.className = "text-lg font-semibold text-gray-400";
-  titleEl.textContent = title;
-  const valueEl = document.createElement("p");
-  valueEl.className = "text-2xl font-bold";
-  valueEl.textContent = value;
-  card.appendChild(titleEl);
-  card.appendChild(valueEl);
-  return card;
 }
 
 function createOperationsTable(summaryData: any[]) {
@@ -299,7 +285,7 @@ function setup(candleCsvText: string, summaryCsvText: string) {
         value: op.accumulated_pnl,
       }));
   
-      const tradeMarkers = summaryData.flatMap((op) => [
+      const tradeMarkers: LightweightCharts.SeriesMarker<LightweightCharts.Time>[] = summaryData.flatMap((op) => [
         {
           time: op.entry_timestamp as LightweightCharts.UTCTimestamp,
           position: op.type === "long" ? "belowBar" : "aboveBar",
@@ -323,14 +309,7 @@ function setup(candleCsvText: string, summaryCsvText: string) {
       ema7Series.setData(ema7Data);
       ema25Series.setData(ema25Data);
       ema99Series.setData(ema99Data);
-      // pnlSeries.setData(pnlData);
-  
-      // Calculate and display stats
-      const lastPnl =
-        summaryData.length > 0
-          ? summaryData[summaryData.length - 1].accumulated_pnl
-          : 0;
-      const totalOperations = summaryData.length;
+      pnlSeries.setData(pnlData);
   
       createOperationsTable(summaryData);
     } catch (error) {

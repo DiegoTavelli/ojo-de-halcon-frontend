@@ -2,15 +2,56 @@
 import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const tools = [
+  {
+    href: "/chart",
+    title: "Simulador de Trading",
+    description: "Ejecuta backtesting en tiempo real, observa las operaciones y analiza el balance y la equidad de tu estrategia.",
+    icon: "M3 17.25V3.75A1.75 1.75 0 0 1 4.75 2h14.5A1.75 1.75 0 0 1 21 3.75v13.5A1.75 1.75 0 0 1 19.25 22H4.75A1.75 1.75 0 0 1 3 20.25V19.5",
+  },
+  {
+    href: "/examination",
+    title: "Gráfico de Examinación",
+    description: "Carga y analiza datos de velas y operaciones pasadas. Ideal para un estudio detallado post-backtesting.",
+    icon: "M10.5 4.5h9m-9 3h9m-9 3h9m-9 3h9M3 4.5h3v15H3v-15Z",
+  },
+  {
+    href: "/pnl",
+    title: "Gráfico de PnL",
+    description: "Visualiza la curva de rendimiento de tu estrategia. Carga tu resumen de operaciones y mira la evolución del PnL acumulado.",
+    icon: "m3.75 17.25 4.5-4.5 3 3L18.75 6.75",
+  }
+];
 ---
 
 <Layout>
-	<Welcome />
-	<div class="text-center mt-8">
-		<a href="/examination" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
-			Go to Examination Chart
-		</a>
-	</div>
+    <Welcome />
+
+    <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {tools.map(tool => (
+                <a 
+                    href={tool.href} 
+                    class="group relative block bg-card border border-border rounded-2xl overflow-hidden transition-all duration-300 hover:border-primary/80 hover:shadow-2xl hover:shadow-primary/20"
+                >
+                    <div class="p-8">
+                        <div class="flex-shrink-0">
+                            <svg class="h-10 w-10 text-primary" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d={tool.icon} />
+                            </svg>
+                        </div>
+                        <div class="mt-6">
+                            <h3 class="text-xl font-bold text-card-foreground">{tool.title}</h3>
+                            <p class="mt-3 text-base text-muted-foreground">{tool.description}</p>
+                        </div>
+                        <div class="mt-8">
+                            <span class="text-md font-semibold text-primary group-hover:text-indigo-300 transition-colors">
+                                Abrir Herramienta &rarr;
+                            </span>
+                        </div>
+                    </div>
+                </a>
+            ))}
+        </div>
+    </div>
 </Layout>
