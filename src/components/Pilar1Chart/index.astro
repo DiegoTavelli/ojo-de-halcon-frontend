@@ -1,0 +1,68 @@
+---
+---
+
+<div class="w-full">
+  <!-- Symbol selector + timeframe -->
+  <div class="flex items-center gap-3 mb-4">
+    <button data-symbol="SOLUSDT"
+      class="symbol-btn px-5 py-2 rounded-lg font-semibold text-sm transition-all bg-teal-600 text-white">
+      SOL / USDT
+    </button>
+    <button data-symbol="ADAUSDT"
+      class="symbol-btn px-5 py-2 rounded-lg font-semibold text-sm transition-all bg-gray-700 text-gray-300 hover:bg-gray-600">
+      ADA / USDT
+    </button>
+    <div class="flex rounded-lg overflow-hidden border border-gray-700 text-xs font-mono">
+      <button data-tf="1h"
+        class="tf-btn px-3 py-1 bg-indigo-800 text-indigo-200">1h</button>
+      <button data-tf="4h"
+        class="tf-btn px-3 py-1 bg-gray-800 text-gray-500">4h</button>
+    </div>
+    <span class="text-xs text-gray-600">señales en 4h</span>
+    <div id="status-msg" class="ml-2 text-sm text-gray-400"></div>
+  </div>
+
+  <!-- Strategy toggles -->
+  <div class="flex gap-2 mb-4">
+    <button data-strategy="neutral"
+      class="strategy-btn px-4 py-1.5 rounded-lg text-sm font-semibold border-2 transition-all
+             bg-blue-900 border-blue-500 text-blue-200">
+      ▦ Grid Neutral
+    </button>
+    <button data-strategy="long"
+      class="strategy-btn px-4 py-1.5 rounded-lg text-sm font-semibold border-2 transition-all
+             bg-emerald-900 border-emerald-500 text-emerald-200">
+      ↑ LONG
+    </button>
+    <button data-strategy="short"
+      class="strategy-btn px-4 py-1.5 rounded-lg text-sm font-semibold border-2 transition-all
+             bg-rose-900 border-rose-500 text-rose-200">
+      ↓ SHORT
+    </button>
+    <span class="ml-2 self-center text-xs text-gray-500">Clic para mostrar / ocultar</span>
+  </div>
+
+  <!-- Legend -->
+  <div class="flex flex-wrap gap-x-5 gap-y-1 mb-3 text-xs text-gray-500">
+    <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 rounded-full bg-teal-400"></span>Entrada LONG</span>
+    <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 rounded-full bg-red-400"></span>Entrada SHORT</span>
+    <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 rounded-full bg-amber-400"></span>Pico / Mínimo</span>
+    <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 rounded-full bg-gray-400"></span>Salida Trailing</span>
+    <span class="flex items-center gap-1"><span class="inline-block w-3 h-3 rounded-full bg-orange-400"></span>Stop emergencia</span>
+    <span class="flex items-center gap-1">
+      <span class="inline-block w-6 border-t-2 border-dashed border-blue-400"></span>Rango grid (ER filtrado)
+    </span>
+  </div>
+
+  <!-- Chart -->
+  <div id="chart-container" class="w-full h-[65vh] rounded-lg overflow-hidden shadow-2xl mb-6 bg-[#1a1e26]">
+    <div id="chart-placeholder" class="flex items-center justify-center h-full text-gray-500 text-sm">
+      Cargando datos...
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div id="operations-container" class="w-full"></div>
+</div>
+
+<script src="./index.ts"></script>
