@@ -11,7 +11,7 @@ ModuleRegistry.registerModules([AllCommunityModule]);
 
 function parseCandleCSV(text: string) {
   const lines   = text.trim().split("\n");
-  const headers = lines[0].split(",");
+  const headers = lines[0].split(",").map(h => h.trim());
   return lines.slice(1).map((line) => {
     const values = line.split(",");
     const row: Record<string, any> = {};
@@ -28,7 +28,7 @@ function parseCandleCSV(text: string) {
 function parseOpsCSV(text: string): any[] {
   const lines = text.trim().split("\n");
   if (lines.length < 2) return [];
-  const headers = lines[0].split(",");
+  const headers = lines[0].split(",").map(h => h.trim());
   return lines.slice(1).map((line) => {
     const values: string[] = [];
     let cur = "", inQ = false;
@@ -256,7 +256,7 @@ function buildChart(candleText: string, longText: string, shortText: string) {
   };
 
   for (const r of candleData) {
-    if (r.range_min !== null) {
+    if (r.range_min != null) {
       segLow.push({ time: r.timestamp as LightweightCharts.UTCTimestamp, value: r.range_min });
       segUp.push({  time: r.timestamp as LightweightCharts.UTCTimestamp, value: r.range_max });
     } else {
