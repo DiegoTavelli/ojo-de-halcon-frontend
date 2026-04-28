@@ -20,10 +20,9 @@ interface SmartTrade {
   result: 'TP' | 'SL' | 'MAX_TIME';
   pnl: number; win: boolean;
   capitalUsed: number;
-  // Snapshot del detector en el momento de entrada
   detectorSnapshot: string;
-  // Decisión de Claude
   claudeResponse: string;
+  claudeDecision?: 'ENTRAR' | 'ESPERAR' | 'SKIP';
 }
 
 interface OrderBlock  { high: number; low: number; bias: 'BULLISH'|'BEARISH'; ts: number; invalidatedAt: number|null; }
@@ -65,10 +64,13 @@ let bbSeriesAll: LightweightCharts.ISeriesApi<any>[] = [];
 
 let markersEntriesShort: LightweightCharts.SeriesMarker<LightweightCharts.Time>[] = [];
 let markersEntriesLong:  LightweightCharts.SeriesMarker<LightweightCharts.Time>[] = [];
-let markersTP:   LightweightCharts.SeriesMarker<LightweightCharts.Time>[] = [];
-let markersSL:   LightweightCharts.SeriesMarker<LightweightCharts.Time>[] = [];
-let markersMAX:  LightweightCharts.SeriesMarker<LightweightCharts.Time>[] = [];
-let markersStruct: LightweightCharts.SeriesMarker<LightweightCharts.Time>[] = [];
+let markersTPShort:  LightweightCharts.SeriesMarker<LightweightCharts.Time>[] = [];
+let markersTPLong:   LightweightCharts.SeriesMarker<LightweightCharts.Time>[] = [];
+let markersSLShort:  LightweightCharts.SeriesMarker<LightweightCharts.Time>[] = [];
+let markersSLLong:   LightweightCharts.SeriesMarker<LightweightCharts.Time>[] = [];
+let markersMAXShort: LightweightCharts.SeriesMarker<LightweightCharts.Time>[] = [];
+let markersMAXLong:  LightweightCharts.SeriesMarker<LightweightCharts.Time>[] = [];
+let markersStruct:   LightweightCharts.SeriesMarker<LightweightCharts.Time>[] = [];
 
 type LayerKey = 'entries-short' | 'entries-long' | 'tp' | 'sl' | 'max' | 'structure' | 'bb';
 
@@ -83,10 +85,31 @@ const vis: Record<LayerKey, boolean> = {
 };
 
 let allTrades: SmartTrade[] = [];
-// navStep: índice global — cada trade ocupa 2 pasos (0=ENTRADA, 1=SALIDA)
-let navStep = 0;
+let navTrades: SmartTrade[] = [];
+let navStep   = 0;
+let baseLeverage  = 7;
+let activeLeverage = 7;
+let dateFrom: number | null = null;
+let dateTo:   number | null = null;
+let lastCandles: Candle[] = [];
+let lastData: SmartFile | null = null;
 
-function navTotal() { return allTrades.length * 2; }
+function tradesInRange(): SmartTrade[] {
+  return allTrades.filter(t => {
+    if (dateFrom && t.entryTime < dateFrom) return false;
+    if (dateTo   && t.entryTime > dateTo)   return false;
+    if (t.direction === 'SHORT' && !vis['entries-short']) return false;
+    if (t.direction === 'LONG'  && !vis['entries-long'])  return false;
+    return true;
+  });
+}
+
+// Devuelve el PnL ajustado al leverage activo
+function adjPnl(rawPnl: number) {
+  return rawPnl * activeLeverage / baseLeverage;
+}
+
+function navTotal() { return navTrades.length * 2; }
 
 function exitSummary(t: SmartTrade): string {
   const pnlSign  = t.pnl >= 0 ? '+' : '';
@@ -103,8 +126,8 @@ function exitSummary(t: SmartTrade): string {
     `Entrada   : $${t.entryPrice.toFixed(3)}\n` +
     `Salida    : $${t.exitPrice.toFixed(3)}\n` +
     `Duración  : ${durStr}\n` +
-    `P&L       : ${pnlSign}$${t.pnl.toFixed(2)}\n` +
-    `Capital   : $${(t.capitalUsed + t.pnl).toFixed(2)} (era $${t.capitalUsed.toFixed(2)})\n` +
+    `P&L       : ${pnlSign}$${adjPnl(t.pnl).toFixed(2)}${activeLeverage !== baseLeverage ? ` (${activeLeverage}x)` : ''}\n` +
+    `Capital   : $${(t.capitalUsed + adjPnl(t.pnl)).toFixed(2)} (era $${t.capitalUsed.toFixed(2)})\n` +
     (t.result === 'TP'
       ? `\nEl setup BB+SMC respondió según lo esperado.\nSL nunca fue amenazado.`
       : t.result === 'SL'
@@ -116,12 +139,12 @@ function exitSummary(t: SmartTrade): string {
 // ─── Navigator ───────────────────────────────────────────────────────────────
 
 function showStep(step: number) {
-  if (!allTrades.length) return;
+  if (!navTrades.length) return;
   navStep = Math.max(0, Math.min(step, navTotal() - 1));
 
   const tradeIdx = Math.floor(navStep / 2);
   const phase    = navStep % 2 === 0 ? 'ENTRADA' : 'SALIDA';
-  const t        = allTrades[tradeIdx];
+  const t        = navTrades[tradeIdx];
 
   const navLabel = document.getElementById('nav-label')!;
   const navDate  = document.getElementById('nav-date')!;
@@ -137,11 +160,13 @@ function showStep(step: number) {
     navDate.textContent = fmtDate(t.entryTime);
   } else {
     const resColor = t.result === 'TP' ? 'text-emerald-400' : t.result === 'SL' ? 'text-red-400' : 'text-gray-400';
+    const adjP = adjPnl(t.pnl);
+    const adjSign = adjP >= 0 ? '+' : '';
     navLabel.innerHTML =
       `<span class="font-bold">#${t.id}</span> ` +
       `<span class="${t.direction === 'SHORT' ? 'text-cyan-400' : 'text-emerald-400'}">${t.direction}</span> ` +
       `<span class="${resColor}">${t.result}</span> ` +
-      `<span class="${t.pnl >= 0 ? 'text-emerald-400' : 'text-red-400'}">${pnlSign}$${t.pnl.toFixed(2)}</span>`;
+      `<span class="${adjP >= 0 ? 'text-emerald-400' : 'text-red-400'}">${adjSign}$${adjP.toFixed(2)}</span>`;
     navDate.textContent = fmtDate(t.exitTime);
   }
 
@@ -153,10 +178,12 @@ function showStep(step: number) {
     detectorEl.textContent = t.detectorSnapshot || '— sin snapshot —';
   } else {
     if (detectorHeader) detectorHeader.textContent = 'RESULTADO';
+    const adjP  = adjPnl(t.pnl);
+    const adjSign = adjP >= 0 ? '+' : '';
     detectorEl.textContent =
       `[EXIT:${t.direction}:${t.result}]\n` +
       `entrada=$${t.entryPrice.toFixed(3)} → salida=$${t.exitPrice.toFixed(3)}\n` +
-      `pnl=${pnlSign}$${t.pnl.toFixed(2)} | capital=$${(t.capitalUsed + t.pnl).toFixed(2)}\n` +
+      `pnl=${adjSign}$${adjP.toFixed(2)}${activeLeverage !== baseLeverage ? ` (${activeLeverage}x)` : ''} | capital=$${(t.capitalUsed + adjP).toFixed(2)}\n` +
       `duración: ${Math.round((t.exitTime - t.entryTime)/60)}m`;
   }
 
@@ -185,23 +212,17 @@ function showStep(step: number) {
       : t.result === 'TP' ? 'bg-emerald-400' : t.result === 'SL' ? 'bg-red-400' : 'bg-gray-400'
   }`;
 
-  // Zoom del chart:
-  //   ENTRADA: entrada ±8h (contexto pre-entrada + inicio del trade)
-  //   SALIDA:  entrada -2h hasta salida +3h (trade completo)
   if (chart) {
-    const from = phase === 'ENTRADA'
-      ? (t.entryTime - 28800) as LightweightCharts.UTCTimestamp
-      : (t.entryTime - 7200)  as LightweightCharts.UTCTimestamp;
-    const to   = phase === 'ENTRADA'
-      ? (t.entryTime + 28800) as LightweightCharts.UTCTimestamp
-      : (t.exitTime  + 10800) as LightweightCharts.UTCTimestamp;
+    const from = (t.entryTime - 86400) as LightweightCharts.UTCTimestamp;
+    const to   = (t.exitTime  + 43200) as LightweightCharts.UTCTimestamp;
     chart.timeScale().setVisibleRange({ from, to });
   }
 }
 
-// Mantener compatibilidad: tabla usa índice de trade
-function showTradePanel(tradeIdx: number) {
-  showStep(tradeIdx * 2);
+// Desde la tabla: buscar el trade en navTrades por id
+function showTradePanel(tradeId: number) {
+  const idx = navTrades.findIndex(t => t.id === tradeId);
+  if (idx >= 0) showStep(idx * 2);
 }
 
 // ─── Tabla AG-Grid ────────────────────────────────────────────────────────────
@@ -227,13 +248,10 @@ function buildTable(trades: SmartTrade[]) {
         cellStyle: (p: any) => ({ color: p.value === 'TP' ? '#34d399' : p.value === 'SL' ? '#f87171' : '#9ca3af' }) },
       { field: 'capitalUsed', headerName: 'Capital', valueFormatter: (p: any) => `$${p.value?.toFixed(2)}`, width: 100 },
       { field: 'pnl', headerName: 'PnL (USD)', width: 110, sortable: true,
-        valueFormatter: (p: any) => p.value >= 0 ? `+$${p.value}` : `-$${Math.abs(p.value)}`,
+        valueFormatter: (p: any) => { const v = adjPnl(p.value); return v >= 0 ? `+$${v.toFixed(2)}` : `-$${Math.abs(v).toFixed(2)}`; },
         cellStyle: (p: any) => ({ color: p.value >= 0 ? '#34d399' : '#f87171' }) },
     ],
-    onRowClicked: (e: any) => {
-      const idx = allTrades.findIndex(t => t.id === e.data.id);
-      if (idx >= 0) showTradePanel(idx);
-    },
+    onRowClicked: (e: any) => showTradePanel(e.data.id),
   };
   createGrid(gridDiv, gridOptions);
 }
@@ -243,14 +261,30 @@ function buildTable(trades: SmartTrade[]) {
 function applyVisibility() {
   if (!candleSeriesRef) return;
 
+  // Recalcular navTrades con el rango de fechas activo
+  const hasFilter = allTrades.some(t => t.claudeDecision);
+  const ranged    = tradesInRange();
+  navTrades = hasFilter ? ranged.filter(t => t.claudeDecision === 'ENTRAR') : ranged;
+  buildTable(navTrades);
+
   bbSeriesAll.forEach(s => s.applyOptions({ visible: vis.bb }));
 
   const active: LightweightCharts.SeriesMarker<LightweightCharts.Time>[] = [];
   if (vis['entries-short']) active.push(...markersEntriesShort);
   if (vis['entries-long'])  active.push(...markersEntriesLong);
-  if (vis.tp)        active.push(...markersTP);
-  if (vis.sl)        active.push(...markersSL);
-  if (vis.max)       active.push(...markersMAX);
+  // TP/SL/MAX siguen a las direcciones activas
+  if (vis.tp) {
+    if (vis['entries-short']) active.push(...markersTPShort);
+    if (vis['entries-long'])  active.push(...markersTPLong);
+  }
+  if (vis.sl) {
+    if (vis['entries-short']) active.push(...markersSLShort);
+    if (vis['entries-long'])  active.push(...markersSLLong);
+  }
+  if (vis.max) {
+    if (vis['entries-short']) active.push(...markersMAXShort);
+    if (vis['entries-long'])  active.push(...markersMAXLong);
+  }
   if (vis.structure) active.push(...markersStruct);
   active.sort((a, b) => (a.time as number) - (b.time as number));
 
@@ -261,26 +295,40 @@ function applyVisibility() {
   const statsBar = document.getElementById('stats-bar')!;
   if (allTrades.length) {
     statsBar.style.display = 'flex';
-    const wins     = allTrades.filter(t => t.pnl > 0).length;
-    const totalPnl = allTrades.reduce((a, t) => a + t.pnl, 0);
-    const wr       = (wins / allTrades.length * 100).toFixed(1);
-    const shorts   = allTrades.filter(t => t.direction === 'SHORT');
-    const longs    = allTrades.filter(t => t.direction === 'LONG');
-    const finalCap = allTrades.at(-1) ? allTrades.at(-1)!.capitalUsed + allTrades.at(-1)!.pnl : 0;
-    statsBar.innerHTML = `
-      <span>📊 <b>${allTrades.length}</b> trades</span>
-      <span>↓ <b class="text-cyan-400">${shorts.length}</b> SHORT · ↑ <b class="text-emerald-400">${longs.length}</b> LONG</span>
-      <span>WR: <b class="${+wr >= 45 ? 'text-emerald-400' : 'text-red-400'}">${wr}%</b></span>
-      <span>PnL: <b class="${totalPnl >= 0 ? 'text-emerald-400' : 'text-red-400'}">${totalPnl >= 0 ? '+' : ''}$${totalPnl.toFixed(2)}</b></span>
-      <span>Capital: <b class="text-indigo-400">$${finalCap.toFixed(2)}</b></span>
-      <span>TP: <b class="text-emerald-400">${allTrades.filter(t => t.result === 'TP').length}</b> · SL: <b class="text-red-400">${allTrades.filter(t => t.result === 'SL').length}</b></span>
+
+    const mPnl  = ranged.reduce((a, t) => a + adjPnl(t.pnl), 0);
+    const mWins = ranged.filter(t => t.pnl > 0).length;
+    const mWr   = ranged.length ? (mWins / ranged.length * 100).toFixed(1) : '0';
+
+    const approved  = ranged.filter(t => !t.claudeDecision || t.claudeDecision === 'ENTRAR');
+    const skipped   = ranged.filter(t => t.claudeDecision === 'SKIP' || t.claudeDecision === 'ESPERAR');
+    const cPnl      = approved.reduce((a, t) => a + adjPnl(t.pnl), 0);
+    const cWins     = approved.filter(t => t.pnl > 0).length;
+    const cWr       = approved.length ? (cWins / approved.length * 100).toFixed(1) : '—';
+    const cShorts   = approved.filter(t => t.direction === 'SHORT').length;
+    const cLongs    = approved.filter(t => t.direction === 'LONG').length;
+    const hasFilter = skipped.length > 0;
+
+    statsBar.innerHTML = hasFilter ? `
+      <span class="text-gray-500 text-xs uppercase tracking-wide self-center">Mecánico</span>
+      <span>📊 <b>${ranged.length}</b> trades · WR <b class="text-red-400">${mWr}%</b> · PnL <b class="${mPnl >= 0 ? 'text-emerald-400' : 'text-red-400'}">${mPnl >= 0 ? '+' : ''}$${mPnl.toFixed(2)}</b></span>
+      <span class="text-gray-600">│</span>
+      <span class="text-gray-500 text-xs uppercase tracking-wide self-center">Claude</span>
+      <span>✅ <b>${approved.length}</b> aprobados · ↓<b class="text-cyan-400">${cShorts}</b> ↑<b class="text-emerald-400">${cLongs}</b> · WR <b class="${+cWr >= 40 ? 'text-emerald-400' : 'text-yellow-400'}">${cWr}%</b> · PnL <b class="${cPnl >= 0 ? 'text-emerald-400' : 'text-red-400'}">${cPnl >= 0 ? '+' : ''}$${cPnl.toFixed(2)}</b></span>
+      <span>🚫 <b class="text-gray-400">${skipped.length}</b> descartados · TP <b class="text-emerald-400">${approved.filter(t => t.result === 'TP').length}</b> · SL <b class="text-red-400">${approved.filter(t => t.result === 'SL').length}</b></span>
+    ` : `
+      <span>📊 <b>${ranged.length}</b> trades</span>
+      <span>↓ <b class="text-cyan-400">${ranged.filter(t=>t.direction==='SHORT').length}</b> SHORT · ↑ <b class="text-emerald-400">${ranged.filter(t=>t.direction==='LONG').length}</b> LONG</span>
+      <span>WR: <b class="${+mWr >= 45 ? 'text-emerald-400' : 'text-red-400'}">${mWr}%</b></span>
+      <span>PnL: <b class="${mPnl >= 0 ? 'text-emerald-400' : 'text-red-400'}">${mPnl >= 0 ? '+' : ''}$${mPnl.toFixed(2)}</b></span>
+      <span>TP: <b class="text-emerald-400">${ranged.filter(t => t.result === 'TP').length}</b> · SL: <b class="text-red-400">${ranged.filter(t => t.result === 'SL').length}</b></span>
     `;
   } else {
     statsBar.style.display = 'none';
   }
 
   updateButtons();
-  buildTable(allTrades);
+  buildTable(navTrades);
 }
 
 function updateButtons() {
@@ -300,8 +348,14 @@ function buildChart(candles: Candle[], data: SmartFile) {
   markersHandle = null;
   bbSeriesAll = [];
   markersEntriesShort = []; markersEntriesLong = [];
-  markersTP = []; markersSL = []; markersMAX = []; markersStruct = [];
-  allTrades = data.trades;
+  markersTPShort = []; markersTPLong = [];
+  markersSLShort = []; markersSLLong = [];
+  markersMAXShort = []; markersMAXLong = [];
+  markersStruct = [];
+  allTrades  = data.trades;
+  const hasFilter = allTrades.some(t => t.claudeDecision);
+  const rangedAll = tradesInRange();
+  navTrades  = hasFilter ? rangedAll.filter(t => t.claudeDecision === 'ENTRAR') : rangedAll;
 
   chart = LightweightCharts.createChart(container, {
     layout: {
@@ -351,8 +405,11 @@ function buildChart(candles: Candle[], data: SmartFile) {
   bb20u.setData(toSeries('bb20_upper')); bb20l.setData(toSeries('bb20_lower'));
   bbSeriesAll.push(bb4u, bb4l, bb20u, bb20l);
 
-  // Markers de trades
+  // Markers de trades — solo los aprobados por Claude (ENTRAR), o todos si no hay filtro
   for (const t of data.trades) {
+    if (dateFrom && t.entryTime < dateFrom) continue;
+    if (dateTo   && t.entryTime > dateTo)   continue;
+    if (hasFilter && t.claudeDecision !== 'ENTRAR') continue;
     const isShort = t.direction === 'SHORT';
     const entryMarker: LightweightCharts.SeriesMarker<LightweightCharts.Time> = {
       time: t.entryTime as LightweightCharts.UTCTimestamp,
@@ -371,9 +428,9 @@ function buildChart(candles: Candle[], data: SmartFile) {
       color: exitColor, shape: 'circle',
       text: `#${t.id} ${t.result} $${t.exitPrice.toFixed(2)} ${t.pnl >= 0 ? '+' : ''}$${t.pnl}`,
     };
-    if (t.result === 'TP') markersTP.push(exitMarker);
-    else if (t.result === 'SL') markersSL.push(exitMarker);
-    else markersMAX.push(exitMarker);
+    if (t.result === 'TP')       { if (isShort) markersTPShort.push(exitMarker);  else markersTPLong.push(exitMarker);  }
+    else if (t.result === 'SL')  { if (isShort) markersSLShort.push(exitMarker);  else markersSLLong.push(exitMarker);  }
+    else                         { if (isShort) markersMAXShort.push(exitMarker); else markersMAXLong.push(exitMarker); }
   }
 
   // OB + CHoCH como estructura
@@ -435,14 +492,28 @@ async function loadData(symbol: string) {
       candleRes.text(),
       tradesRes.json(),
     ]);
+    // Leverage base del export
+    baseLeverage   = rawData.params?.leverage ?? 7;
+    activeLeverage = baseLeverage;
+    // Sincronizar botón activo con el leverage del JSON
+    document.querySelectorAll<HTMLButtonElement>('.lev-btn').forEach(b => {
+      const match = parseInt(b.dataset.lev!) === baseLeverage;
+      b.classList.toggle('border-indigo-500', match);
+      b.classList.toggle('text-indigo-300', match);
+      b.classList.toggle('bg-indigo-900/40', match);
+      b.classList.toggle('border-gray-700', !match);
+      b.classList.toggle('text-gray-500', !match);
+    });
+
     // Normalizar: agregar campos opcionales si no existen (compatibilidad con export V1)
     const tradesData: SmartFile = {
       ...rawData,
-      trades: (rawData.trades as any[]).map((t: any, i: number) => ({
+      trades: (rawData.trades as any[]).map((t: any) => ({
         ...t,
-        capitalUsed: t.capitalUsed ?? rawData.params?.capital ?? 200,
+        capitalUsed:      t.capitalUsed      ?? rawData.params?.capital ?? 200,
         detectorSnapshot: t.detectorSnapshot ?? '',
         claudeResponse:   t.claudeResponse   ?? '',
+        claudeDecision:   t.claudeDecision   ?? undefined,
       })),
     };
     const candles = parseCandleCSV(candleText);
@@ -452,6 +523,8 @@ async function loadData(symbol: string) {
       `${tradesData.trades.length} trades · ${nShort} SHORT · ${nLong} LONG · ` +
       `generado ${new Date(tradesData.generatedAt).toLocaleDateString('es-AR')}`;
     detectorDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+    lastCandles = candles;
+    lastData    = tradesData;
     buildChart(candles, tradesData);
   } catch (err) {
     detectorLabel.textContent = '❌ Error al cargar datos';
@@ -480,6 +553,47 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('keydown', e => {
     if (e.key === 'ArrowLeft')  showStep(navStep - 1);
     if (e.key === 'ArrowRight') showStep(navStep + 1);
+  });
+
+  // Leverage buttons
+  document.querySelectorAll<HTMLButtonElement>('.lev-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeLeverage = parseInt(btn.dataset.lev!);
+      document.querySelectorAll<HTMLButtonElement>('.lev-btn').forEach(b => {
+        const active = b === btn;
+        b.classList.toggle('border-indigo-500', active);
+        b.classList.toggle('text-indigo-300', active);
+        b.classList.toggle('bg-indigo-900/40', active);
+        b.classList.toggle('border-gray-700', !active);
+        b.classList.toggle('text-gray-500', !active);
+      });
+      // Refrescar stats y navigator con nuevo leverage
+      applyVisibility();
+      if (navTrades.length) showStep(navStep);
+    });
+  });
+
+  // Symbol select
+  document.getElementById('symbol-select')?.addEventListener('change', e => {
+    const symbol = (e.target as HTMLSelectElement).value;
+    loadData(symbol);
+  });
+
+  // Date range filter
+  function applyDateFilter() {
+    const fromVal = (document.getElementById('date-from') as HTMLInputElement).value;
+    const toVal   = (document.getElementById('date-to')   as HTMLInputElement).value;
+    dateFrom = fromVal ? new Date(fromVal).getTime() / 1000 : null;
+    dateTo   = toVal   ? (new Date(toVal).getTime() / 1000 + 86399) : null;
+    if (lastData && lastCandles.length) buildChart(lastCandles, lastData);
+  }
+
+  document.getElementById('date-apply')?.addEventListener('click', applyDateFilter);
+  document.getElementById('date-reset')?.addEventListener('click', () => {
+    (document.getElementById('date-from') as HTMLInputElement).value = '';
+    (document.getElementById('date-to')   as HTMLInputElement).value = '';
+    dateFrom = null; dateTo = null;
+    if (lastData && lastCandles.length) buildChart(lastCandles, lastData);
   });
 
   updateButtons();
