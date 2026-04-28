@@ -86,9 +86,11 @@ const vis: Record<LayerKey, boolean> = {
 
 let allTrades: SmartTrade[] = [];
 let navTrades: SmartTrade[] = [];
-let navStep   = 0;
+let navStep       = 0;
 let baseLeverage  = 7;
 let activeLeverage = 7;
+let baseCapital   = 200;  // capital del backtest
+let activeCapital = 1000; // capital activo en UI
 let dateFrom: number | null = null;
 let dateTo:   number | null = null;
 let lastCandles: Candle[] = [];
@@ -106,7 +108,7 @@ function tradesInRange(): SmartTrade[] {
 
 // Devuelve el PnL ajustado al leverage activo
 function adjPnl(rawPnl: number) {
-  return rawPnl * activeLeverage / baseLeverage;
+  return rawPnl * (activeLeverage / baseLeverage) * (activeCapital / baseCapital);
 }
 
 function navTotal() { return navTrades.length * 2; }
@@ -304,24 +306,28 @@ function applyVisibility() {
     const skipped   = ranged.filter(t => t.claudeDecision === 'SKIP' || t.claudeDecision === 'ESPERAR');
     const cPnl      = approved.reduce((a, t) => a + adjPnl(t.pnl), 0);
     const cWins     = approved.filter(t => t.pnl > 0).length;
+    const cLosses   = approved.filter(t => t.pnl <= 0).length;
     const cWr       = approved.length ? (cWins / approved.length * 100).toFixed(1) : '—';
-    const cShorts   = approved.filter(t => t.direction === 'SHORT').length;
-    const cLongs    = approved.filter(t => t.direction === 'LONG').length;
+    const cTP       = approved.filter(t => t.result === 'TP').length;
+    const cSL       = approved.filter(t => t.result === 'SL').length;
+    const cMAX      = approved.filter(t => t.result === 'MAX_TIME').length;
     const hasFilter = skipped.length > 0;
+
+    // Mecánico: misma lógica
+    const mTP  = ranged.filter(t => t.result === 'TP').length;
+    const mSL  = ranged.filter(t => t.result === 'SL').length;
+    const mMAX = ranged.filter(t => t.result === 'MAX_TIME').length;
 
     statsBar.innerHTML = hasFilter ? `
       <span class="text-gray-500 text-xs uppercase tracking-wide self-center">Mecánico</span>
-      <span>📊 <b>${ranged.length}</b> trades · WR <b class="text-red-400">${mWr}%</b> · PnL <b class="${mPnl >= 0 ? 'text-emerald-400' : 'text-red-400'}">${mPnl >= 0 ? '+' : ''}$${mPnl.toFixed(2)}</b></span>
+      <span>📊 <b>${ranged.length}</b> trades · WR <b class="text-red-400">${mWr}%</b> · PnL <b class="${mPnl >= 0 ? 'text-emerald-400' : 'text-red-400'}">${mPnl >= 0 ? '+' : ''}$${mPnl.toFixed(2)}</b> · <span class="text-gray-500">TP ${mTP} · SL ${mSL}${mMAX ? ` · MAX ${mMAX}` : ''}</span></span>
       <span class="text-gray-600">│</span>
       <span class="text-gray-500 text-xs uppercase tracking-wide self-center">Claude</span>
-      <span>✅ <b>${approved.length}</b> aprobados · ↓<b class="text-cyan-400">${cShorts}</b> ↑<b class="text-emerald-400">${cLongs}</b> · WR <b class="${+cWr >= 40 ? 'text-emerald-400' : 'text-yellow-400'}">${cWr}%</b> · PnL <b class="${cPnl >= 0 ? 'text-emerald-400' : 'text-red-400'}">${cPnl >= 0 ? '+' : ''}$${cPnl.toFixed(2)}</b></span>
-      <span>🚫 <b class="text-gray-400">${skipped.length}</b> descartados · TP <b class="text-emerald-400">${approved.filter(t => t.result === 'TP').length}</b> · SL <b class="text-red-400">${approved.filter(t => t.result === 'SL').length}</b></span>
+      <span>✅ <b>${approved.length}</b> aprobados · WR <b class="${+cWr >= 40 ? 'text-emerald-400' : 'text-yellow-400'}">${cWr}%</b> · <b class="text-emerald-400">${cWins}W</b> / <b class="text-red-400">${cLosses}L</b> · PnL <b class="${cPnl >= 0 ? 'text-emerald-400' : 'text-red-400'}">${cPnl >= 0 ? '+' : ''}$${cPnl.toFixed(2)}</b></span>
+      <span class="text-gray-500 text-xs">TP <b class="text-emerald-400">${cTP}</b> · SL <b class="text-red-400">${cSL}</b>${cMAX ? ` · MAX <b class="text-gray-400">${cMAX}</b>` : ''} · 🚫 <b class="text-gray-400">${skipped.length}</b> skip</span>
     ` : `
-      <span>📊 <b>${ranged.length}</b> trades</span>
-      <span>↓ <b class="text-cyan-400">${ranged.filter(t=>t.direction==='SHORT').length}</b> SHORT · ↑ <b class="text-emerald-400">${ranged.filter(t=>t.direction==='LONG').length}</b> LONG</span>
-      <span>WR: <b class="${+mWr >= 45 ? 'text-emerald-400' : 'text-red-400'}">${mWr}%</b></span>
-      <span>PnL: <b class="${mPnl >= 0 ? 'text-emerald-400' : 'text-red-400'}">${mPnl >= 0 ? '+' : ''}$${mPnl.toFixed(2)}</b></span>
-      <span>TP: <b class="text-emerald-400">${ranged.filter(t => t.result === 'TP').length}</b> · SL: <b class="text-red-400">${ranged.filter(t => t.result === 'SL').length}</b></span>
+      <span>📊 <b>${ranged.length}</b> trades · WR <b class="${+mWr >= 45 ? 'text-emerald-400' : 'text-red-400'}">${mWr}%</b> · PnL <b class="${mPnl >= 0 ? 'text-emerald-400' : 'text-red-400'}">${mPnl >= 0 ? '+' : ''}$${mPnl.toFixed(2)}</b></span>
+      <span class="text-gray-500 text-xs">TP <b class="text-emerald-400">${mTP}</b> · SL <b class="text-red-400">${mSL}</b>${mMAX ? ` · MAX <b class="text-gray-400">${mMAX}</b>` : ''}</span>
     `;
   } else {
     statsBar.style.display = 'none';
@@ -495,6 +501,10 @@ async function loadData(symbol: string) {
     // Leverage base del export
     baseLeverage   = rawData.params?.leverage ?? 7;
     activeLeverage = baseLeverage;
+    baseCapital    = rawData.params?.capital  ?? 200;
+    // Sincronizar input de capital con el valor activo
+    const capInput = document.getElementById('capital-input') as HTMLInputElement;
+    if (capInput) capInput.value = String(activeCapital);
     // Sincronizar botón activo con el leverage del JSON
     document.querySelectorAll<HTMLButtonElement>('.lev-btn').forEach(b => {
       const match = parseInt(b.dataset.lev!) === baseLeverage;
@@ -571,6 +581,13 @@ document.addEventListener('DOMContentLoaded', () => {
       applyVisibility();
       if (navTrades.length) showStep(navStep);
     });
+  });
+
+  // Capital input
+  const capInput = document.getElementById('capital-input') as HTMLInputElement;
+  capInput?.addEventListener('change', () => {
+    const val = parseFloat(capInput.value);
+    if (val > 0) { activeCapital = val; applyVisibility(); if (navTrades.length) showStep(navStep); }
   });
 
   // Symbol select
