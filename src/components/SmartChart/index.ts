@@ -17,12 +17,14 @@ interface SmartTrade {
   entryTime: number; entryPrice: number;
   exitTime: number; exitPrice: number;
   tpPrice: number; slPrice: number;
-  result: 'TP' | 'SL' | 'MAX_TIME';
+  result: 'TP' | 'SL' | 'MAX_TIME' | 'TS';
   pnl: number; win: boolean;
   capitalUsed: number;
   detectorSnapshot: string;
   claudeResponse: string;
   claudeDecision?: 'ENTRAR' | 'ESPERAR' | 'SKIP';
+  windowId?: number | null;
+  posIdx?: number | null;
 }
 
 interface OrderBlock  { high: number; low: number; bias: 'BULLISH'|'BEARISH'; ts: number; invalidatedAt: number|null; }
@@ -70,16 +72,19 @@ let markersSLShort:  LightweightCharts.SeriesMarker<LightweightCharts.Time>[] = 
 let markersSLLong:   LightweightCharts.SeriesMarker<LightweightCharts.Time>[] = [];
 let markersMAXShort: LightweightCharts.SeriesMarker<LightweightCharts.Time>[] = [];
 let markersMAXLong:  LightweightCharts.SeriesMarker<LightweightCharts.Time>[] = [];
+let markersTSShort:  LightweightCharts.SeriesMarker<LightweightCharts.Time>[] = [];
+let markersTSLong:   LightweightCharts.SeriesMarker<LightweightCharts.Time>[] = [];
 let markersStruct:   LightweightCharts.SeriesMarker<LightweightCharts.Time>[] = [];
 
-type LayerKey = 'entries-short' | 'entries-long' | 'tp' | 'sl' | 'max' | 'structure' | 'bb';
+type LayerKey = 'entries-short' | 'entries-long' | 'tp' | 'sl' | 'max' | 'ts' | 'structure' | 'bb';
 
 const vis: Record<LayerKey, boolean> = {
   'entries-short': true,
   'entries-long':  true,
   'tp':    true,
   'sl':    true,
-  'max':   false,
+  'max':   true,
+  'ts':    true,
   'structure': false,
   'bb':    false,
 };
@@ -89,12 +94,17 @@ let navTrades: SmartTrade[] = [];
 let navStep       = 0;
 let baseLeverage  = 7;
 let activeLeverage = 7;
-let baseCapital   = 200;  // capital del backtest
-let activeCapital = 1000; // capital activo en UI
+let baseCapital   = 200;  // capital por operación del backtest
+let activeCapital = 1000; // capital total UI (informativo)
+let activeCapPerOp = 100; // capital por operación UI (escala el PnL)
 let dateFrom: number | null = null;
 let dateTo:   number | null = null;
 let lastCandles: Candle[] = [];
 let lastData: SmartFile | null = null;
+let currentStrategy: 'halcon' | 'colibri' =
+  (sessionStorage.getItem('smart-strategy') as 'halcon' | 'colibri') ?? 'halcon';
+let currentColibriMode: 'simple' | 'multi' =
+  (sessionStorage.getItem('smart-colibri-mode') as 'simple' | 'multi') ?? 'simple';
 
 function tradesInRange(): SmartTrade[] {
   return allTrades.filter(t => {
@@ -108,7 +118,8 @@ function tradesInRange(): SmartTrade[] {
 
 // Devuelve el PnL ajustado al leverage activo
 function adjPnl(rawPnl: number) {
-  return rawPnl * (activeLeverage / baseLeverage) * (activeCapital / baseCapital);
+  const capScale = currentColibriMode === 'multi' ? activeCapPerOp : activeCapital;
+  return rawPnl * (activeLeverage / baseLeverage) * (capScale / baseCapital);
 }
 
 function navTotal() { return navTrades.length * 2; }
@@ -176,8 +187,11 @@ function showStep(step: number) {
   const detectorEl = document.getElementById('console-detector')!;
   const detectorHeader = document.getElementById('detector-header-label');
   if (phase === 'ENTRADA') {
-    if (detectorHeader) detectorHeader.textContent = 'DETECTOR → CLAUDE';
-    detectorEl.textContent = t.detectorSnapshot || '— sin snapshot —';
+    const isDca = t.posIdx != null && t.posIdx > 1;
+    if (detectorHeader) detectorHeader.textContent = isDca ? `DCA ENTRADA #${t.posIdx} — ventana ${t.windowId}` : 'DETECTOR → CLAUDE';
+    detectorEl.textContent = isDca
+      ? `[DCA:${t.direction}:POSICIÓN_${t.posIdx}]\nventana=${t.windowId} entrada_raíz=ventana #${t.windowId}\nprecio_dca=$${t.entryPrice.toFixed(3)}\n\n(señal raíz evaluada por Claude — esta entrada es automática)`
+      : (t.detectorSnapshot || '— sin snapshot —');
   } else {
     if (detectorHeader) detectorHeader.textContent = 'RESULTADO';
     const adjP  = adjPnl(t.pnl);
@@ -287,6 +301,10 @@ function applyVisibility() {
     if (vis['entries-short']) active.push(...markersMAXShort);
     if (vis['entries-long'])  active.push(...markersMAXLong);
   }
+  if (vis.ts) {
+    if (vis['entries-short']) active.push(...markersTSShort);
+    if (vis['entries-long'])  active.push(...markersTSLong);
+  }
   if (vis.structure) active.push(...markersStruct);
   active.sort((a, b) => (a.time as number) - (b.time as number));
 
@@ -311,23 +329,34 @@ function applyVisibility() {
     const cTP       = approved.filter(t => t.result === 'TP').length;
     const cSL       = approved.filter(t => t.result === 'SL').length;
     const cMAX      = approved.filter(t => t.result === 'MAX_TIME').length;
+    const cTS       = approved.filter(t => t.result === 'TS').length;
     const hasFilter = skipped.length > 0;
 
     // Mecánico: misma lógica
     const mTP  = ranged.filter(t => t.result === 'TP').length;
     const mSL  = ranged.filter(t => t.result === 'SL').length;
     const mMAX = ranged.filter(t => t.result === 'MAX_TIME').length;
+    const mTS  = ranged.filter(t => t.result === 'TS').length;
+
+    // Múltiple: separar ventanas evaluadas vs posiciones DCA
+    const isMulti = approved.some(t => t.posIdx != null && t.posIdx > 1);
+    const approvedWindows = isMulti ? new Set(approved.filter(t => t.posIdx === 1).map(t => t.windowId)).size : null;
+    const skippedWindows  = isMulti ? new Set(skipped.filter(t => t.posIdx === 1).map(t => t.windowId)).size : null;
+    const approvedLabel   = isMulti
+      ? `<b>${approvedWindows}</b> ventanas · <b>${approved.length}</b> pos`
+      : `<b>${approved.length}</b> aprobados`;
+    const skipLabel       = isMulti ? `🚫 <b class="text-gray-400">${skippedWindows}</b> skip` : `🚫 <b class="text-gray-400">${skipped.length}</b> skip`;
 
     statsBar.innerHTML = hasFilter ? `
       <span class="text-gray-500 text-xs uppercase tracking-wide self-center">Mecánico</span>
-      <span>📊 <b>${ranged.length}</b> trades · WR <b class="text-red-400">${mWr}%</b> · PnL <b class="${mPnl >= 0 ? 'text-emerald-400' : 'text-red-400'}">${mPnl >= 0 ? '+' : ''}$${mPnl.toFixed(2)}</b> · <span class="text-gray-500">TP ${mTP} · SL ${mSL}${mMAX ? ` · MAX ${mMAX}` : ''}</span></span>
+      <span>📊 <b>${ranged.length}</b> trades · WR <b class="text-red-400">${mWr}%</b> · PnL <b class="${mPnl >= 0 ? 'text-emerald-400' : 'text-red-400'}">${mPnl >= 0 ? '+' : ''}$${mPnl.toFixed(2)}</b> · <span class="text-gray-500">TP ${mTP} · SL ${mSL}${mTS ? ` · TS ${mTS}` : ''}${mMAX ? ` · MAX ${mMAX}` : ''}</span></span>
       <span class="text-gray-600">│</span>
       <span class="text-gray-500 text-xs uppercase tracking-wide self-center">Claude</span>
-      <span>✅ <b>${approved.length}</b> aprobados · WR <b class="${+cWr >= 40 ? 'text-emerald-400' : 'text-yellow-400'}">${cWr}%</b> · <b class="text-emerald-400">${cWins}W</b> / <b class="text-red-400">${cLosses}L</b> · PnL <b class="${cPnl >= 0 ? 'text-emerald-400' : 'text-red-400'}">${cPnl >= 0 ? '+' : ''}$${cPnl.toFixed(2)}</b></span>
-      <span class="text-gray-500 text-xs">TP <b class="text-emerald-400">${cTP}</b> · SL <b class="text-red-400">${cSL}</b>${cMAX ? ` · MAX <b class="text-gray-400">${cMAX}</b>` : ''} · 🚫 <b class="text-gray-400">${skipped.length}</b> skip</span>
+      <span>✅ ${approvedLabel} · WR <b class="${+cWr >= 40 ? 'text-emerald-400' : 'text-yellow-400'}">${cWr}%</b> · <b class="text-emerald-400">${cWins}W</b> / <b class="text-red-400">${cLosses}L</b> · PnL <b class="${cPnl >= 0 ? 'text-emerald-400' : 'text-red-400'}">${cPnl >= 0 ? '+' : ''}$${cPnl.toFixed(2)}</b></span>
+      <span class="text-gray-500 text-xs">TP <b class="text-emerald-400">${cTP}</b> · SL <b class="text-red-400">${cSL}</b>${cTS ? ` · TS <b class="text-violet-400">${cTS}</b>` : ''}${cMAX ? ` · MAX <b class="text-gray-400">${cMAX}</b>` : ''} · ${skipLabel}</span>
     ` : `
       <span>📊 <b>${ranged.length}</b> trades · WR <b class="${+mWr >= 45 ? 'text-emerald-400' : 'text-red-400'}">${mWr}%</b> · PnL <b class="${mPnl >= 0 ? 'text-emerald-400' : 'text-red-400'}">${mPnl >= 0 ? '+' : ''}$${mPnl.toFixed(2)}</b></span>
-      <span class="text-gray-500 text-xs">TP <b class="text-emerald-400">${mTP}</b> · SL <b class="text-red-400">${mSL}</b>${mMAX ? ` · MAX <b class="text-gray-400">${mMAX}</b>` : ''}</span>
+      <span class="text-gray-500 text-xs">TP <b class="text-emerald-400">${mTP}</b> · SL <b class="text-red-400">${mSL}</b>${mTS ? ` · TS <b class="text-violet-400">${mTS}</b>` : ''}${mMAX ? ` · MAX <b class="text-gray-400">${mMAX}</b>` : ''}</span>
     `;
   } else {
     statsBar.style.display = 'none';
@@ -357,6 +386,7 @@ function buildChart(candles: Candle[], data: SmartFile) {
   markersTPShort = []; markersTPLong = [];
   markersSLShort = []; markersSLLong = [];
   markersMAXShort = []; markersMAXLong = [];
+  markersTSShort = []; markersTSLong = [];
   markersStruct = [];
   allTrades  = data.trades;
   const hasFilter = allTrades.some(t => t.claudeDecision);
@@ -427,7 +457,7 @@ function buildChart(candles: Candle[], data: SmartFile) {
     if (isShort) markersEntriesShort.push(entryMarker);
     else         markersEntriesLong.push(entryMarker);
 
-    const exitColor = t.result === 'TP' ? '#34d399' : t.result === 'SL' ? '#ef5350' : '#9ca3af';
+    const exitColor = t.result === 'TP' ? '#34d399' : t.result === 'SL' ? '#ef5350' : t.result === 'TS' ? '#a78bfa' : '#9ca3af';
     const exitMarker: LightweightCharts.SeriesMarker<LightweightCharts.Time> = {
       time: t.exitTime as LightweightCharts.UTCTimestamp,
       position: isShort ? 'belowBar' : 'aboveBar',
@@ -436,6 +466,7 @@ function buildChart(candles: Candle[], data: SmartFile) {
     };
     if (t.result === 'TP')       { if (isShort) markersTPShort.push(exitMarker);  else markersTPLong.push(exitMarker);  }
     else if (t.result === 'SL')  { if (isShort) markersSLShort.push(exitMarker);  else markersSLLong.push(exitMarker);  }
+    else if (t.result === 'TS')  { if (isShort) markersTSShort.push(exitMarker);  else markersTSLong.push(exitMarker);  }
     else                         { if (isShort) markersMAXShort.push(exitMarker); else markersMAXLong.push(exitMarker); }
   }
 
@@ -460,6 +491,39 @@ function buildChart(candles: Candle[], data: SmartFile) {
     });
   }
 
+  // ── Bandas de ventana de actividad (Colibrí) ──────────────────────────────
+  const haWindows = data.trades.some(t => t.windowId != null);
+  if (haWindows) {
+    // Agrupar trades por windowId
+    const windowMap = new Map<number, { start: number; end: number; hasSL: boolean }>();
+    for (const t of data.trades) {
+      if (t.windowId == null) continue;
+      const w = windowMap.get(t.windowId);
+      const hasSL = t.result === 'SL';
+      if (!w) {
+        windowMap.set(t.windowId, { start: t.entryTime, end: t.exitTime, hasSL });
+      } else {
+        w.end = Math.max(w.end, t.exitTime);
+        if (hasSL) w.hasSL = true;
+      }
+    }
+    // Dibujar una línea vertical de apertura y una de cierre por ventana
+    for (const [, w] of windowMap) {
+      const borderColor = w.hasSL ? 'rgba(239,83,80,0.5)' : 'rgba(52,211,153,0.4)';
+      // Lightweight Charts no tiene bandas nativas — usamos una línea de precio invisible
+      // y pintamos con markers de apertura/cierre de ventana
+      const openMarker: LightweightCharts.SeriesMarker<LightweightCharts.Time> = {
+        time: w.start as LightweightCharts.UTCTimestamp,
+        position: 'aboveBar',
+        color: borderColor,
+        shape: 'arrowDown',
+        size: 0,
+        text: `W${w.hasSL ? '✗' : '↓'}`,
+      };
+      markersStruct.push(openMarker);
+    }
+  }
+
   applyVisibility();
   chart.timeScale().fitContent();
 
@@ -480,14 +544,20 @@ function buildChart(candles: Candle[], data: SmartFile) {
 
 // ─── Carga de datos ───────────────────────────────────────────────────────────
 
-async function loadData(symbol: string) {
+async function loadData(symbol: string, strategy = currentStrategy, colibriMode = currentColibriMode) {
   const detectorLabel = document.getElementById('detector-label')!;
   const detectorDot   = document.getElementById('detector-dot')!;
   detectorLabel.textContent = 'Cargando...';
+  const candleFile = strategy === 'colibri'
+    ? `/pilar2/smcbb-${symbol}-15m-candles.csv`
+    : `/pilar2/smcbb-${symbol}-1h-candles.csv`;
+  const tradesFile = strategy === 'colibri'
+    ? `/pilar2/smcbb-${symbol}-colibri-${colibriMode}-trades.json`
+    : `/pilar2/smcbb-${symbol}-trades.json`;
   try {
     const [candleRes, tradesRes] = await Promise.all([
-      fetch(`/pilar2/smcbb-${symbol}-1h-candles.csv`),
-      fetch(`/pilar2/smcbb-${symbol}-trades.json`),
+      fetch(candleFile),
+      fetch(tradesFile),
     ]);
     if (!candleRes.ok || !tradesRes.ok) {
       detectorLabel.textContent = '⚠️ Datos no encontrados — ejecutar backtest con --export primero';
@@ -502,9 +572,16 @@ async function loadData(symbol: string) {
     baseLeverage   = rawData.params?.leverage ?? 7;
     activeLeverage = baseLeverage;
     baseCapital    = rawData.params?.capital  ?? 200;
-    // Sincronizar input de capital con el valor activo
+    // Capital por operación: inicializar desde el archivo si el usuario no lo cambió
+    activeCapPerOp = baseCapital;
+    const capPerOpEl = document.getElementById('capital-per-op') as HTMLInputElement;
+    if (capPerOpEl) capPerOpEl.value = String(activeCapPerOp);
+    // Sincronizar input de capital total con el valor activo
     const capInput = document.getElementById('capital-input') as HTMLInputElement;
     if (capInput) capInput.value = String(activeCapital);
+    // Mostrar % inicial
+    const pctEl = document.getElementById('cap-per-op-pct');
+    if (pctEl && activeCapital > 0) pctEl.textContent = `(${(activeCapPerOp/activeCapital*100).toFixed(0)}%)`;
     // Sincronizar botón activo con el leverage del JSON
     document.querySelectorAll<HTMLButtonElement>('.lev-btn').forEach(b => {
       const match = parseInt(b.dataset.lev!) === baseLeverage;
@@ -583,11 +660,88 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Capital input
+  function updateCapPct() {
+    const pctEl = document.getElementById('cap-per-op-pct');
+    if (pctEl && activeCapital > 0) {
+      const pct = (activeCapPerOp / activeCapital * 100).toFixed(0);
+      pctEl.textContent = `(${pct}%)`;
+    }
+  }
+
+  // Capital total (informativo, actualiza el %)
   const capInput = document.getElementById('capital-input') as HTMLInputElement;
   capInput?.addEventListener('change', () => {
     const val = parseFloat(capInput.value);
-    if (val > 0) { activeCapital = val; applyVisibility(); if (navTrades.length) showStep(navStep); }
+    if (val > 0) { activeCapital = val; updateCapPct(); applyVisibility(); if (navTrades.length) showStep(navStep); }
+  });
+
+  // Capital por operación (escala el PnL)
+  const capPerOpInput = document.getElementById('capital-per-op') as HTMLInputElement;
+  capPerOpInput?.addEventListener('change', () => {
+    const val = parseFloat(capPerOpInput.value);
+    if (val > 0) { activeCapPerOp = val; updateCapPct(); applyVisibility(); if (navTrades.length) showStep(navStep); }
+  });
+
+  // ── Helpers de sincronización UI ────────────────────────────────────────────
+  function syncStrategyUI(strategy: 'halcon' | 'colibri') {
+    document.querySelectorAll<HTMLButtonElement>('.strategy-btn').forEach(b => {
+      const active = b.dataset.strategy === strategy;
+      b.classList.toggle('bg-indigo-800', active);
+      b.classList.toggle('text-indigo-200', active);
+      b.classList.toggle('bg-gray-800', !active);
+      b.classList.toggle('text-gray-500', !active);
+    });
+    const colibriPanel = document.getElementById('colibri-modes')!;
+    colibriPanel.style.display = strategy === 'colibri' ? 'flex' : 'none';
+    const capPerOpWrap = document.getElementById('cap-per-op-wrap');
+    if (capPerOpWrap) capPerOpWrap.style.display = (strategy === 'colibri' && currentColibriMode === 'multi') ? 'flex' : 'none';
+    const labelEl = document.querySelector<HTMLElement>('#strategy-label span');
+    if (labelEl) {
+      labelEl.textContent = strategy === 'colibri'
+        ? (currentColibriMode === 'multi'
+            ? '15m · SHORT · Múltiple · Detector v2 + Claude en el loop'
+            : '15m · SHORT · Simple · Detector v2 + Claude en el loop')
+        : '1h · SHORT + LONG · Detector v2 + Claude en el loop';
+    }
+  }
+
+  function syncColibriModeUI(mode: 'simple' | 'multi') {
+    document.querySelectorAll<HTMLButtonElement>('.colibri-mode-btn').forEach(b => {
+      const active = b.dataset.mode === mode;
+      b.classList.toggle('bg-teal-800',   active);
+      b.classList.toggle('text-teal-200', active);
+      b.classList.toggle('bg-gray-800',   !active);
+      b.classList.toggle('text-gray-500', !active);
+    });
+    const capPerOpWrap = document.getElementById('cap-per-op-wrap');
+    if (capPerOpWrap) capPerOpWrap.style.display = (mode === 'multi' && currentStrategy === 'colibri') ? 'flex' : 'none';
+  }
+
+  // Strategy sub-buttons
+  document.querySelectorAll<HTMLButtonElement>('.strategy-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const strategy = btn.dataset.strategy as 'halcon' | 'colibri';
+      if (strategy === currentStrategy) return;
+      currentStrategy = strategy;
+      sessionStorage.setItem('smart-strategy', strategy);
+      syncStrategyUI(strategy);
+      const symbol = (document.getElementById('symbol-select') as HTMLSelectElement).value;
+      loadData(symbol, strategy);
+    });
+  });
+
+  // Colibrí mode sub-buttons (Simple / Múltiple)
+  document.querySelectorAll<HTMLButtonElement>('.colibri-mode-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.mode as 'simple' | 'multi';
+      if (mode === currentColibriMode) return;
+      currentColibriMode = mode;
+      sessionStorage.setItem('smart-colibri-mode', mode);
+      syncColibriModeUI(mode);
+      syncStrategyUI(currentStrategy); // actualiza el label
+      const symbol = (document.getElementById('symbol-select') as HTMLSelectElement).value;
+      loadData(symbol, 'colibri', mode);
+    });
   });
 
   // Symbol select
@@ -613,6 +767,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (lastData && lastCandles.length) buildChart(lastCandles, lastData);
   });
 
+  syncStrategyUI(currentStrategy);
+  syncColibriModeUI(currentColibriMode);
+
   updateButtons();
-  loadData('SOLUSDT');
+  loadData('SOLUSDT', currentStrategy, currentColibriMode);
 });

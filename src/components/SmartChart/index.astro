@@ -31,7 +31,7 @@
     </div>
   </div>
 
-  <!-- Botón SMART + selector de leverage -->
+  <!-- Botón SMART + sub-estrategias + selector de leverage -->
   <div class="flex gap-2 mb-3 items-center">
     <button id="btn-smart"
       class="px-5 py-2 rounded-lg text-sm font-bold border-2 transition-all
@@ -39,14 +39,50 @@
       data-active="1">
       ⬡ SMART
     </button>
-    <div class="flex items-center gap-2 text-xs text-gray-600 ml-1 self-center">
-      <span>SHORT + LONG · Detector v2 + Claude en el loop</span>
+    <!-- Sub-botones de estrategia -->
+    <div class="flex rounded-lg overflow-hidden border border-indigo-700 text-xs font-semibold">
+      <button id="btn-halcon"
+        class="strategy-btn px-3 py-1.5 transition-all bg-indigo-800 text-indigo-200 border-r border-indigo-700"
+        data-strategy="halcon">
+        🦅 Ojo de Halcón
+      </button>
+      <button id="btn-colibri"
+        class="strategy-btn px-3 py-1.5 transition-all bg-gray-800 text-gray-500"
+        data-strategy="colibri">
+        🐦 Colibrí
+      </button>
+    </div>
+    <!-- Sub-botones Colibrí: simple vs múltiple (visible solo cuando Colibrí activo) -->
+    <div id="colibri-modes" class="rounded-lg overflow-hidden border border-teal-800 text-xs font-semibold" style="display:none">
+      <button id="btn-colibri-simple"
+        class="colibri-mode-btn px-3 py-1.5 transition-all bg-teal-800 text-teal-200 border-r border-teal-700"
+        data-mode="simple">
+        · Simple
+      </button>
+      <button id="btn-colibri-multi"
+        class="colibri-mode-btn px-3 py-1.5 transition-all bg-gray-800 text-gray-500"
+        data-mode="multi">
+        ⋱ Múltiple
+      </button>
+    </div>
+    <div class="flex items-center gap-2 text-xs text-gray-600 ml-1 self-center" id="strategy-label">
+      <span>1h · SHORT + LONG · Detector v2 + Claude en el loop</span>
     </div>
     <div class="ml-auto flex items-center gap-3">
-      <div class="flex items-center gap-1">
-        <span class="text-xs text-gray-500">Capital $</span>
+      <!-- Capital total (contexto) + capital por operación (escala el PnL) -->
+      <div class="flex items-center gap-1.5 bg-gray-800/60 px-2 py-1 rounded-lg border border-gray-700">
+        <span class="text-xs text-gray-500">Total</span>
+        <span class="text-gray-600 text-xs">$</span>
         <input id="capital-input" type="number" value="1000" min="1" step="100"
-          class="w-20 px-2 py-1 rounded bg-gray-800 border border-gray-700 text-gray-200 text-xs font-mono text-right focus:outline-none focus:border-indigo-500" />
+          class="w-16 bg-transparent text-gray-200 text-xs font-mono text-right focus:outline-none" />
+        <div id="cap-per-op-wrap" class="flex items-center gap-1" style="display:none">
+          <span class="text-gray-600 text-xs mx-1">·</span>
+          <span class="text-xs text-gray-500">Por op</span>
+          <span class="text-gray-600 text-xs">$</span>
+          <input id="capital-per-op" type="number" value="100" min="1" step="10"
+            class="w-16 bg-transparent text-teal-300 text-xs font-mono text-right focus:outline-none" />
+          <span id="cap-per-op-pct" class="text-xs text-gray-600 ml-0.5"></span>
+        </div>
       </div>
       <div class="w-px h-4 bg-gray-700"></div>
       <div class="flex items-center gap-1">
@@ -88,6 +124,11 @@
         class="layer-btn px-3 py-1 rounded text-xs font-semibold border transition-all
                bg-gray-700 border-gray-500 text-gray-300">
         ● Salida MAX
+      </button>
+      <button data-layer="ts"
+        class="layer-btn px-3 py-1 rounded text-xs font-semibold border transition-all
+               bg-violet-900 border-violet-500 text-violet-200">
+        ● Trailing Stop
       </button>
       <button data-layer="structure"
         class="layer-btn px-3 py-1 rounded text-xs font-semibold border transition-all
