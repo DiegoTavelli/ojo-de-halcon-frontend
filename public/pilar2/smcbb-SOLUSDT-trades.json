@@ -173,7 +173,7 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-04-30 03:30 price=147.110\nrsi15m=59.1 pump24h=-0.1% vol=0.66x\nbb_short=TOUCH mecha=52.0%\nsym_bias=BEARISH\nob_zone=144.530-147.320 choch=BEARISH\nbtc_4h=BEARISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 8/15 (53%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ Mecha 52.0% (spike grande ~)\n  ✓ Hora 3h UTC (asiática ✓)\n  ✗ RSI 15m 59.1 (≥65 sobrecomprado)\n  ✗ Pump 24h -0.1% (≥5% pump real)\n\nEntrar con tamaño normal. Débil en: RSI 15m 59.1 (≥65 sobrecomprado); Pump 24h -0.1% (≥5% pump real).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 9/16 (56%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ Mecha 52.0% (spike grande ~)\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✓ Hora 3h UTC (asiática ✓)\n  ✗ RSI 15m 59.1 (≥65 sobrecomprado)\n  ✗ Pump 24h -0.1% (≥5% pump real)\n\nEntrar con tamaño normal. Débil en: RSI 15m 59.1 (≥65 sobrecomprado); Pump 24h -0.1% (≥5% pump real).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -194,7 +194,7 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-05-01 02:30 price=149.040\nrsi15m=70.8 pump24h=1.7% vol=1.23x\nbb_short=TOUCH mecha=33.9%\nsym_bias=BEARISH\nob_zone=148.920-153.350 choch=BEARISH\nbtc_4h=BEARISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 7/15 (47%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ RSI 15m 70.8 (≥65 sobrecomprado)\n  ✓ Hora 2h UTC (asiática ✓)\n  ✗ Pump 24h 1.7% (≥5% pump real)\n  ✗ Mecha 33.9% (zona trampa ⚠)\n\nEntrar con tamaño normal. Débil en: Pump 24h 1.7% (≥5% pump real); Mecha 33.9% (zona trampa ).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 8/16 (50%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ RSI 15m 70.8 (≥65 sobrecomprado)\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✓ Hora 2h UTC (asiática ✓)\n  ✗ Pump 24h 1.7% (≥5% pump real)\n  ✗ Mecha 33.9% (zona trampa ⚠)\n\nEntrar con tamaño normal. Débil en: Pump 24h 1.7% (≥5% pump real); Mecha 33.9% (zona trampa ).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -215,7 +215,7 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-05-02 00:30 price=151.080\nrsi15m=60.2 pump24h=2.3% vol=1.73x\nbb_short=TOUCH mecha=47.4%\nsym_bias=BEARISH\nob_zone=150.950-153.150 choch=BEARISH\nbtc_4h=BEARISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 8/15 (53%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ Mecha 47.4% (spike grande ~)\n  ✓ Hora 0h UTC (asiática ✓)\n  ✗ RSI 15m 60.2 (≥65 sobrecomprado)\n  ✗ Pump 24h 2.3% (≥5% pump real)\n\nEntrar con tamaño normal. Débil en: RSI 15m 60.2 (≥65 sobrecomprado); Pump 24h 2.3% (≥5% pump real).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 9/16 (56%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ Mecha 47.4% (spike grande ~)\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✓ Hora 0h UTC (asiática ✓)\n  ✗ RSI 15m 60.2 (≥65 sobrecomprado)\n  ✗ Pump 24h 2.3% (≥5% pump real)\n\nEntrar con tamaño normal. Débil en: RSI 15m 60.2 (≥65 sobrecomprado); Pump 24h 2.3% (≥5% pump real).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -320,7 +320,7 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-05-11 12:00 price=174.630\nrsi15m=54.7 pump24h=2.6% vol=0.82x\nbb_short=TOUCH mecha=65.4%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BULLISH",
-      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 4/15 (27%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 65.4% (spike grande ~)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 54.7 (≥65 sobrecomprado)\n  ✗ Pump 24h 2.6% (≥5% pump real)\n  ✗ Hora 12h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 54.7 (≥65 sobrecomprado).",
+      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 4/16 (25%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 65.4% (spike grande ~)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 54.7 (≥65 sobrecomprado)\n  ✗ Pump 24h 2.6% (≥5% pump real)\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n  ✗ Hora 12h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 54.7 (≥65 sobrecomprado).",
       "claudeDecision": "ESPERAR"
     },
     {
@@ -383,8 +383,8 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-05-13 16:15 price=177.300\nrsi15m=64.4 pump24h=1.1% vol=1.65x\nbb_short=TOUCH mecha=15.6%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BULLISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 6/15 (40%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 15.6% (toque limpio ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 64.4 (≥65 sobrecomprado)\n  ✗ Pump 24h 1.1% (≥5% pump real)\n  ✗ Hora 16h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: Sin OB — solo CHoCH; RSI 15m 64.4 (≥65 sobrecomprado); Pump 24h 1.1% (≥5% pump real); Hora 16h UTC (06-18h ~).",
-      "claudeDecision": "ENTRAR"
+      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 6/16 (38%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 15.6% (toque limpio ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 64.4 (≥65 sobrecomprado)\n  ✗ Pump 24h 1.1% (≥5% pump real)\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n  ✗ Hora 16h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 64.4 (≥65 sobrecomprado).",
+      "claudeDecision": "ESPERAR"
     },
     {
       "id": 19,
@@ -425,7 +425,7 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-05-16 11:15 price=172.870\nrsi15m=51.8 pump24h=1.2% vol=1.75x\nbb_short=TOUCH mecha=43.7%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BULLISH",
-      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 4/15 (27%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 43.7% (spike grande ~)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 51.8 (≥65 sobrecomprado)\n  ✗ Pump 24h 1.2% (≥5% pump real)\n  ✗ Hora 11h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 51.8 (≥65 sobrecomprado).",
+      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 4/16 (25%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 43.7% (spike grande ~)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 51.8 (≥65 sobrecomprado)\n  ✗ Pump 24h 1.2% (≥5% pump real)\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n  ✗ Hora 11h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 51.8 (≥65 sobrecomprado).",
       "claudeDecision": "ESPERAR"
     },
     {
@@ -467,7 +467,7 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-05-18 14:00 price=172.300\nrsi15m=57.2 pump24h=3.0% vol=1.90x\nbb_short=TOUCH mecha=31.6%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BEARISH",
-      "claudeResponse": "🚫 SKIP — setup débil\nScore: 2/15 (13%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 57.2 (≥65 sobrecomprado)\n  ✗ Pump 24h 3.0% (≥5% pump real)\n  ✗ Mecha 31.6% (zona trampa ⚠)\n  ✗ Hora 14h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 57.2 (≥65 sobrecomprado).",
+      "claudeResponse": "🚫 SKIP — setup débil\nScore: 3/16 (19%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 57.2 (≥65 sobrecomprado)\n  ✗ Pump 24h 3.0% (≥5% pump real)\n  ✗ Mecha 31.6% (zona trampa ⚠)\n  ✗ Hora 14h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 57.2 (≥65 sobrecomprado).",
       "claudeDecision": "SKIP"
     },
     {
@@ -488,7 +488,7 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-05-18 16:00 price=175.990\nrsi15m=76.0 pump24h=5.5% vol=1.44x\nbb_short=TOUCH mecha=58.9%\nsym_bias=BEARISH\nob_zone=176.490-178.230 choch=BEARISH\nbtc_4h=BEARISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción ALTA\nScore: 11/15 (73%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ RSI 15m 76.0 (≥65 sobrecomprado)\n  ✓ Pump 24h 5.5% (≥5% pump real)\n  ✓ Mecha 58.9% (spike grande ~)\n  ✗ Hora 16h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: Hora 16h UTC (06-18h ~).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción ALTA\nScore: 12/16 (75%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ RSI 15m 76.0 (≥65 sobrecomprado)\n  ✓ Pump 24h 5.5% (≥5% pump real)\n  ✓ Mecha 58.9% (spike grande ~)\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✗ Hora 16h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: Hora 16h UTC (06-18h ~).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -509,7 +509,7 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-05-19 00:00 price=172.170\nrsi15m=56.4 pump24h=3.5% vol=1.92x\nbb_short=TOUCH mecha=31.0%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BEARISH",
-      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 3/15 (20%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Hora 0h UTC (asiática ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 56.4 (≥65 sobrecomprado)\n  ✗ Pump 24h 3.5% (≥5% pump real)\n  ✗ Mecha 31.0% (zona trampa ⚠)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 56.4 (≥65 sobrecomprado).",
+      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 4/16 (25%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✓ Hora 0h UTC (asiática ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 56.4 (≥65 sobrecomprado)\n  ✗ Pump 24h 3.5% (≥5% pump real)\n  ✗ Mecha 31.0% (zona trampa ⚠)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 56.4 (≥65 sobrecomprado).",
       "claudeDecision": "ESPERAR"
     },
     {
@@ -614,8 +614,8 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-05-22 15:45 price=178.940\nrsi15m=52.9 pump24h=4.0% vol=0.73x\nbb_short=TOUCH mecha=11.6%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BULLISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 6/15 (40%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 11.6% (toque limpio ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 52.9 (≥65 sobrecomprado)\n  ✗ Pump 24h 4.0% (≥5% pump real)\n  ✗ Hora 15h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: Sin OB — solo CHoCH; RSI 15m 52.9 (≥65 sobrecomprado); Pump 24h 4.0% (≥5% pump real); Hora 15h UTC (06-18h ~).",
-      "claudeDecision": "ENTRAR"
+      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 6/16 (38%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 11.6% (toque limpio ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 52.9 (≥65 sobrecomprado)\n  ✗ Pump 24h 4.0% (≥5% pump real)\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n  ✗ Hora 15h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 52.9 (≥65 sobrecomprado).",
+      "claudeDecision": "ESPERAR"
     },
     {
       "id": 30,
@@ -635,7 +635,7 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-05-23 02:30 price=184.150\nrsi15m=77.7 pump24h=5.7% vol=2.43x\nbb_short=TOUCH mecha=44.0%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BULLISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción ALTA\nScore: 9/15 (60%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ RSI 15m 77.7 (≥65 sobrecomprado)\n  ✓ Pump 24h 5.7% (≥5% pump real)\n  ✓ Mecha 44.0% (spike grande ~)\n  ✓ Hora 2h UTC (asiática ✓)\n  ✗ Sin OB — solo CHoCH\n\nEntrar con tamaño normal. Débil en: Sin OB — solo CHoCH.",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 9/16 (56%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ RSI 15m 77.7 (≥65 sobrecomprado)\n  ✓ Pump 24h 5.7% (≥5% pump real)\n  ✓ Mecha 44.0% (spike grande ~)\n  ✓ Hora 2h UTC (asiática ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n\nEntrar con tamaño normal. Débil en: Sin OB — solo CHoCH; BTC 4h=BULLISH (macro alcista — counter-trend ~).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -656,8 +656,8 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-05-24 05:00 price=175.350\nrsi15m=53.8 pump24h=-4.1% vol=1.13x\nbb_short=TOUCH mecha=29.3%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BULLISH",
-      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 3/15 (20%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Hora 5h UTC (asiática ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 53.8 (≥65 sobrecomprado)\n  ✗ Pump 24h -4.1% (≥5% pump real)\n  ✗ Mecha 29.3% (zona trampa ⚠)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 53.8 (≥65 sobrecomprado).",
-      "claudeDecision": "ESPERAR"
+      "claudeResponse": "🚫 SKIP — setup débil\nScore: 3/16 (19%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Hora 5h UTC (asiática ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 53.8 (≥65 sobrecomprado)\n  ✗ Pump 24h -4.1% (≥5% pump real)\n  ✗ Mecha 29.3% (zona trampa ⚠)\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 53.8 (≥65 sobrecomprado).",
+      "claudeDecision": "SKIP"
     },
     {
       "id": 32,
@@ -740,7 +740,7 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-05-27 16:45 price=178.100\nrsi15m=55.9 pump24h=1.4% vol=0.67x\nbb_short=TOUCH mecha=17.5%\nsym_bias=BEARISH\nob_zone=177.140-178.470 choch=BEARISH\nbtc_4h=BULLISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción ALTA\nScore: 9/15 (60%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ Mecha 17.5% (toque limpio ✓)\n  ✗ RSI 15m 55.9 (≥65 sobrecomprado)\n  ✗ Pump 24h 1.4% (≥5% pump real)\n  ✗ Hora 16h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: RSI 15m 55.9 (≥65 sobrecomprado); Pump 24h 1.4% (≥5% pump real); Hora 16h UTC (06-18h ~).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 9/16 (56%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ Mecha 17.5% (toque limpio ✓)\n  ✗ RSI 15m 55.9 (≥65 sobrecomprado)\n  ✗ Pump 24h 1.4% (≥5% pump real)\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n  ✗ Hora 16h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: RSI 15m 55.9 (≥65 sobrecomprado); Pump 24h 1.4% (≥5% pump real); BTC 4h=BULLISH (macro alcista — counter-trend ~); Hora 16h UTC (06-18h ~).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -761,7 +761,7 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-05-29 01:00 price=172.900\nrsi15m=70.3 pump24h=-2.1% vol=1.41x\nbb_short=TOUCH mecha=4.1%\nsym_bias=BEARISH\nob_zone=173.550-174.420 choch=BEARISH\nbtc_4h=BEARISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción ALTA\nScore: 11/15 (73%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ RSI 15m 70.3 (≥65 sobrecomprado)\n  ✓ Mecha 4.1% (toque limpio ✓)\n  ✓ Hora 1h UTC (asiática ✓)\n  ✗ Pump 24h -2.1% (≥5% pump real)\n\nEntrar con tamaño normal. Débil en: Pump 24h -2.1% (≥5% pump real).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción ALTA\nScore: 12/16 (75%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ RSI 15m 70.3 (≥65 sobrecomprado)\n  ✓ Mecha 4.1% (toque limpio ✓)\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✓ Hora 1h UTC (asiática ✓)\n  ✗ Pump 24h -2.1% (≥5% pump real)\n\nEntrar con tamaño normal. Débil en: Pump 24h -2.1% (≥5% pump real).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -908,7 +908,7 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-06-06 03:00 price=146.000\nrsi15m=70.5 pump24h=-4.8% vol=0.81x\nbb_short=TOUCH mecha=4.0%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BULLISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 8/15 (53%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ RSI 15m 70.5 (≥65 sobrecomprado)\n  ✓ Mecha 4.0% (toque limpio ✓)\n  ✓ Hora 3h UTC (asiática ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ Pump 24h -4.8% (≥5% pump real)\n\nEntrar con tamaño normal. Débil en: Sin OB — solo CHoCH; Pump 24h -4.8% (≥5% pump real).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 8/16 (50%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ RSI 15m 70.5 (≥65 sobrecomprado)\n  ✓ Mecha 4.0% (toque limpio ✓)\n  ✓ Hora 3h UTC (asiática ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ Pump 24h -4.8% (≥5% pump real)\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n\nEntrar con tamaño normal. Débil en: Sin OB — solo CHoCH; Pump 24h -4.8% (≥5% pump real); BTC 4h=BULLISH (macro alcista — counter-trend ~).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -929,8 +929,8 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-06-06 11:45 price=149.000\nrsi15m=66.8 pump24h=-2.2% vol=1.93x\nbb_short=TOUCH mecha=30.2%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=null",
-      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 3/15 (20%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ RSI 15m 66.8 (≥65 sobrecomprado)\n  ✗ Sin OB — solo CHoCH\n  ✗ Pump 24h -2.2% (≥5% pump real)\n  ✗ Mecha 30.2% (zona trampa ⚠)\n  ✗ Hora 11h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; Pump 24h -2.2% (≥5% pump real).",
-      "claudeDecision": "ESPERAR"
+      "claudeResponse": "🚫 SKIP — setup débil\nScore: 3/16 (19%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ RSI 15m 66.8 (≥65 sobrecomprado)\n  ✗ Sin OB — solo CHoCH\n  ✗ Pump 24h -2.2% (≥5% pump real)\n  ✗ Mecha 30.2% (zona trampa ⚠)\n  ✗ BTC 4h=null (macro alcista — counter-trend ~)\n  ✗ Hora 11h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; Pump 24h -2.2% (≥5% pump real).",
+      "claudeDecision": "SKIP"
     },
     {
       "id": 45,
@@ -950,7 +950,7 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-06-06 13:15 price=151.190\nrsi15m=74.7 pump24h=-1.9% vol=0.76x\nbb_short=TOUCH mecha=8.2%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BEARISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción ALTA\nScore: 9/15 (60%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ RSI 15m 74.7 (≥65 sobrecomprado)\n  ✓ Mecha 8.2% (toque limpio ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ Pump 24h -1.9% (≥5% pump real)\n  ✗ Hora 13h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: Sin OB — solo CHoCH; Pump 24h -1.9% (≥5% pump real); Hora 13h UTC (06-18h ~).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción ALTA\nScore: 10/16 (63%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ RSI 15m 74.7 (≥65 sobrecomprado)\n  ✓ Mecha 8.2% (toque limpio ✓)\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ Pump 24h -1.9% (≥5% pump real)\n  ✗ Hora 13h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: Sin OB — solo CHoCH; Pump 24h -1.9% (≥5% pump real); Hora 13h UTC (06-18h ~).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -992,7 +992,7 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-06-08 13:45 price=149.590\nrsi15m=54.3 pump24h=-1.4% vol=2.49x\nbb_short=TOUCH mecha=47.8%\nsym_bias=BEARISH\nob_zone=150.720-151.360 choch=BEARISH\nbtc_4h=BEARISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 7/15 (47%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ Mecha 47.8% (spike grande ~)\n  ✗ RSI 15m 54.3 (≥65 sobrecomprado)\n  ✗ Pump 24h -1.4% (≥5% pump real)\n  ✗ Hora 13h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: RSI 15m 54.3 (≥65 sobrecomprado); Pump 24h -1.4% (≥5% pump real); Hora 13h UTC (06-18h ~).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 8/16 (50%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ Mecha 47.8% (spike grande ~)\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✗ RSI 15m 54.3 (≥65 sobrecomprado)\n  ✗ Pump 24h -1.4% (≥5% pump real)\n  ✗ Hora 13h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: RSI 15m 54.3 (≥65 sobrecomprado); Pump 24h -1.4% (≥5% pump real); Hora 13h UTC (06-18h ~).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -1034,7 +1034,7 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-06-11 14:30 price=167.350\nrsi15m=60.8 pump24h=6.7% vol=1.66x\nbb_short=TOUCH mecha=40.0%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BULLISH",
-      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 5/15 (33%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Pump 24h 6.7% (≥5% pump real)\n  ✓ Mecha 40.0% (spike grande ~)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 60.8 (≥65 sobrecomprado)\n  ✗ Hora 14h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 60.8 (≥65 sobrecomprado).",
+      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 5/16 (31%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Pump 24h 6.7% (≥5% pump real)\n  ✓ Mecha 40.0% (spike grande ~)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 60.8 (≥65 sobrecomprado)\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n  ✗ Hora 14h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 60.8 (≥65 sobrecomprado).",
       "claudeDecision": "ESPERAR"
     },
     {
@@ -1055,8 +1055,8 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-06-13 08:15 price=146.030\nrsi15m=61.9 pump24h=-8.1% vol=1.13x\nbb_short=TOUCH mecha=1.1%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BULLISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 6/15 (40%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 1.1% (toque limpio ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 61.9 (≥65 sobrecomprado)\n  ✗ Pump 24h -8.1% (≥5% pump real)\n  ✗ Hora 8h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: Sin OB — solo CHoCH; RSI 15m 61.9 (≥65 sobrecomprado); Pump 24h -8.1% (≥5% pump real); Hora 8h UTC (06-18h ~).",
-      "claudeDecision": "ENTRAR"
+      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 6/16 (38%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 1.1% (toque limpio ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 61.9 (≥65 sobrecomprado)\n  ✗ Pump 24h -8.1% (≥5% pump real)\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n  ✗ Hora 8h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 61.9 (≥65 sobrecomprado).",
+      "claudeDecision": "ESPERAR"
     },
     {
       "id": 51,
@@ -1118,7 +1118,7 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-06-18 04:45 price=148.710\nrsi15m=58.9 pump24h=-2.8% vol=1.11x\nbb_short=TOUCH mecha=68.3%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BULLISH",
-      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 5/15 (33%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 68.3% (spike grande ~)\n  ✓ Hora 4h UTC (asiática ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 58.9 (≥65 sobrecomprado)\n  ✗ Pump 24h -2.8% (≥5% pump real)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 58.9 (≥65 sobrecomprado).",
+      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 5/16 (31%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 68.3% (spike grande ~)\n  ✓ Hora 4h UTC (asiática ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 58.9 (≥65 sobrecomprado)\n  ✗ Pump 24h -2.8% (≥5% pump real)\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 58.9 (≥65 sobrecomprado).",
       "claudeDecision": "ESPERAR"
     },
     {
@@ -1181,7 +1181,7 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-06-23 04:30 price=132.940\nrsi15m=59.0 pump24h=-1.8% vol=0.81x\nbb_short=TOUCH mecha=3.5%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BEARISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 7/15 (47%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 3.5% (toque limpio ✓)\n  ✓ Hora 4h UTC (asiática ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 59.0 (≥65 sobrecomprado)\n  ✗ Pump 24h -1.8% (≥5% pump real)\n\nEntrar con tamaño normal. Débil en: Sin OB — solo CHoCH; RSI 15m 59.0 (≥65 sobrecomprado); Pump 24h -1.8% (≥5% pump real).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 8/16 (50%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 3.5% (toque limpio ✓)\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✓ Hora 4h UTC (asiática ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 59.0 (≥65 sobrecomprado)\n  ✗ Pump 24h -1.8% (≥5% pump real)\n\nEntrar con tamaño normal. Débil en: Sin OB — solo CHoCH; RSI 15m 59.0 (≥65 sobrecomprado); Pump 24h -1.8% (≥5% pump real).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -1202,7 +1202,7 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-06-25 07:30 price=147.100\nrsi15m=63.2 pump24h=1.6% vol=1.78x\nbb_short=TOUCH mecha=4.3%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BEARISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 6/15 (40%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 4.3% (toque limpio ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 63.2 (≥65 sobrecomprado)\n  ✗ Pump 24h 1.6% (≥5% pump real)\n  ✗ Hora 7h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: Sin OB — solo CHoCH; RSI 15m 63.2 (≥65 sobrecomprado); Pump 24h 1.6% (≥5% pump real); Hora 7h UTC (06-18h ~).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 7/16 (44%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 4.3% (toque limpio ✓)\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 63.2 (≥65 sobrecomprado)\n  ✗ Pump 24h 1.6% (≥5% pump real)\n  ✗ Hora 7h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: Sin OB — solo CHoCH; RSI 15m 63.2 (≥65 sobrecomprado); Pump 24h 1.6% (≥5% pump real); Hora 7h UTC (06-18h ~).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -1475,7 +1475,7 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-07-10 02:15 price=158.440\nrsi15m=61.5 pump24h=4.4% vol=1.76x\nbb_short=TOUCH mecha=82.1%\nsym_bias=BEARISH\nob_zone=158.710-160.550 choch=BEARISH\nbtc_4h=BEARISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 8/15 (53%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ Mecha 82.1% (spike grande ~)\n  ✓ Hora 2h UTC (asiática ✓)\n  ✗ RSI 15m 61.5 (≥65 sobrecomprado)\n  ✗ Pump 24h 4.4% (≥5% pump real)\n\nEntrar con tamaño normal. Débil en: RSI 15m 61.5 (≥65 sobrecomprado); Pump 24h 4.4% (≥5% pump real).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 9/16 (56%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ Mecha 82.1% (spike grande ~)\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✓ Hora 2h UTC (asiática ✓)\n  ✗ RSI 15m 61.5 (≥65 sobrecomprado)\n  ✗ Pump 24h 4.4% (≥5% pump real)\n\nEntrar con tamaño normal. Débil en: RSI 15m 61.5 (≥65 sobrecomprado); Pump 24h 4.4% (≥5% pump real).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -1517,7 +1517,7 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-07-13 11:15 price=162.410\nrsi15m=61.5 pump24h=-0.2% vol=1.58x\nbb_short=TOUCH mecha=36.7%\nsym_bias=BEARISH\nob_zone=162.230-163.140 choch=BEARISH\nbtc_4h=BEARISH",
-      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 5/15 (33%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✗ RSI 15m 61.5 (≥65 sobrecomprado)\n  ✗ Pump 24h -0.2% (≥5% pump real)\n  ✗ Mecha 36.7% (zona trampa ⚠)\n  ✗ Hora 11h UTC (06-18h ~)\n\nInsuficientes confirmaciones: RSI 15m 61.5 (≥65 sobrecomprado); Pump 24h -0.2% (≥5% pump real).",
+      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 6/16 (38%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✗ RSI 15m 61.5 (≥65 sobrecomprado)\n  ✗ Pump 24h -0.2% (≥5% pump real)\n  ✗ Mecha 36.7% (zona trampa ⚠)\n  ✗ Hora 11h UTC (06-18h ~)\n\nInsuficientes confirmaciones: RSI 15m 61.5 (≥65 sobrecomprado); Pump 24h -0.2% (≥5% pump real).",
       "claudeDecision": "ESPERAR"
     },
     {
@@ -1538,7 +1538,7 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-07-14 03:45 price=167.080\nrsi15m=79.1 pump24h=3.7% vol=2.22x\nbb_short=TOUCH mecha=3.4%\nsym_bias=BEARISH\nob_zone=165.790-167.580 choch=BEARISH\nbtc_4h=null",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción ALTA\nScore: 13/15 (87%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ RSI 15m 79.1 (≥65 sobrecomprado)\n  ✓ Mecha 3.4% (toque limpio ✓)\n  ✓ Hora 3h UTC (asiática ✓)\n  ✗ Pump 24h 3.7% (≥5% pump real)\n\nEntrar con tamaño normal. Débil en: Pump 24h 3.7% (≥5% pump real).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción ALTA\nScore: 13/16 (81%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ RSI 15m 79.1 (≥65 sobrecomprado)\n  ✓ Mecha 3.4% (toque limpio ✓)\n  ✓ Hora 3h UTC (asiática ✓)\n  ✗ Pump 24h 3.7% (≥5% pump real)\n  ✗ BTC 4h=null (macro alcista — counter-trend ~)\n\nEntrar con tamaño normal. Débil en: Pump 24h 3.7% (≥5% pump real); BTC 4h=null (macro alcista — counter-trend ~).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -1622,7 +1622,7 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-07-18 05:15 price=183.240\nrsi15m=66.2 pump24h=6.8% vol=1.67x\nbb_short=TOUCH mecha=19.2%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BULLISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción ALTA\nScore: 9/15 (60%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ RSI 15m 66.2 (≥65 sobrecomprado)\n  ✓ Pump 24h 6.8% (≥5% pump real)\n  ✓ Mecha 19.2% (toque limpio ✓)\n  ✓ Hora 5h UTC (asiática ✓)\n  ✗ Sin OB — solo CHoCH\n\nEntrar con tamaño normal. Débil en: Sin OB — solo CHoCH.",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 9/16 (56%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ RSI 15m 66.2 (≥65 sobrecomprado)\n  ✓ Pump 24h 6.8% (≥5% pump real)\n  ✓ Mecha 19.2% (toque limpio ✓)\n  ✓ Hora 5h UTC (asiática ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n\nEntrar con tamaño normal. Débil en: Sin OB — solo CHoCH; BTC 4h=BULLISH (macro alcista — counter-trend ~).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -1643,7 +1643,7 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-07-19 10:45 price=177.370\nrsi15m=51.1 pump24h=-1.2% vol=1.23x\nbb_short=TOUCH mecha=26.8%\nsym_bias=BEARISH\nob_zone=175.050-177.390 choch=BEARISH\nbtc_4h=BEARISH",
-      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 5/15 (33%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✗ RSI 15m 51.1 (≥65 sobrecomprado)\n  ✗ Pump 24h -1.2% (≥5% pump real)\n  ✗ Mecha 26.8% (zona trampa ⚠)\n  ✗ Hora 10h UTC (06-18h ~)\n\nInsuficientes confirmaciones: RSI 15m 51.1 (≥65 sobrecomprado); Pump 24h -1.2% (≥5% pump real).",
+      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 6/16 (38%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✗ RSI 15m 51.1 (≥65 sobrecomprado)\n  ✗ Pump 24h -1.2% (≥5% pump real)\n  ✗ Mecha 26.8% (zona trampa ⚠)\n  ✗ Hora 10h UTC (06-18h ~)\n\nInsuficientes confirmaciones: RSI 15m 51.1 (≥65 sobrecomprado); Pump 24h -1.2% (≥5% pump real).",
       "claudeDecision": "ESPERAR"
     },
     {
@@ -1664,7 +1664,7 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-07-21 08:30 price=190.730\nrsi15m=75.9 pump24h=6.1% vol=2.03x\nbb_short=TOUCH mecha=57.9%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BEARISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 8/15 (53%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ RSI 15m 75.9 (≥65 sobrecomprado)\n  ✓ Pump 24h 6.1% (≥5% pump real)\n  ✓ Mecha 57.9% (spike grande ~)\n  ✗ Sin OB — solo CHoCH\n  ✗ Hora 8h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: Sin OB — solo CHoCH; Hora 8h UTC (06-18h ~).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 9/16 (56%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ RSI 15m 75.9 (≥65 sobrecomprado)\n  ✓ Pump 24h 6.1% (≥5% pump real)\n  ✓ Mecha 57.9% (spike grande ~)\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ Hora 8h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: Sin OB — solo CHoCH; Hora 8h UTC (06-18h ~).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -1706,7 +1706,7 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-07-22 15:15 price=204.030\nrsi15m=66.4 pump24h=3.6% vol=1.43x\nbb_short=TOUCH mecha=0.6%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BULLISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 7/15 (47%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ RSI 15m 66.4 (≥65 sobrecomprado)\n  ✓ Mecha 0.6% (toque limpio ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ Pump 24h 3.6% (≥5% pump real)\n  ✗ Hora 15h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: Sin OB — solo CHoCH; Pump 24h 3.6% (≥5% pump real); Hora 15h UTC (06-18h ~).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 7/16 (44%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ RSI 15m 66.4 (≥65 sobrecomprado)\n  ✓ Mecha 0.6% (toque limpio ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ Pump 24h 3.6% (≥5% pump real)\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n  ✗ Hora 15h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: Sin OB — solo CHoCH; Pump 24h 3.6% (≥5% pump real); BTC 4h=BULLISH (macro alcista — counter-trend ~); Hora 15h UTC (06-18h ~).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -1727,7 +1727,7 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-07-25 09:30 price=179.440\nrsi15m=56.4 pump24h=-3.6% vol=1.71x\nbb_short=TOUCH mecha=77.3%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BULLISH",
-      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 4/15 (27%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 77.3% (spike grande ~)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 56.4 (≥65 sobrecomprado)\n  ✗ Pump 24h -3.6% (≥5% pump real)\n  ✗ Hora 9h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 56.4 (≥65 sobrecomprado).",
+      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 4/16 (25%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 77.3% (spike grande ~)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 56.4 (≥65 sobrecomprado)\n  ✗ Pump 24h -3.6% (≥5% pump real)\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n  ✗ Hora 9h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 56.4 (≥65 sobrecomprado).",
       "claudeDecision": "ESPERAR"
     },
     {
@@ -1790,8 +1790,8 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-07-28 12:45 price=192.820\nrsi15m=54.0 pump24h=3.5% vol=1.74x\nbb_short=TOUCH mecha=3.2%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BULLISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 6/15 (40%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 3.2% (toque limpio ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 54.0 (≥65 sobrecomprado)\n  ✗ Pump 24h 3.5% (≥5% pump real)\n  ✗ Hora 12h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: Sin OB — solo CHoCH; RSI 15m 54.0 (≥65 sobrecomprado); Pump 24h 3.5% (≥5% pump real); Hora 12h UTC (06-18h ~).",
-      "claudeDecision": "ENTRAR"
+      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 6/16 (38%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 3.2% (toque limpio ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 54.0 (≥65 sobrecomprado)\n  ✗ Pump 24h 3.5% (≥5% pump real)\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n  ✗ Hora 12h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 54.0 (≥65 sobrecomprado).",
+      "claudeDecision": "ESPERAR"
     },
     {
       "id": 86,
@@ -1811,7 +1811,7 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-07-29 07:45 price=185.960\nrsi15m=73.0 pump24h=-3.3% vol=1.82x\nbb_short=TOUCH mecha=43.7%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BULLISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 7/15 (47%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ RSI 15m 73.0 (≥65 sobrecomprado)\n  ✓ Mecha 43.7% (spike grande ~)\n  ✗ Sin OB — solo CHoCH\n  ✗ Pump 24h -3.3% (≥5% pump real)\n  ✗ Hora 7h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: Sin OB — solo CHoCH; Pump 24h -3.3% (≥5% pump real); Hora 7h UTC (06-18h ~).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 7/16 (44%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ RSI 15m 73.0 (≥65 sobrecomprado)\n  ✓ Mecha 43.7% (spike grande ~)\n  ✗ Sin OB — solo CHoCH\n  ✗ Pump 24h -3.3% (≥5% pump real)\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n  ✗ Hora 7h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: Sin OB — solo CHoCH; Pump 24h -3.3% (≥5% pump real); BTC 4h=BULLISH (macro alcista — counter-trend ~); Hora 7h UTC (06-18h ~).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -1832,7 +1832,7 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-07-30 15:00 price=179.070\nrsi15m=49.0 pump24h=-0.7% vol=1.07x\nbb_short=TOUCH mecha=22.3%\nsym_bias=BEARISH\nob_zone=176.280-181.310 choch=BEARISH\nbtc_4h=BULLISH",
-      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 5/15 (33%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✗ RSI 15m 49.0 (≥65 sobrecomprado)\n  ✗ Pump 24h -0.7% (≥5% pump real)\n  ✗ Mecha 22.3% (zona trampa ⚠)\n  ✗ Hora 15h UTC (06-18h ~)\n\nInsuficientes confirmaciones: RSI 15m 49.0 (≥65 sobrecomprado); Pump 24h -0.7% (≥5% pump real).",
+      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 5/16 (31%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✗ RSI 15m 49.0 (≥65 sobrecomprado)\n  ✗ Pump 24h -0.7% (≥5% pump real)\n  ✗ Mecha 22.3% (zona trampa ⚠)\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n  ✗ Hora 15h UTC (06-18h ~)\n\nInsuficientes confirmaciones: RSI 15m 49.0 (≥65 sobrecomprado); Pump 24h -0.7% (≥5% pump real).",
       "claudeDecision": "ESPERAR"
     },
     {
@@ -1853,7 +1853,7 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-07-31 08:45 price=181.610\nrsi15m=64.0 pump24h=0.6% vol=0.76x\nbb_short=TOUCH mecha=10.2%\nsym_bias=BEARISH\nob_zone=180.700-182.000 choch=BEARISH\nbtc_4h=BULLISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción ALTA\nScore: 9/15 (60%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ Mecha 10.2% (toque limpio ✓)\n  ✗ RSI 15m 64.0 (≥65 sobrecomprado)\n  ✗ Pump 24h 0.6% (≥5% pump real)\n  ✗ Hora 8h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: RSI 15m 64.0 (≥65 sobrecomprado); Pump 24h 0.6% (≥5% pump real); Hora 8h UTC (06-18h ~).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 9/16 (56%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ Mecha 10.2% (toque limpio ✓)\n  ✗ RSI 15m 64.0 (≥65 sobrecomprado)\n  ✗ Pump 24h 0.6% (≥5% pump real)\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n  ✗ Hora 8h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: RSI 15m 64.0 (≥65 sobrecomprado); Pump 24h 0.6% (≥5% pump real); BTC 4h=BULLISH (macro alcista — counter-trend ~); Hora 8h UTC (06-18h ~).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -2462,7 +2462,7 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-09-08 04:30 price=208.020\nrsi15m=55.5 pump24h=2.7% vol=0.92x\nbb_short=TOUCH mecha=69.7%\nsym_bias=BEARISH\nob_zone=207.030-215.000 choch=BEARISH\nbtc_4h=BEARISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 8/15 (53%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ Mecha 69.7% (spike grande ~)\n  ✓ Hora 4h UTC (asiática ✓)\n  ✗ RSI 15m 55.5 (≥65 sobrecomprado)\n  ✗ Pump 24h 2.7% (≥5% pump real)\n\nEntrar con tamaño normal. Débil en: RSI 15m 55.5 (≥65 sobrecomprado); Pump 24h 2.7% (≥5% pump real).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 9/16 (56%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ Mecha 69.7% (spike grande ~)\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✓ Hora 4h UTC (asiática ✓)\n  ✗ RSI 15m 55.5 (≥65 sobrecomprado)\n  ✗ Pump 24h 2.7% (≥5% pump real)\n\nEntrar con tamaño normal. Débil en: RSI 15m 55.5 (≥65 sobrecomprado); Pump 24h 2.7% (≥5% pump real).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -2483,7 +2483,7 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-09-08 15:30 price=215.950\nrsi15m=56.8 pump24h=5.3% vol=0.82x\nbb_short=TOUCH mecha=0.9%\nsym_bias=BEARISH\nob_zone=215.900-217.860 choch=BEARISH\nbtc_4h=BEARISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción ALTA\nScore: 10/15 (67%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ Pump 24h 5.3% (≥5% pump real)\n  ✓ Mecha 0.9% (toque limpio ✓)\n  ✗ RSI 15m 56.8 (≥65 sobrecomprado)\n  ✗ Hora 15h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: RSI 15m 56.8 (≥65 sobrecomprado); Hora 15h UTC (06-18h ~).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción ALTA\nScore: 11/16 (69%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ Pump 24h 5.3% (≥5% pump real)\n  ✓ Mecha 0.9% (toque limpio ✓)\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✗ RSI 15m 56.8 (≥65 sobrecomprado)\n  ✗ Hora 15h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: RSI 15m 56.8 (≥65 sobrecomprado); Hora 15h UTC (06-18h ~).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -2504,8 +2504,8 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-09-10 12:45 price=223.330\nrsi15m=60.0 pump24h=2.7% vol=1.21x\nbb_short=TOUCH mecha=10.5%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=null",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 6/15 (40%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 10.5% (toque limpio ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 60.0 (≥65 sobrecomprado)\n  ✗ Pump 24h 2.7% (≥5% pump real)\n  ✗ Hora 12h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: Sin OB — solo CHoCH; RSI 15m 60.0 (≥65 sobrecomprado); Pump 24h 2.7% (≥5% pump real); Hora 12h UTC (06-18h ~).",
-      "claudeDecision": "ENTRAR"
+      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 6/16 (38%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 10.5% (toque limpio ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 60.0 (≥65 sobrecomprado)\n  ✗ Pump 24h 2.7% (≥5% pump real)\n  ✗ BTC 4h=null (macro alcista — counter-trend ~)\n  ✗ Hora 12h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 60.0 (≥65 sobrecomprado).",
+      "claudeDecision": "ESPERAR"
     },
     {
       "id": 120,
@@ -2525,8 +2525,8 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-09-15 03:15 price=242.320\nrsi15m=53.8 pump24h=-2.3% vol=0.82x\nbb_short=TOUCH mecha=31.8%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BULLISH",
-      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 3/15 (20%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Hora 3h UTC (asiática ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 53.8 (≥65 sobrecomprado)\n  ✗ Pump 24h -2.3% (≥5% pump real)\n  ✗ Mecha 31.8% (zona trampa ⚠)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 53.8 (≥65 sobrecomprado).",
-      "claudeDecision": "ESPERAR"
+      "claudeResponse": "🚫 SKIP — setup débil\nScore: 3/16 (19%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Hora 3h UTC (asiática ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 53.8 (≥65 sobrecomprado)\n  ✗ Pump 24h -2.3% (≥5% pump real)\n  ✗ Mecha 31.8% (zona trampa ⚠)\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 53.8 (≥65 sobrecomprado).",
+      "claudeDecision": "SKIP"
     },
     {
       "id": 121,
@@ -2546,7 +2546,7 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-09-16 05:15 price=235.050\nrsi15m=59.0 pump24h=-3.5% vol=1.08x\nbb_short=TOUCH mecha=26.4%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BEARISH",
-      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 3/15 (20%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Hora 5h UTC (asiática ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 59.0 (≥65 sobrecomprado)\n  ✗ Pump 24h -3.5% (≥5% pump real)\n  ✗ Mecha 26.4% (zona trampa ⚠)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 59.0 (≥65 sobrecomprado).",
+      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 4/16 (25%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✓ Hora 5h UTC (asiática ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 59.0 (≥65 sobrecomprado)\n  ✗ Pump 24h -3.5% (≥5% pump real)\n  ✗ Mecha 26.4% (zona trampa ⚠)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 59.0 (≥65 sobrecomprado).",
       "claudeDecision": "ESPERAR"
     },
     {
@@ -2588,7 +2588,7 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-09-18 03:15 price=246.800\nrsi15m=63.8 pump24h=4.6% vol=1.02x\nbb_short=TOUCH mecha=52.3%\nsym_bias=BEARISH\nob_zone=244.400-248.360 choch=BEARISH\nbtc_4h=BEARISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 8/15 (53%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ Mecha 52.3% (spike grande ~)\n  ✓ Hora 3h UTC (asiática ✓)\n  ✗ RSI 15m 63.8 (≥65 sobrecomprado)\n  ✗ Pump 24h 4.6% (≥5% pump real)\n\nEntrar con tamaño normal. Débil en: RSI 15m 63.8 (≥65 sobrecomprado); Pump 24h 4.6% (≥5% pump real).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 9/16 (56%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ Mecha 52.3% (spike grande ~)\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✓ Hora 3h UTC (asiática ✓)\n  ✗ RSI 15m 63.8 (≥65 sobrecomprado)\n  ✗ Pump 24h 4.6% (≥5% pump real)\n\nEntrar con tamaño normal. Débil en: RSI 15m 63.8 (≥65 sobrecomprado); Pump 24h 4.6% (≥5% pump real).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -2609,7 +2609,7 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-09-18 17:15 price=251.470\nrsi15m=68.8 pump24h=7.7% vol=1.45x\nbb_short=TOUCH mecha=49.8%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BEARISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 6/15 (40%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ RSI 15m 68.8 (≥65 sobrecomprado)\n  ✓ Pump 24h 7.7% (≥5% pump real)\n  ✓ Mecha 49.8% (spike grande ~)\n  ✗ Sin OB — solo CHoCH\n  ✗ Hora 17h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: Sin OB — solo CHoCH; Hora 17h UTC (06-18h ~).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 7/16 (44%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ RSI 15m 68.8 (≥65 sobrecomprado)\n  ✓ Pump 24h 7.7% (≥5% pump real)\n  ✓ Mecha 49.8% (spike grande ~)\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ Hora 17h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: Sin OB — solo CHoCH; Hora 17h UTC (06-18h ~).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -2630,7 +2630,7 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-09-21 01:00 price=240.390\nrsi15m=65.2 pump24h=0.6% vol=2.17x\nbb_short=TOUCH mecha=12.9%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BEARISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 8/15 (53%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ RSI 15m 65.2 (≥65 sobrecomprado)\n  ✓ Mecha 12.9% (toque limpio ✓)\n  ✓ Hora 1h UTC (asiática ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ Pump 24h 0.6% (≥5% pump real)\n\nEntrar con tamaño normal. Débil en: Sin OB — solo CHoCH; Pump 24h 0.6% (≥5% pump real).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 9/16 (56%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ RSI 15m 65.2 (≥65 sobrecomprado)\n  ✓ Mecha 12.9% (toque limpio ✓)\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✓ Hora 1h UTC (asiática ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ Pump 24h 0.6% (≥5% pump real)\n\nEntrar con tamaño normal. Débil en: Sin OB — solo CHoCH; Pump 24h 0.6% (≥5% pump real).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -2651,7 +2651,7 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-09-23 12:45 price=219.740\nrsi15m=56.1 pump24h=-1.4% vol=2.03x\nbb_short=TOUCH mecha=60.4%\nsym_bias=BEARISH\nob_zone=219.620-220.480 choch=BEARISH\nbtc_4h=BULLISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 7/15 (47%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ Mecha 60.4% (spike grande ~)\n  ✗ RSI 15m 56.1 (≥65 sobrecomprado)\n  ✗ Pump 24h -1.4% (≥5% pump real)\n  ✗ Hora 12h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: RSI 15m 56.1 (≥65 sobrecomprado); Pump 24h -1.4% (≥5% pump real); Hora 12h UTC (06-18h ~).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 7/16 (44%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ Mecha 60.4% (spike grande ~)\n  ✗ RSI 15m 56.1 (≥65 sobrecomprado)\n  ✗ Pump 24h -1.4% (≥5% pump real)\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n  ✗ Hora 12h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: RSI 15m 56.1 (≥65 sobrecomprado); Pump 24h -1.4% (≥5% pump real); BTC 4h=BULLISH (macro alcista — counter-trend ~); Hora 12h UTC (06-18h ~).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -2966,7 +2966,7 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-10-06 12:30 price=233.380\nrsi15m=61.4 pump24h=1.0% vol=1.34x\nbb_short=TOUCH mecha=34.3%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BULLISH",
-      "claudeResponse": "🚫 SKIP — setup débil\nScore: 2/15 (13%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 61.4 (≥65 sobrecomprado)\n  ✗ Pump 24h 1.0% (≥5% pump real)\n  ✗ Mecha 34.3% (zona trampa ⚠)\n  ✗ Hora 12h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 61.4 (≥65 sobrecomprado).",
+      "claudeResponse": "🚫 SKIP — setup débil\nScore: 2/16 (13%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 61.4 (≥65 sobrecomprado)\n  ✗ Pump 24h 1.0% (≥5% pump real)\n  ✗ Mecha 34.3% (zona trampa ⚠)\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n  ✗ Hora 12h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 61.4 (≥65 sobrecomprado).",
       "claudeDecision": "SKIP"
     },
     {
@@ -2987,8 +2987,8 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-10-07 13:00 price=231.010\nrsi15m=63.7 pump24h=-1.2% vol=1.15x\nbb_short=TOUCH mecha=12.4%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BULLISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 6/15 (40%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 12.4% (toque limpio ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 63.7 (≥65 sobrecomprado)\n  ✗ Pump 24h -1.2% (≥5% pump real)\n  ✗ Hora 13h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: Sin OB — solo CHoCH; RSI 15m 63.7 (≥65 sobrecomprado); Pump 24h -1.2% (≥5% pump real); Hora 13h UTC (06-18h ~).",
-      "claudeDecision": "ENTRAR"
+      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 6/16 (38%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 12.4% (toque limpio ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 63.7 (≥65 sobrecomprado)\n  ✗ Pump 24h -1.2% (≥5% pump real)\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n  ✗ Hora 13h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 63.7 (≥65 sobrecomprado).",
+      "claudeDecision": "ESPERAR"
     },
     {
       "id": 143,
@@ -3155,7 +3155,7 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-10-16 12:00 price=196.140\nrsi15m=57.2 pump24h=-3.3% vol=1.08x\nbb_short=TOUCH mecha=67.2%\nsym_bias=BEARISH\nob_zone=192.320-196.690 choch=BEARISH\nbtc_4h=BEARISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 7/15 (47%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ Mecha 67.2% (spike grande ~)\n  ✗ RSI 15m 57.2 (≥65 sobrecomprado)\n  ✗ Pump 24h -3.3% (≥5% pump real)\n  ✗ Hora 12h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: RSI 15m 57.2 (≥65 sobrecomprado); Pump 24h -3.3% (≥5% pump real); Hora 12h UTC (06-18h ~).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 8/16 (50%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ Mecha 67.2% (spike grande ~)\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✗ RSI 15m 57.2 (≥65 sobrecomprado)\n  ✗ Pump 24h -3.3% (≥5% pump real)\n  ✗ Hora 12h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: RSI 15m 57.2 (≥65 sobrecomprado); Pump 24h -3.3% (≥5% pump real); Hora 12h UTC (06-18h ~).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -3176,7 +3176,7 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-10-17 01:15 price=186.210\nrsi15m=58.6 pump24h=-4.0% vol=0.59x\nbb_short=TOUCH mecha=30.0%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BEARISH",
-      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 3/15 (20%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Hora 1h UTC (asiática ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 58.6 (≥65 sobrecomprado)\n  ✗ Pump 24h -4.0% (≥5% pump real)\n  ✗ Mecha 30.0% (zona trampa ⚠)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 58.6 (≥65 sobrecomprado).",
+      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 4/16 (25%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✓ Hora 1h UTC (asiática ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 58.6 (≥65 sobrecomprado)\n  ✗ Pump 24h -4.0% (≥5% pump real)\n  ✗ Mecha 30.0% (zona trampa ⚠)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 58.6 (≥65 sobrecomprado).",
       "claudeDecision": "ESPERAR"
     },
     {
@@ -3323,8 +3323,8 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-10-23 01:15 price=180.800\nrsi15m=55.7 pump24h=-2.9% vol=1.18x\nbb_short=TOUCH mecha=20.1%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BULLISH",
-      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 3/15 (20%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Hora 1h UTC (asiática ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 55.7 (≥65 sobrecomprado)\n  ✗ Pump 24h -2.9% (≥5% pump real)\n  ✗ Mecha 20.1% (zona trampa ⚠)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 55.7 (≥65 sobrecomprado).",
-      "claudeDecision": "ESPERAR"
+      "claudeResponse": "🚫 SKIP — setup débil\nScore: 3/16 (19%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Hora 1h UTC (asiática ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 55.7 (≥65 sobrecomprado)\n  ✗ Pump 24h -2.9% (≥5% pump real)\n  ✗ Mecha 20.1% (zona trampa ⚠)\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 55.7 (≥65 sobrecomprado).",
+      "claudeDecision": "SKIP"
     },
     {
       "id": 159,
@@ -3344,7 +3344,7 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-10-23 08:15 price=187.920\nrsi15m=75.6 pump24h=1.8% vol=1.10x\nbb_short=TOUCH mecha=69.7%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BULLISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 7/15 (47%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ RSI 15m 75.6 (≥65 sobrecomprado)\n  ✓ Mecha 69.7% (spike grande ~)\n  ✗ Sin OB — solo CHoCH\n  ✗ Pump 24h 1.8% (≥5% pump real)\n  ✗ Hora 8h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: Sin OB — solo CHoCH; Pump 24h 1.8% (≥5% pump real); Hora 8h UTC (06-18h ~).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 7/16 (44%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ RSI 15m 75.6 (≥65 sobrecomprado)\n  ✓ Mecha 69.7% (spike grande ~)\n  ✗ Sin OB — solo CHoCH\n  ✗ Pump 24h 1.8% (≥5% pump real)\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n  ✗ Hora 8h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: Sin OB — solo CHoCH; Pump 24h 1.8% (≥5% pump real); BTC 4h=BULLISH (macro alcista — counter-trend ~); Hora 8h UTC (06-18h ~).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -3365,7 +3365,7 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-10-23 17:45 price=192.400\nrsi15m=62.9 pump24h=6.0% vol=0.70x\nbb_short=TOUCH mecha=58.0%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BULLISH",
-      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 5/15 (33%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Pump 24h 6.0% (≥5% pump real)\n  ✓ Mecha 58.0% (spike grande ~)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 62.9 (≥65 sobrecomprado)\n  ✗ Hora 17h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 62.9 (≥65 sobrecomprado).",
+      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 5/16 (31%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Pump 24h 6.0% (≥5% pump real)\n  ✓ Mecha 58.0% (spike grande ~)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 62.9 (≥65 sobrecomprado)\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n  ✗ Hora 17h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 62.9 (≥65 sobrecomprado).",
       "claudeDecision": "ESPERAR"
     },
     {
@@ -3449,7 +3449,7 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-10-27 00:45 price=203.160\nrsi15m=71.0 pump24h=5.1% vol=1.00x\nbb_short=TOUCH mecha=25.7%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BEARISH",
-      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 5/15 (33%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ RSI 15m 71.0 (≥65 sobrecomprado)\n  ✓ Pump 24h 5.1% (≥5% pump real)\n  ✓ Hora 0h UTC (asiática ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ Mecha 25.7% (zona trampa ⚠)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; Mecha 25.7% (zona trampa ).",
+      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 6/16 (38%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ RSI 15m 71.0 (≥65 sobrecomprado)\n  ✓ Pump 24h 5.1% (≥5% pump real)\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✓ Hora 0h UTC (asiática ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ Mecha 25.7% (zona trampa ⚠)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; Mecha 25.7% (zona trampa ).",
       "claudeDecision": "ESPERAR"
     },
     {
@@ -3470,7 +3470,7 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-10-28 01:45 price=201.270\nrsi15m=69.1 pump24h=-1.5% vol=1.45x\nbb_short=TOUCH mecha=51.3%\nsym_bias=BEARISH\nob_zone=198.180-200.430 choch=BEARISH\nbtc_4h=BEARISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción ALTA\nScore: 9/15 (60%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ RSI 15m 69.1 (≥65 sobrecomprado)\n  ✓ Mecha 51.3% (spike grande ~)\n  ✓ Hora 1h UTC (asiática ✓)\n  ✗ Pump 24h -1.5% (≥5% pump real)\n\nEntrar con tamaño normal. Débil en: Pump 24h -1.5% (≥5% pump real).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción ALTA\nScore: 10/16 (63%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ RSI 15m 69.1 (≥65 sobrecomprado)\n  ✓ Mecha 51.3% (spike grande ~)\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✓ Hora 1h UTC (asiática ✓)\n  ✗ Pump 24h -1.5% (≥5% pump real)\n\nEntrar con tamaño normal. Débil en: Pump 24h -1.5% (≥5% pump real).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -3701,7 +3701,7 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-11-07 17:30 price=160.850\nrsi15m=80.5 pump24h=2.9% vol=1.21x\nbb_short=TOUCH mecha=34.9%\nsym_bias=BEARISH\nob_zone=157.430-161.270 choch=BEARISH\nbtc_4h=BEARISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 8/15 (53%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ RSI 15m 80.5 (≥65 sobrecomprado)\n  ✗ Pump 24h 2.9% (≥5% pump real)\n  ✗ Mecha 34.9% (zona trampa ⚠)\n  ✗ Hora 17h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: Pump 24h 2.9% (≥5% pump real); Mecha 34.9% (zona trampa ); Hora 17h UTC (06-18h ~).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 9/16 (56%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ RSI 15m 80.5 (≥65 sobrecomprado)\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✗ Pump 24h 2.9% (≥5% pump real)\n  ✗ Mecha 34.9% (zona trampa ⚠)\n  ✗ Hora 17h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: Pump 24h 2.9% (≥5% pump real); Mecha 34.9% (zona trampa ); Hora 17h UTC (06-18h ~).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -3743,7 +3743,7 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-11-11 02:45 price=170.170\nrsi15m=71.9 pump24h=1.5% vol=1.24x\nbb_short=TOUCH mecha=38.3%\nsym_bias=BEARISH\nob_zone=167.870-170.400 choch=BEARISH\nbtc_4h=BULLISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 7/15 (47%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ RSI 15m 71.9 (≥65 sobrecomprado)\n  ✓ Hora 2h UTC (asiática ✓)\n  ✗ Pump 24h 1.5% (≥5% pump real)\n  ✗ Mecha 38.3% (zona trampa ⚠)\n\nEntrar con tamaño normal. Débil en: Pump 24h 1.5% (≥5% pump real); Mecha 38.3% (zona trampa ).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 7/16 (44%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ RSI 15m 71.9 (≥65 sobrecomprado)\n  ✓ Hora 2h UTC (asiática ✓)\n  ✗ Pump 24h 1.5% (≥5% pump real)\n  ✗ Mecha 38.3% (zona trampa ⚠)\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n\nEntrar con tamaño normal. Débil en: Pump 24h 1.5% (≥5% pump real); Mecha 38.3% (zona trampa ); BTC 4h=BULLISH (macro alcista — counter-trend ~).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -3764,7 +3764,7 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-11-12 13:45 price=160.470\nrsi15m=66.5 pump24h=-1.4% vol=0.76x\nbb_short=TOUCH mecha=67.8%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BULLISH",
-      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 5/15 (33%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ RSI 15m 66.5 (≥65 sobrecomprado)\n  ✓ Mecha 67.8% (spike grande ~)\n  ✗ Sin OB — solo CHoCH\n  ✗ Pump 24h -1.4% (≥5% pump real)\n  ✗ Hora 13h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; Pump 24h -1.4% (≥5% pump real).",
+      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 5/16 (31%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ RSI 15m 66.5 (≥65 sobrecomprado)\n  ✓ Mecha 67.8% (spike grande ~)\n  ✗ Sin OB — solo CHoCH\n  ✗ Pump 24h -1.4% (≥5% pump real)\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n  ✗ Hora 13h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; Pump 24h -1.4% (≥5% pump real).",
       "claudeDecision": "ESPERAR"
     },
     {
@@ -3806,7 +3806,7 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-11-14 16:30 price=143.160\nrsi15m=57.4 pump24h=-5.4% vol=0.71x\nbb_short=TOUCH mecha=63.8%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BEARISH",
-      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 4/15 (27%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 63.8% (spike grande ~)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 57.4 (≥65 sobrecomprado)\n  ✗ Pump 24h -5.4% (≥5% pump real)\n  ✗ Hora 16h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 57.4 (≥65 sobrecomprado).",
+      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 5/16 (31%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 63.8% (spike grande ~)\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 57.4 (≥65 sobrecomprado)\n  ✗ Pump 24h -5.4% (≥5% pump real)\n  ✗ Hora 16h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 57.4 (≥65 sobrecomprado).",
       "claudeDecision": "ESPERAR"
     },
     {
@@ -3827,7 +3827,7 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-11-15 06:30 price=142.600\nrsi15m=60.5 pump24h=1.2% vol=1.03x\nbb_short=TOUCH mecha=38.1%\nsym_bias=BEARISH\nob_zone=140.880-143.560\nbtc_4h=BEARISH",
-      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 4/15 (27%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✗ CHoCH BEARISH\n  ✗ RSI 15m 60.5 (≥65 sobrecomprado)\n  ✗ Pump 24h 1.2% (≥5% pump real)\n  ✗ Mecha 38.1% (zona trampa ⚠)\n  ✗ Hora 6h UTC (06-18h ~)\n\nInsuficientes confirmaciones: CHoCH BEARISH; RSI 15m 60.5 (≥65 sobrecomprado).",
+      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 5/16 (31%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✗ CHoCH BEARISH\n  ✗ RSI 15m 60.5 (≥65 sobrecomprado)\n  ✗ Pump 24h 1.2% (≥5% pump real)\n  ✗ Mecha 38.1% (zona trampa ⚠)\n  ✗ Hora 6h UTC (06-18h ~)\n\nInsuficientes confirmaciones: CHoCH BEARISH; RSI 15m 60.5 (≥65 sobrecomprado).",
       "claudeDecision": "ESPERAR"
     },
     {
@@ -3848,7 +3848,7 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-11-16 08:00 price=141.900\nrsi15m=63.4 pump24h=-0.2% vol=1.26x\nbb_short=TOUCH mecha=43.2%\nsym_bias=BEARISH\nob_zone=140.880-143.560\nbtc_4h=BEARISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 6/15 (40%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ Mecha 43.2% (spike grande ~)\n  ✗ CHoCH BEARISH\n  ✗ RSI 15m 63.4 (≥65 sobrecomprado)\n  ✗ Pump 24h -0.2% (≥5% pump real)\n  ✗ Hora 8h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: CHoCH BEARISH; RSI 15m 63.4 (≥65 sobrecomprado); Pump 24h -0.2% (≥5% pump real); Hora 8h UTC (06-18h ~).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 7/16 (44%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ Mecha 43.2% (spike grande ~)\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✗ CHoCH BEARISH\n  ✗ RSI 15m 63.4 (≥65 sobrecomprado)\n  ✗ Pump 24h -0.2% (≥5% pump real)\n  ✗ Hora 8h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: CHoCH BEARISH; RSI 15m 63.4 (≥65 sobrecomprado); Pump 24h -0.2% (≥5% pump real); Hora 8h UTC (06-18h ~).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -3869,7 +3869,7 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-11-17 07:00 price=141.300\nrsi15m=67.2 pump24h=-0.2% vol=0.89x\nbb_short=TOUCH mecha=53.2%\nsym_bias=BEARISH\nob_zone=140.880-143.560\nbtc_4h=BEARISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 7/15 (47%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ RSI 15m 67.2 (≥65 sobrecomprado)\n  ✓ Mecha 53.2% (spike grande ~)\n  ✗ CHoCH BEARISH\n  ✗ Pump 24h -0.2% (≥5% pump real)\n  ✗ Hora 7h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: CHoCH BEARISH; Pump 24h -0.2% (≥5% pump real); Hora 7h UTC (06-18h ~).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 8/16 (50%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ RSI 15m 67.2 (≥65 sobrecomprado)\n  ✓ Mecha 53.2% (spike grande ~)\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✗ CHoCH BEARISH\n  ✗ Pump 24h -0.2% (≥5% pump real)\n  ✗ Hora 7h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: CHoCH BEARISH; Pump 24h -0.2% (≥5% pump real); Hora 7h UTC (06-18h ~).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -4058,7 +4058,7 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-11-24 16:45 price=133.640\nrsi15m=70.1 pump24h=1.5% vol=1.36x\nbb_short=TOUCH mecha=19.0%\nsym_bias=BEARISH\nob_zone=133.520-134.980 choch=BEARISH\nbtc_4h=BEARISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción ALTA\nScore: 10/15 (67%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ RSI 15m 70.1 (≥65 sobrecomprado)\n  ✓ Mecha 19.0% (toque limpio ✓)\n  ✗ Pump 24h 1.5% (≥5% pump real)\n  ✗ Hora 16h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: Pump 24h 1.5% (≥5% pump real); Hora 16h UTC (06-18h ~).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción ALTA\nScore: 11/16 (69%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ RSI 15m 70.1 (≥65 sobrecomprado)\n  ✓ Mecha 19.0% (toque limpio ✓)\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✗ Pump 24h 1.5% (≥5% pump real)\n  ✗ Hora 16h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: Pump 24h 1.5% (≥5% pump real); Hora 16h UTC (06-18h ~).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -4079,8 +4079,8 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-11-25 17:45 price=136.820\nrsi15m=52.7 pump24h=-0.0% vol=0.63x\nbb_short=TOUCH mecha=4.2%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BULLISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 6/15 (40%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 4.2% (toque limpio ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 52.7 (≥65 sobrecomprado)\n  ✗ Pump 24h 0.0% (≥5% pump real)\n  ✗ Hora 17h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: Sin OB — solo CHoCH; RSI 15m 52.7 (≥65 sobrecomprado); Pump 24h 0.0% (≥5% pump real); Hora 17h UTC (06-18h ~).",
-      "claudeDecision": "ENTRAR"
+      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 6/16 (38%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 4.2% (toque limpio ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 52.7 (≥65 sobrecomprado)\n  ✗ Pump 24h 0.0% (≥5% pump real)\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n  ✗ Hora 17h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 52.7 (≥65 sobrecomprado).",
+      "claudeDecision": "ESPERAR"
     },
     {
       "id": 195,
@@ -4121,7 +4121,7 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2025-11-29 15:30 price=137.080\nrsi15m=56.3 pump24h=-3.5% vol=1.33x\nbb_short=TOUCH mecha=46.8%\nsym_bias=BEARISH\nob_zone=135.470-137.040 choch=BEARISH\nbtc_4h=BULLISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 7/15 (47%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ Mecha 46.8% (spike grande ~)\n  ✗ RSI 15m 56.3 (≥65 sobrecomprado)\n  ✗ Pump 24h -3.5% (≥5% pump real)\n  ✗ Hora 15h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: RSI 15m 56.3 (≥65 sobrecomprado); Pump 24h -3.5% (≥5% pump real); Hora 15h UTC (06-18h ~).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 7/16 (44%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ Mecha 46.8% (spike grande ~)\n  ✗ RSI 15m 56.3 (≥65 sobrecomprado)\n  ✗ Pump 24h -3.5% (≥5% pump real)\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n  ✗ Hora 15h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: RSI 15m 56.3 (≥65 sobrecomprado); Pump 24h -3.5% (≥5% pump real); BTC 4h=BULLISH (macro alcista — counter-trend ~); Hora 15h UTC (06-18h ~).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -4688,7 +4688,7 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2026-01-01 01:15 price=125.340\nrsi15m=62.2 pump24h=-0.2% vol=0.95x\nbb_short=TOUCH mecha=34.8%\nsym_bias=BEARISH\nob_zone=123.870-124.410 choch=BEARISH\nbtc_4h=BEARISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 6/15 (40%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ Hora 1h UTC (asiática ✓)\n  ✗ RSI 15m 62.2 (≥65 sobrecomprado)\n  ✗ Pump 24h -0.2% (≥5% pump real)\n  ✗ Mecha 34.8% (zona trampa ⚠)\n\nEntrar con tamaño normal. Débil en: RSI 15m 62.2 (≥65 sobrecomprado); Pump 24h -0.2% (≥5% pump real); Mecha 34.8% (zona trampa ).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 7/16 (44%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✓ Hora 1h UTC (asiática ✓)\n  ✗ RSI 15m 62.2 (≥65 sobrecomprado)\n  ✗ Pump 24h -0.2% (≥5% pump real)\n  ✗ Mecha 34.8% (zona trampa ⚠)\n\nEntrar con tamaño normal. Débil en: RSI 15m 62.2 (≥65 sobrecomprado); Pump 24h -0.2% (≥5% pump real); Mecha 34.8% (zona trampa ).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -4709,7 +4709,7 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2026-01-02 03:15 price=127.160\nrsi15m=67.7 pump24h=1.6% vol=1.09x\nbb_short=TOUCH mecha=22.0%\nsym_bias=BEARISH\nob_zone=126.910-132.620 choch=BEARISH\nbtc_4h=BEARISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 7/15 (47%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ RSI 15m 67.7 (≥65 sobrecomprado)\n  ✓ Hora 3h UTC (asiática ✓)\n  ✗ Pump 24h 1.6% (≥5% pump real)\n  ✗ Mecha 22.0% (zona trampa ⚠)\n\nEntrar con tamaño normal. Débil en: Pump 24h 1.6% (≥5% pump real); Mecha 22.0% (zona trampa ).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 8/16 (50%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ RSI 15m 67.7 (≥65 sobrecomprado)\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✓ Hora 3h UTC (asiática ✓)\n  ✗ Pump 24h 1.6% (≥5% pump real)\n  ✗ Mecha 22.0% (zona trampa ⚠)\n\nEntrar con tamaño normal. Débil en: Pump 24h 1.6% (≥5% pump real); Mecha 22.0% (zona trampa ).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -4730,7 +4730,7 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2026-01-02 15:45 price=128.940\nrsi15m=52.3 pump24h=3.2% vol=1.16x\nbb_short=TOUCH mecha=26.6%\nsym_bias=BEARISH\nob_zone=126.910-132.620 choch=BEARISH\nbtc_4h=BEARISH",
-      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 5/15 (33%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✗ RSI 15m 52.3 (≥65 sobrecomprado)\n  ✗ Pump 24h 3.2% (≥5% pump real)\n  ✗ Mecha 26.6% (zona trampa ⚠)\n  ✗ Hora 15h UTC (06-18h ~)\n\nInsuficientes confirmaciones: RSI 15m 52.3 (≥65 sobrecomprado); Pump 24h 3.2% (≥5% pump real).",
+      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 6/16 (38%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✗ RSI 15m 52.3 (≥65 sobrecomprado)\n  ✗ Pump 24h 3.2% (≥5% pump real)\n  ✗ Mecha 26.6% (zona trampa ⚠)\n  ✗ Hora 15h UTC (06-18h ~)\n\nInsuficientes confirmaciones: RSI 15m 52.3 (≥65 sobrecomprado); Pump 24h 3.2% (≥5% pump real).",
       "claudeDecision": "ESPERAR"
     },
     {
@@ -4751,7 +4751,7 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2026-01-02 17:15 price=131.380\nrsi15m=73.8 pump24h=5.2% vol=1.27x\nbb_short=TOUCH mecha=71.4%\nsym_bias=BEARISH\nob_zone=131.710-133.090 choch=BEARISH\nbtc_4h=null",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción ALTA\nScore: 11/15 (73%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ RSI 15m 73.8 (≥65 sobrecomprado)\n  ✓ Pump 24h 5.2% (≥5% pump real)\n  ✓ Mecha 71.4% (spike grande ~)\n  ✗ Hora 17h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: Hora 17h UTC (06-18h ~).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción ALTA\nScore: 11/16 (69%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ RSI 15m 73.8 (≥65 sobrecomprado)\n  ✓ Pump 24h 5.2% (≥5% pump real)\n  ✓ Mecha 71.4% (spike grande ~)\n  ✗ BTC 4h=null (macro alcista — counter-trend ~)\n  ✗ Hora 17h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: BTC 4h=null (macro alcista — counter-trend ~); Hora 17h UTC (06-18h ~).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -4814,7 +4814,7 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2026-01-09 03:15 price=139.360\nrsi15m=50.4 pump24h=1.7% vol=1.56x\nbb_short=TOUCH mecha=45.1%\nsym_bias=BEARISH\nob_zone=139.050-143.450 choch=BEARISH\nbtc_4h=BULLISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 8/15 (53%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ Mecha 45.1% (spike grande ~)\n  ✓ Hora 3h UTC (asiática ✓)\n  ✗ RSI 15m 50.4 (≥65 sobrecomprado)\n  ✗ Pump 24h 1.7% (≥5% pump real)\n\nEntrar con tamaño normal. Débil en: RSI 15m 50.4 (≥65 sobrecomprado); Pump 24h 1.7% (≥5% pump real).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 8/16 (50%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ Mecha 45.1% (spike grande ~)\n  ✓ Hora 3h UTC (asiática ✓)\n  ✗ RSI 15m 50.4 (≥65 sobrecomprado)\n  ✗ Pump 24h 1.7% (≥5% pump real)\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n\nEntrar con tamaño normal. Débil en: RSI 15m 50.4 (≥65 sobrecomprado); Pump 24h 1.7% (≥5% pump real); BTC 4h=BULLISH (macro alcista — counter-trend ~).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -4919,8 +4919,8 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2026-01-15 09:45 price=145.560\nrsi15m=62.9 pump24h=0.1% vol=2.22x\nbb_short=TOUCH mecha=15.9%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BULLISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 6/15 (40%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 15.9% (toque limpio ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 62.9 (≥65 sobrecomprado)\n  ✗ Pump 24h 0.1% (≥5% pump real)\n  ✗ Hora 9h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: Sin OB — solo CHoCH; RSI 15m 62.9 (≥65 sobrecomprado); Pump 24h 0.1% (≥5% pump real); Hora 9h UTC (06-18h ~).",
-      "claudeDecision": "ENTRAR"
+      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 6/16 (38%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 15.9% (toque limpio ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 62.9 (≥65 sobrecomprado)\n  ✗ Pump 24h 0.1% (≥5% pump real)\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n  ✗ Hora 9h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 62.9 (≥65 sobrecomprado).",
+      "claudeDecision": "ESPERAR"
     },
     {
       "id": 235,
@@ -5171,7 +5171,7 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2026-01-30 12:00 price=116.450\nrsi15m=56.5 pump24h=-5.2% vol=1.68x\nbb_short=TOUCH mecha=31.7%\nsym_bias=BEARISH\nob_zone=117.200-117.840 choch=BEARISH\nbtc_4h=BULLISH",
-      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 5/15 (33%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✗ RSI 15m 56.5 (≥65 sobrecomprado)\n  ✗ Pump 24h -5.2% (≥5% pump real)\n  ✗ Mecha 31.7% (zona trampa ⚠)\n  ✗ Hora 12h UTC (06-18h ~)\n\nInsuficientes confirmaciones: RSI 15m 56.5 (≥65 sobrecomprado); Pump 24h -5.2% (≥5% pump real).",
+      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 5/16 (31%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✗ RSI 15m 56.5 (≥65 sobrecomprado)\n  ✗ Pump 24h -5.2% (≥5% pump real)\n  ✗ Mecha 31.7% (zona trampa ⚠)\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n  ✗ Hora 12h UTC (06-18h ~)\n\nInsuficientes confirmaciones: RSI 15m 56.5 (≥65 sobrecomprado); Pump 24h -5.2% (≥5% pump real).",
       "claudeDecision": "ESPERAR"
     },
     {
@@ -5276,7 +5276,7 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2026-02-02 07:45 price=101.380\nrsi15m=52.9 pump24h=-3.6% vol=0.58x\nbb_short=TOUCH mecha=64.8%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BULLISH",
-      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 4/15 (27%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 64.8% (spike grande ~)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 52.9 (≥65 sobrecomprado)\n  ✗ Pump 24h -3.6% (≥5% pump real)\n  ✗ Hora 7h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 52.9 (≥65 sobrecomprado).",
+      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 4/16 (25%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 64.8% (spike grande ~)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 52.9 (≥65 sobrecomprado)\n  ✗ Pump 24h -3.6% (≥5% pump real)\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n  ✗ Hora 7h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 52.9 (≥65 sobrecomprado).",
       "claudeDecision": "ESPERAR"
     },
     {
@@ -5297,7 +5297,7 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2026-02-02 14:45 price=103.920\nrsi15m=61.4 pump24h=1.0% vol=1.79x\nbb_short=TOUCH mecha=44.7%\nsym_bias=BEARISH\nob_zone=103.680-105.340 choch=BEARISH\nbtc_4h=BULLISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 7/15 (47%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ Mecha 44.7% (spike grande ~)\n  ✗ RSI 15m 61.4 (≥65 sobrecomprado)\n  ✗ Pump 24h 1.0% (≥5% pump real)\n  ✗ Hora 14h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: RSI 15m 61.4 (≥65 sobrecomprado); Pump 24h 1.0% (≥5% pump real); Hora 14h UTC (06-18h ~).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 7/16 (44%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ Mecha 44.7% (spike grande ~)\n  ✗ RSI 15m 61.4 (≥65 sobrecomprado)\n  ✗ Pump 24h 1.0% (≥5% pump real)\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n  ✗ Hora 14h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: RSI 15m 61.4 (≥65 sobrecomprado); Pump 24h 1.0% (≥5% pump real); BTC 4h=BULLISH (macro alcista — counter-trend ~); Hora 14h UTC (06-18h ~).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -5318,7 +5318,7 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2026-02-03 04:45 price=104.620\nrsi15m=52.5 pump24h=4.3% vol=0.73x\nbb_short=TOUCH mecha=13.7%\nsym_bias=BEARISH\nob_zone=104.890-105.860 choch=BEARISH\nbtc_4h=BULLISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción ALTA\nScore: 10/15 (67%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ Mecha 13.7% (toque limpio ✓)\n  ✓ Hora 4h UTC (asiática ✓)\n  ✗ RSI 15m 52.5 (≥65 sobrecomprado)\n  ✗ Pump 24h 4.3% (≥5% pump real)\n\nEntrar con tamaño normal. Débil en: RSI 15m 52.5 (≥65 sobrecomprado); Pump 24h 4.3% (≥5% pump real).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción ALTA\nScore: 10/16 (63%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ Mecha 13.7% (toque limpio ✓)\n  ✓ Hora 4h UTC (asiática ✓)\n  ✗ RSI 15m 52.5 (≥65 sobrecomprado)\n  ✗ Pump 24h 4.3% (≥5% pump real)\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n\nEntrar con tamaño normal. Débil en: RSI 15m 52.5 (≥65 sobrecomprado); Pump 24h 4.3% (≥5% pump real); BTC 4h=BULLISH (macro alcista — counter-trend ~).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -5528,7 +5528,7 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2026-02-09 17:45 price=87.740\nrsi15m=73.6 pump24h=1.0% vol=1.02x\nbb_short=TOUCH mecha=38.5%\nsym_bias=BEARISH\nob_zone=86.850-88.750 choch=BEARISH\nbtc_4h=null",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 8/15 (53%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ RSI 15m 73.6 (≥65 sobrecomprado)\n  ✗ Pump 24h 1.0% (≥5% pump real)\n  ✗ Mecha 38.5% (zona trampa ⚠)\n  ✗ Hora 17h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: Pump 24h 1.0% (≥5% pump real); Mecha 38.5% (zona trampa ); Hora 17h UTC (06-18h ~).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 8/16 (50%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ RSI 15m 73.6 (≥65 sobrecomprado)\n  ✗ Pump 24h 1.0% (≥5% pump real)\n  ✗ Mecha 38.5% (zona trampa ⚠)\n  ✗ BTC 4h=null (macro alcista — counter-trend ~)\n  ✗ Hora 17h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: Pump 24h 1.0% (≥5% pump real); Mecha 38.5% (zona trampa ); BTC 4h=null (macro alcista — counter-trend ~); Hora 17h UTC (06-18h ~).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -5549,7 +5549,7 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2026-02-10 17:45 price=84.870\nrsi15m=62.4 pump24h=-3.3% vol=0.32x\nbb_short=TOUCH mecha=30.6%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BEARISH",
-      "claudeResponse": "🚫 SKIP — setup débil\nScore: 2/15 (13%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 62.4 (≥65 sobrecomprado)\n  ✗ Pump 24h -3.3% (≥5% pump real)\n  ✗ Mecha 30.6% (zona trampa ⚠)\n  ✗ Hora 17h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 62.4 (≥65 sobrecomprado).",
+      "claudeResponse": "🚫 SKIP — setup débil\nScore: 3/16 (19%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 62.4 (≥65 sobrecomprado)\n  ✗ Pump 24h -3.3% (≥5% pump real)\n  ✗ Mecha 30.6% (zona trampa ⚠)\n  ✗ Hora 17h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 62.4 (≥65 sobrecomprado).",
       "claudeDecision": "SKIP"
     },
     {
@@ -5570,7 +5570,7 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2026-02-11 11:30 price=81.110\nrsi15m=51.7 pump24h=-3.4% vol=0.74x\nbb_short=TOUCH mecha=27.3%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BEARISH",
-      "claudeResponse": "🚫 SKIP — setup débil\nScore: 2/15 (13%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 51.7 (≥65 sobrecomprado)\n  ✗ Pump 24h -3.4% (≥5% pump real)\n  ✗ Mecha 27.3% (zona trampa ⚠)\n  ✗ Hora 11h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 51.7 (≥65 sobrecomprado).",
+      "claudeResponse": "🚫 SKIP — setup débil\nScore: 3/16 (19%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 51.7 (≥65 sobrecomprado)\n  ✗ Pump 24h -3.4% (≥5% pump real)\n  ✗ Mecha 27.3% (zona trampa ⚠)\n  ✗ Hora 11h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 51.7 (≥65 sobrecomprado).",
       "claudeDecision": "SKIP"
     },
     {
@@ -5591,7 +5591,7 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2026-02-11 14:15 price=81.870\nrsi15m=57.3 pump24h=-2.7% vol=2.32x\nbb_short=TOUCH mecha=12.0%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BEARISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 6/15 (40%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 12.0% (toque limpio ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 57.3 (≥65 sobrecomprado)\n  ✗ Pump 24h -2.7% (≥5% pump real)\n  ✗ Hora 14h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: Sin OB — solo CHoCH; RSI 15m 57.3 (≥65 sobrecomprado); Pump 24h -2.7% (≥5% pump real); Hora 14h UTC (06-18h ~).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 7/16 (44%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 12.0% (toque limpio ✓)\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 57.3 (≥65 sobrecomprado)\n  ✗ Pump 24h -2.7% (≥5% pump real)\n  ✗ Hora 14h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: Sin OB — solo CHoCH; RSI 15m 57.3 (≥65 sobrecomprado); Pump 24h -2.7% (≥5% pump real); Hora 14h UTC (06-18h ~).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -5696,8 +5696,8 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2026-02-17 01:15 price=86.700\nrsi15m=75.2 pump24h=0.9% vol=0.61x\nbb_short=TOUCH mecha=36.1%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BULLISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 6/15 (40%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ RSI 15m 75.2 (≥65 sobrecomprado)\n  ✓ Hora 1h UTC (asiática ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ Pump 24h 0.9% (≥5% pump real)\n  ✗ Mecha 36.1% (zona trampa ⚠)\n\nEntrar con tamaño normal. Débil en: Sin OB — solo CHoCH; Pump 24h 0.9% (≥5% pump real); Mecha 36.1% (zona trampa ).",
-      "claudeDecision": "ENTRAR"
+      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 6/16 (38%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ RSI 15m 75.2 (≥65 sobrecomprado)\n  ✓ Hora 1h UTC (asiática ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ Pump 24h 0.9% (≥5% pump real)\n  ✗ Mecha 36.1% (zona trampa ⚠)\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; Pump 24h 0.9% (≥5% pump real).",
+      "claudeDecision": "ESPERAR"
     },
     {
       "id": 272,
@@ -5717,7 +5717,7 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2026-02-19 07:15 price=82.370\nrsi15m=57.5 pump24h=-2.8% vol=1.31x\nbb_short=TOUCH mecha=65.5%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BEARISH",
-      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 4/15 (27%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 65.5% (spike grande ~)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 57.5 (≥65 sobrecomprado)\n  ✗ Pump 24h -2.8% (≥5% pump real)\n  ✗ Hora 7h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 57.5 (≥65 sobrecomprado).",
+      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 5/16 (31%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 65.5% (spike grande ~)\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 57.5 (≥65 sobrecomprado)\n  ✗ Pump 24h -2.8% (≥5% pump real)\n  ✗ Hora 7h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 57.5 (≥65 sobrecomprado).",
       "claudeDecision": "ESPERAR"
     },
     {
@@ -5801,7 +5801,7 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2026-02-24 16:15 price=77.770\nrsi15m=65.9 pump24h=-2.3% vol=0.76x\nbb_short=TOUCH mecha=51.5%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BEARISH",
-      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 5/15 (33%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ RSI 15m 65.9 (≥65 sobrecomprado)\n  ✓ Mecha 51.5% (spike grande ~)\n  ✗ Sin OB — solo CHoCH\n  ✗ Pump 24h -2.3% (≥5% pump real)\n  ✗ Hora 16h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; Pump 24h -2.3% (≥5% pump real).",
+      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 6/16 (38%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ RSI 15m 65.9 (≥65 sobrecomprado)\n  ✓ Mecha 51.5% (spike grande ~)\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ Pump 24h -2.3% (≥5% pump real)\n  ✗ Hora 16h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; Pump 24h -2.3% (≥5% pump real).",
       "claudeDecision": "ESPERAR"
     },
     {
@@ -5843,7 +5843,7 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2026-02-25 08:30 price=82.250\nrsi15m=56.5 pump24h=6.9% vol=0.91x\nbb_short=TOUCH mecha=63.0%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=null",
-      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 5/15 (33%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Pump 24h 6.9% (≥5% pump real)\n  ✓ Mecha 63.0% (spike grande ~)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 56.5 (≥65 sobrecomprado)\n  ✗ Hora 8h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 56.5 (≥65 sobrecomprado).",
+      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 5/16 (31%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Pump 24h 6.9% (≥5% pump real)\n  ✓ Mecha 63.0% (spike grande ~)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 56.5 (≥65 sobrecomprado)\n  ✗ BTC 4h=null (macro alcista — counter-trend ~)\n  ✗ Hora 8h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 56.5 (≥65 sobrecomprado).",
       "claudeDecision": "ESPERAR"
     },
     {
@@ -5864,8 +5864,8 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2026-02-25 13:45 price=83.780\nrsi15m=66.9 pump24h=9.5% vol=1.72x\nbb_short=TOUCH mecha=61.4%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=null",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 6/15 (40%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ RSI 15m 66.9 (≥65 sobrecomprado)\n  ✓ Pump 24h 9.5% (≥5% pump real)\n  ✓ Mecha 61.4% (spike grande ~)\n  ✗ Sin OB — solo CHoCH\n  ✗ Hora 13h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: Sin OB — solo CHoCH; Hora 13h UTC (06-18h ~).",
-      "claudeDecision": "ENTRAR"
+      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 6/16 (38%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ RSI 15m 66.9 (≥65 sobrecomprado)\n  ✓ Pump 24h 9.5% (≥5% pump real)\n  ✓ Mecha 61.4% (spike grande ~)\n  ✗ Sin OB — solo CHoCH\n  ✗ BTC 4h=null (macro alcista — counter-trend ~)\n  ✗ Hora 13h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; BTC 4h=null (macro alcista — counter-trend ).",
+      "claudeDecision": "ESPERAR"
     },
     {
       "id": 280,
@@ -5927,7 +5927,7 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2026-02-27 02:00 price=86.050\nrsi15m=52.4 pump24h=-1.8% vol=1.05x\nbb_short=TOUCH mecha=77.1%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BEARISH",
-      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 5/15 (33%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 77.1% (spike grande ~)\n  ✓ Hora 2h UTC (asiática ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 52.4 (≥65 sobrecomprado)\n  ✗ Pump 24h -1.8% (≥5% pump real)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 52.4 (≥65 sobrecomprado).",
+      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 6/16 (38%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 77.1% (spike grande ~)\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✓ Hora 2h UTC (asiática ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 52.4 (≥65 sobrecomprado)\n  ✗ Pump 24h -1.8% (≥5% pump real)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 52.4 (≥65 sobrecomprado).",
       "claudeDecision": "ESPERAR"
     },
     {
@@ -6158,8 +6158,8 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2026-03-08 00:15 price=83.120\nrsi15m=57.5 pump24h=-2.0% vol=0.86x\nbb_short=TOUCH mecha=36.7%\nsym_bias=BEARISH\nob_zone=82.400-84.390 choch=BEARISH\nbtc_4h=BULLISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 6/15 (40%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ Hora 0h UTC (asiática ✓)\n  ✗ RSI 15m 57.5 (≥65 sobrecomprado)\n  ✗ Pump 24h -2.0% (≥5% pump real)\n  ✗ Mecha 36.7% (zona trampa ⚠)\n\nEntrar con tamaño normal. Débil en: RSI 15m 57.5 (≥65 sobrecomprado); Pump 24h -2.0% (≥5% pump real); Mecha 36.7% (zona trampa ).",
-      "claudeDecision": "ENTRAR"
+      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 6/16 (38%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ Hora 0h UTC (asiática ✓)\n  ✗ RSI 15m 57.5 (≥65 sobrecomprado)\n  ✗ Pump 24h -2.0% (≥5% pump real)\n  ✗ Mecha 36.7% (zona trampa ⚠)\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n\nInsuficientes confirmaciones: RSI 15m 57.5 (≥65 sobrecomprado); Pump 24h -2.0% (≥5% pump real).",
+      "claudeDecision": "ESPERAR"
     },
     {
       "id": 294,
@@ -6179,8 +6179,8 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2026-03-09 03:15 price=83.540\nrsi15m=65.7 pump24h=1.1% vol=2.01x\nbb_short=TOUCH mecha=22.7%\nsym_bias=BEARISH\nob_zone=83.090-84.070\nbtc_4h=BULLISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 6/15 (40%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ RSI 15m 65.7 (≥65 sobrecomprado)\n  ✓ Hora 3h UTC (asiática ✓)\n  ✗ CHoCH BEARISH\n  ✗ Pump 24h 1.1% (≥5% pump real)\n  ✗ Mecha 22.7% (zona trampa ⚠)\n\nEntrar con tamaño normal. Débil en: CHoCH BEARISH; Pump 24h 1.1% (≥5% pump real); Mecha 22.7% (zona trampa ).",
-      "claudeDecision": "ENTRAR"
+      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 6/16 (38%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ RSI 15m 65.7 (≥65 sobrecomprado)\n  ✓ Hora 3h UTC (asiática ✓)\n  ✗ CHoCH BEARISH\n  ✗ Pump 24h 1.1% (≥5% pump real)\n  ✗ Mecha 22.7% (zona trampa ⚠)\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n\nInsuficientes confirmaciones: CHoCH BEARISH; Pump 24h 1.1% (≥5% pump real).",
+      "claudeDecision": "ESPERAR"
     },
     {
       "id": 295,
@@ -6200,7 +6200,7 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2026-03-11 12:30 price=84.980\nrsi15m=47.7 pump24h=-1.8% vol=2.34x\nbb_short=TOUCH mecha=60.2%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BEARISH",
-      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 4/15 (27%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 60.2% (spike grande ~)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 47.7 (≥65 sobrecomprado)\n  ✗ Pump 24h -1.8% (≥5% pump real)\n  ✗ Hora 12h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 47.7 (≥65 sobrecomprado).",
+      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 5/16 (31%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 60.2% (spike grande ~)\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 47.7 (≥65 sobrecomprado)\n  ✗ Pump 24h -1.8% (≥5% pump real)\n  ✗ Hora 12h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 47.7 (≥65 sobrecomprado).",
       "claudeDecision": "ESPERAR"
     },
     {
@@ -6221,7 +6221,7 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2026-03-11 17:30 price=87.230\nrsi15m=65.7 pump24h=-0.7% vol=1.49x\nbb_short=TOUCH mecha=15.9%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BULLISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 7/15 (47%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ RSI 15m 65.7 (≥65 sobrecomprado)\n  ✓ Mecha 15.9% (toque limpio ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ Pump 24h -0.7% (≥5% pump real)\n  ✗ Hora 17h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: Sin OB — solo CHoCH; Pump 24h -0.7% (≥5% pump real); Hora 17h UTC (06-18h ~).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 7/16 (44%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ RSI 15m 65.7 (≥65 sobrecomprado)\n  ✓ Mecha 15.9% (toque limpio ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ Pump 24h -0.7% (≥5% pump real)\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n  ✗ Hora 17h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: Sin OB — solo CHoCH; Pump 24h -0.7% (≥5% pump real); BTC 4h=BULLISH (macro alcista — counter-trend ~); Hora 17h UTC (06-18h ~).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -6284,7 +6284,7 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2026-03-15 09:15 price=88.570\nrsi15m=63.5 pump24h=1.6% vol=0.96x\nbb_short=TOUCH mecha=36.0%\nsym_bias=BEARISH\nob_zone=88.170-88.570 choch=BEARISH\nbtc_4h=BULLISH",
-      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 5/15 (33%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✗ RSI 15m 63.5 (≥65 sobrecomprado)\n  ✗ Pump 24h 1.6% (≥5% pump real)\n  ✗ Mecha 36.0% (zona trampa ⚠)\n  ✗ Hora 9h UTC (06-18h ~)\n\nInsuficientes confirmaciones: RSI 15m 63.5 (≥65 sobrecomprado); Pump 24h 1.6% (≥5% pump real).",
+      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 5/16 (31%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✗ RSI 15m 63.5 (≥65 sobrecomprado)\n  ✗ Pump 24h 1.6% (≥5% pump real)\n  ✗ Mecha 36.0% (zona trampa ⚠)\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n  ✗ Hora 9h UTC (06-18h ~)\n\nInsuficientes confirmaciones: RSI 15m 63.5 (≥65 sobrecomprado); Pump 24h 1.6% (≥5% pump real).",
       "claudeDecision": "ESPERAR"
     },
     {
@@ -6557,7 +6557,7 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2026-03-29 03:30 price=82.910\nrsi15m=56.5 pump24h=0.4% vol=0.76x\nbb_short=TOUCH mecha=55.6%\nsym_bias=BEARISH\nob_zone=83.210-83.450 choch=BEARISH\nbtc_4h=BULLISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 8/15 (53%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ Mecha 55.6% (spike grande ~)\n  ✓ Hora 3h UTC (asiática ✓)\n  ✗ RSI 15m 56.5 (≥65 sobrecomprado)\n  ✗ Pump 24h 0.4% (≥5% pump real)\n\nEntrar con tamaño normal. Débil en: RSI 15m 56.5 (≥65 sobrecomprado); Pump 24h 0.4% (≥5% pump real).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 8/16 (50%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ Mecha 55.6% (spike grande ~)\n  ✓ Hora 3h UTC (asiática ✓)\n  ✗ RSI 15m 56.5 (≥65 sobrecomprado)\n  ✗ Pump 24h 0.4% (≥5% pump real)\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n\nEntrar con tamaño normal. Débil en: RSI 15m 56.5 (≥65 sobrecomprado); Pump 24h 0.4% (≥5% pump real); BTC 4h=BULLISH (macro alcista — counter-trend ~).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -6620,7 +6620,7 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2026-04-01 05:30 price=83.960\nrsi15m=63.4 pump24h=0.7% vol=1.04x\nbb_short=TOUCH mecha=48.1%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BEARISH",
-      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 5/15 (33%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 48.1% (spike grande ~)\n  ✓ Hora 5h UTC (asiática ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 63.4 (≥65 sobrecomprado)\n  ✗ Pump 24h 0.7% (≥5% pump real)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 63.4 (≥65 sobrecomprado).",
+      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 6/16 (38%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 48.1% (spike grande ~)\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✓ Hora 5h UTC (asiática ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 63.4 (≥65 sobrecomprado)\n  ✗ Pump 24h 0.7% (≥5% pump real)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 63.4 (≥65 sobrecomprado).",
       "claudeDecision": "ESPERAR"
     },
     {
@@ -6767,8 +6767,8 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2026-04-09 17:15 price=84.020\nrsi15m=70.6 pump24h=0.7% vol=0.92x\nbb_short=TOUCH mecha=30.2%\nsym_bias=BEARISH\nob_zone=84.060-84.650 choch=BEARISH\nbtc_4h=BULLISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 6/15 (40%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ RSI 15m 70.6 (≥65 sobrecomprado)\n  ✗ Pump 24h 0.7% (≥5% pump real)\n  ✗ Mecha 30.2% (zona trampa ⚠)\n  ✗ Hora 17h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: Pump 24h 0.7% (≥5% pump real); Mecha 30.2% (zona trampa ); Hora 17h UTC (06-18h ~).",
-      "claudeDecision": "ENTRAR"
+      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 6/16 (38%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ RSI 15m 70.6 (≥65 sobrecomprado)\n  ✗ Pump 24h 0.7% (≥5% pump real)\n  ✗ Mecha 30.2% (zona trampa ⚠)\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n  ✗ Hora 17h UTC (06-18h ~)\n\nInsuficientes confirmaciones: Pump 24h 0.7% (≥5% pump real); Mecha 30.2% (zona trampa ).",
+      "claudeDecision": "ESPERAR"
     },
     {
       "id": 323,
@@ -6851,7 +6851,7 @@
       "win": false,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2026-04-15 01:45 price=83.850\nrsi15m=56.6 pump24h=-2.4% vol=0.85x\nbb_short=TOUCH mecha=40.0%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BULLISH",
-      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 5/15 (33%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 40.0% (spike grande ~)\n  ✓ Hora 1h UTC (asiática ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 56.6 (≥65 sobrecomprado)\n  ✗ Pump 24h -2.4% (≥5% pump real)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 56.6 (≥65 sobrecomprado).",
+      "claudeResponse": "⏳ ESPERAR — condiciones incompletas\nScore: 5/16 (31%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 40.0% (spike grande ~)\n  ✓ Hora 1h UTC (asiática ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 56.6 (≥65 sobrecomprado)\n  ✗ Pump 24h -2.4% (≥5% pump real)\n  ✗ BTC 4h=BULLISH (macro alcista — counter-trend ~)\n\nInsuficientes confirmaciones: Sin OB — solo CHoCH; RSI 15m 56.6 (≥65 sobrecomprado).",
       "claudeDecision": "ESPERAR"
     },
     {
@@ -6914,7 +6914,7 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2026-04-18 16:15 price=86.740\nrsi15m=50.0 pump24h=-3.9% vol=1.71x\nbb_short=TOUCH mecha=15.4%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BEARISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 6/15 (40%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 15.4% (toque limpio ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 50.0 (≥65 sobrecomprado)\n  ✗ Pump 24h -3.9% (≥5% pump real)\n  ✗ Hora 16h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: Sin OB — solo CHoCH; RSI 15m 50.0 (≥65 sobrecomprado); Pump 24h -3.9% (≥5% pump real); Hora 16h UTC (06-18h ~).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 7/16 (44%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ Mecha 15.4% (toque limpio ✓)\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ RSI 15m 50.0 (≥65 sobrecomprado)\n  ✗ Pump 24h -3.9% (≥5% pump real)\n  ✗ Hora 16h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: Sin OB — solo CHoCH; RSI 15m 50.0 (≥65 sobrecomprado); Pump 24h -3.9% (≥5% pump real); Hora 16h UTC (06-18h ~).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -6977,7 +6977,7 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2026-04-22 05:30 price=87.970\nrsi15m=75.3 pump24h=2.7% vol=1.92x\nbb_short=TOUCH mecha=61.4%\nsym_bias=BEARISH choch=BEARISH\nbtc_4h=BEARISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 8/15 (53%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ RSI 15m 75.3 (≥65 sobrecomprado)\n  ✓ Mecha 61.4% (spike grande ~)\n  ✓ Hora 5h UTC (asiática ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ Pump 24h 2.7% (≥5% pump real)\n\nEntrar con tamaño normal. Débil en: Sin OB — solo CHoCH; Pump 24h 2.7% (≥5% pump real).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 9/16 (56%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ RSI 15m 75.3 (≥65 sobrecomprado)\n  ✓ Mecha 61.4% (spike grande ~)\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✓ Hora 5h UTC (asiática ✓)\n  ✗ Sin OB — solo CHoCH\n  ✗ Pump 24h 2.7% (≥5% pump real)\n\nEntrar con tamaño normal. Débil en: Sin OB — solo CHoCH; Pump 24h 2.7% (≥5% pump real).",
       "claudeDecision": "ENTRAR"
     },
     {
@@ -6998,7 +6998,7 @@
       "win": true,
       "capitalUsed": 100,
       "detectorSnapshot": "[ALERT:SHORT:BB_SIGNAL]\nsym=SOLUSDT ts=2026-04-24 12:15 price=86.440\nrsi15m=67.2 pump24h=0.6% vol=1.66x\nbb_short=TOUCH mecha=20.5%\nsym_bias=BEARISH\nob_zone=85.750-86.610 choch=BEARISH\nbtc_4h=BEARISH",
-      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 6/15 (40%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ RSI 15m 67.2 (≥65 sobrecomprado)\n  ✗ Pump 24h 0.6% (≥5% pump real)\n  ✗ Mecha 20.5% (zona trampa ⚠)\n  ✗ Hora 12h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: Pump 24h 0.6% (≥5% pump real); Mecha 20.5% (zona trampa ); Hora 12h UTC (06-18h ~).",
+      "claudeResponse": "✅ ENTRAR SHORT — convicción MEDIA\nScore: 7/16 (44%)\n\nChecklist:\n  ✓ BB touch SHORT\n  ✓ Estructura 1h BEARISH\n  ✓ CHoCH BEARISH\n  ✓ OB bajista confirmado (confluencia)\n  ✓ RSI 15m 67.2 (≥65 sobrecomprado)\n  ✓ BTC 4h=BEARISH (macro bajista ✓)\n  ✗ Pump 24h 0.6% (≥5% pump real)\n  ✗ Mecha 20.5% (zona trampa ⚠)\n  ✗ Hora 12h UTC (06-18h ~)\n\nEntrar con tamaño normal. Débil en: Pump 24h 0.6% (≥5% pump real); Mecha 20.5% (zona trampa ); Hora 12h UTC (06-18h ~).",
       "claudeDecision": "ENTRAR"
     },
     {

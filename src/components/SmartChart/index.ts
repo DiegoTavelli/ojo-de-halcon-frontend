@@ -75,8 +75,9 @@ let markersMAXLong:  LightweightCharts.SeriesMarker<LightweightCharts.Time>[] = 
 let markersTSShort:  LightweightCharts.SeriesMarker<LightweightCharts.Time>[] = [];
 let markersTSLong:   LightweightCharts.SeriesMarker<LightweightCharts.Time>[] = [];
 let markersStruct:   LightweightCharts.SeriesMarker<LightweightCharts.Time>[] = [];
+let markersSignals:  LightweightCharts.SeriesMarker<LightweightCharts.Time>[] = [];
 
-type LayerKey = 'entries-short' | 'entries-long' | 'tp' | 'sl' | 'max' | 'ts' | 'structure' | 'bb';
+type LayerKey = 'entries-short' | 'entries-long' | 'tp' | 'sl' | 'max' | 'ts' | 'structure' | 'bb' | 'signals';
 
 const vis: Record<LayerKey, boolean> = {
   'entries-short': true,
@@ -87,6 +88,7 @@ const vis: Record<LayerKey, boolean> = {
   'ts':    true,
   'structure': false,
   'bb':    false,
+  'signals': false,
 };
 
 let allTrades: SmartTrade[] = [];
@@ -161,7 +163,6 @@ function showStep(step: number) {
 
   const navLabel = document.getElementById('nav-label')!;
   const navDate  = document.getElementById('nav-date')!;
-  const pnlSign  = t.pnl >= 0 ? '+' : '';
 
   if (phase === 'ENTRADA') {
     const dirColor = t.direction === 'SHORT' ? 'text-cyan-400' : 'text-emerald-400';
@@ -306,6 +307,7 @@ function applyVisibility() {
     if (vis['entries-long'])  active.push(...markersTSLong);
   }
   if (vis.structure) active.push(...markersStruct);
+  if (vis.signals)   active.push(...markersSignals);
   active.sort((a, b) => (a.time as number) - (b.time as number));
 
   if (markersHandle) { markersHandle.setMarkers(active); }
@@ -388,6 +390,7 @@ function buildChart(candles: Candle[], data: SmartFile) {
   markersMAXShort = []; markersMAXLong = [];
   markersTSShort = []; markersTSLong = [];
   markersStruct = [];
+  markersSignals = [];
   allTrades  = data.trades;
   const hasFilter = allTrades.some(t => t.claudeDecision);
   const rangedAll = tradesInRange();
@@ -468,6 +471,31 @@ function buildChart(candles: Candle[], data: SmartFile) {
     else if (t.result === 'SL')  { if (isShort) markersSLShort.push(exitMarker);  else markersSLLong.push(exitMarker);  }
     else if (t.result === 'TS')  { if (isShort) markersTSShort.push(exitMarker);  else markersTSLong.push(exitMarker);  }
     else                         { if (isShort) markersMAXShort.push(exitMarker); else markersMAXLong.push(exitMarker); }
+  }
+
+  // Señales — todas las notificaciones del detector (ENTRAR + SKIP + ESPERAR)
+  for (const t of data.trades) {
+    if (dateFrom && t.entryTime < dateFrom) continue;
+    if (dateTo   && t.entryTime > dateTo)   continue;
+    const dec = t.claudeDecision;
+    const isShort = t.direction === 'SHORT';
+    // ENTRAR: diamante blanco | SKIP: círculo gris | ESPERAR: círculo amarillo | sin decisión: círculo gris claro
+    const color  = dec === 'ENTRAR'  ? '#facc15'
+                 : dec === 'SKIP'    ? '#6b7280'
+                 : dec === 'ESPERAR' ? '#f59e0b'
+                 : '#9ca3af';
+    const shape: LightweightCharts.SeriesMarkerShape =
+      dec === 'ENTRAR' ? 'circle' : 'circle';
+    const label  = dec === 'ENTRAR'  ? `✅ #${t.id} ${t.direction}`
+                 : dec === 'SKIP'    ? `⊘ SKIP #${t.id} ${t.direction}`
+                 : dec === 'ESPERAR' ? `⏳ WAIT #${t.id} ${t.direction}`
+                 : `◉ #${t.id} ${t.direction}`;
+    markersSignals.push({
+      time: t.entryTime as LightweightCharts.UTCTimestamp,
+      position: isShort ? 'aboveBar' : 'belowBar',
+      color, shape, size: dec === 'ENTRAR' ? 1 : 0,
+      text: label,
+    });
   }
 
   // OB + CHoCH como estructura
@@ -703,6 +731,8 @@ document.addEventListener('DOMContentLoaded', () => {
             : '15m · SHORT · Simple · Detector v2 + Claude en el loop')
         : '1h · SHORT + LONG · Detector v2 + Claude en el loop';
     }
+    const tfBtn = document.querySelector<HTMLButtonElement>('.tf-btn');
+    if (tfBtn) tfBtn.textContent = strategy === 'colibri' ? '15m' : '1h';
   }
 
   function syncColibriModeUI(mode: 'simple' | 'multi') {
