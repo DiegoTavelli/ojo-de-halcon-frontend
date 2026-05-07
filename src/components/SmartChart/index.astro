@@ -13,6 +13,9 @@
       <option value="XRPUSDT">XRP / USDT</option>
       <option value="BTCUSDT">BTC / USDT</option>
       <option value="AVAXUSDT">AVAX / USDT</option>
+      <option value="LABUSDT">LAB / USDT 🦗</option>
+      <option value="BUSDT">BUS / USDT 🦗</option>
+      <option value="TAGUSDT">TAG / USDT 🦗</option>
     </select>
     <div class="flex rounded-lg overflow-hidden border border-gray-700 text-xs font-mono">
       <button data-tf="1h" class="tf-btn px-3 py-1 bg-indigo-800 text-indigo-200">1h</button>
@@ -47,17 +50,38 @@
         🦅 Ojo de Halcón
       </button>
       <button id="btn-colibri"
-        class="strategy-btn px-3 py-1.5 transition-all bg-gray-800 text-gray-500"
+        class="strategy-btn px-3 py-1.5 transition-all bg-gray-800 text-gray-500 border-r border-indigo-700"
         data-strategy="colibri">
         🐦 Colibrí
+      </button>
+      <button id="btn-mantis"
+        class="strategy-btn px-3 py-1.5 transition-all bg-gray-800 text-gray-500"
+        data-strategy="mantis">
+        🦗 Mantis
+      </button>
+    </div>
+    <!-- Sub-botones Mantis: Tipo A vs Tipo B (visible solo cuando Mantis activo) -->
+    <div id="mantis-types" class="rounded-lg overflow-hidden border border-red-800 text-xs font-semibold" style="display:none">
+      <button id="btn-mantis-a"
+        class="mantis-type-btn px-3 py-1.5 transition-all bg-red-900 text-red-200 border-r border-red-700"
+        data-mtype="A"
+        title="Tipo A: pump extremo + score ≥7 (mantis-scanner v3)">
+        🦗A Pump
+      </button>
+      <button id="btn-mantis-b"
+        class="mantis-type-btn px-3 py-1.5 transition-all bg-gray-800 text-gray-500"
+        data-mtype="B"
+        title="Tipo B: funding exhaustion (backtest-B)">
+        🦗B Funding
       </button>
     </div>
     <!-- Sub-botones Colibrí: simple vs múltiple (visible solo cuando Colibrí activo) -->
     <div id="colibri-modes" class="rounded-lg overflow-hidden border border-teal-800 text-xs font-semibold" style="display:none">
       <button id="btn-colibri-simple"
         class="colibri-mode-btn px-3 py-1.5 transition-all bg-teal-800 text-teal-200 border-r border-teal-700"
-        data-mode="simple">
-        · Simple
+        data-mode="simple"
+        title="Mean Reversion 5m: RSI + BB(20,2) + VWAP diario">
+        🆕 v2 MeanRev
       </button>
       <button id="btn-colibri-multi"
         class="colibri-mode-btn px-3 py-1.5 transition-all bg-gray-800 text-gray-500"
@@ -134,6 +158,11 @@
         class="layer-btn px-3 py-1 rounded text-xs font-semibold border transition-all
                bg-orange-900 border-orange-500 text-orange-200">
         ◈ OB + CHoCH
+      </button>
+      <button data-layer="vwap"
+        class="layer-btn px-3 py-1 rounded text-xs font-semibold border transition-all
+               bg-gray-800 border-gray-600 text-gray-400">
+        ∿ VWAP
       </button>
       <button data-layer="bb"
         class="layer-btn px-3 py-1 rounded text-xs font-semibold border transition-all

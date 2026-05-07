@@ -1,0 +1,61 @@
+{
+  "symbol": "BASEDUSDT",
+  "generatedAt": 1777952994183,
+  "params": {
+    "tp_pct": 8,
+    "sl_mult": 1.025,
+    "ts1_callback": 8,
+    "max_candles": 240,
+    "capital": 100,
+    "leverage": 10
+  },
+  "trades": [
+    {
+      "id": 1,
+      "direction": "SHORT",
+      "bias": "",
+      "smcDetail": "P:A|C1:2|cf:2",
+      "entryTime": 1776344340,
+      "entryPrice": 0.16957,
+      "exitTime": 1776345900,
+      "exitPrice": 0.1889895,
+      "tpPrice": 0.1560044,
+      "slPrice": 0.1889895,
+      "result": "SL",
+      "pnl": -114.52,
+      "win": false
+    },
+    {
+      "id": 2,
+      "direction": "SHORT",
+      "bias": "",
+      "smcDetail": "P:A|C1:2|cf:1",
+      "entryTime": 1776347100,
+      "entryPrice": 0.17646,
+      "exitTime": 1776347700,
+      "exitPrice": 0.1623432,
+      "tpPrice": 0.1623432,
+      "slPrice": 0.1886205,
+      "result": "TP",
+      "pnl": 80,
+      "win": true
+    },
+    {
+      "id": 3,
+      "direction": "SHORT",
+      "bias": "",
+      "smcDetail": "P:A|C1:1|cf:2",
+      "entryTime": 1776357420,
+      "entryPrice": 0.25829,
+      "exitTime": 1776357540,
+      "exitPrice": 0.2429232,
+      "tpPrice": 0.2376268,
+      "slPrice": 0.296717,
+      "result": "TS",
+      "pnl": 59.49,
+      "win": true
+    }
+  ],
+  "orderBlocks": [],
+  "structureBreaks": []
+}

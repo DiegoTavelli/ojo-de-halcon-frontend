@@ -1,0 +1,31 @@
+{
+  "symbol": "TAGUSDT",
+  "generatedAt": 1777952296590,
+  "params": {
+    "tp_pct": 8,
+    "sl_mult": 1.025,
+    "ts1_callback": 8,
+    "max_candles": 240,
+    "capital": 100,
+    "leverage": 10
+  },
+  "trades": [
+    {
+      "id": 1,
+      "direction": "SHORT",
+      "bias": "",
+      "smcDetail": "P:A|C1:2|cf:2",
+      "entryTime": 1777741500,
+      "entryPrice": 0.0016379,
+      "exitTime": 1777743600,
+      "exitPrice": 0.00150687,
+      "tpPrice": 0.00150687,
+      "slPrice": 0.00183352,
+      "result": "TP",
+      "pnl": 80,
+      "win": true
+    }
+  ],
+  "orderBlocks": [],
+  "structureBreaks": []
+}
