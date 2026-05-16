@@ -75,38 +75,16 @@
         🦗B Funding
       </button>
     </div>
-    <!-- Sub-botones Colibrí: simple vs múltiple (visible solo cuando Colibrí activo) -->
-    <div id="colibri-modes" class="rounded-lg overflow-hidden border border-teal-800 text-xs font-semibold" style="display:none">
-      <button id="btn-colibri-simple"
-        class="colibri-mode-btn px-3 py-1.5 transition-all bg-teal-800 text-teal-200 border-r border-teal-700"
-        data-mode="simple"
-        title="Mean Reversion 5m: RSI + BB(20,2) + VWAP diario">
-        🆕 v2 MeanRev
-      </button>
-      <button id="btn-colibri-multi"
-        class="colibri-mode-btn px-3 py-1.5 transition-all bg-gray-800 text-gray-500"
-        data-mode="multi">
-        ⋱ Múltiple
-      </button>
-    </div>
+    <!-- Colibrí: modo único SMC+BB (sin sub-botones) -->
     <div class="flex items-center gap-2 text-xs text-gray-600 ml-1 self-center" id="strategy-label">
       <span>1h · SHORT + LONG · Detector v2 + Claude en el loop</span>
     </div>
     <div class="ml-auto flex items-center gap-3">
-      <!-- Capital total (contexto) + capital por operación (escala el PnL) -->
+      <!-- Capital por operación (escala el PnL) -->
       <div class="flex items-center gap-1.5 bg-gray-800/60 px-2 py-1 rounded-lg border border-gray-700">
-        <span class="text-xs text-gray-500">Total</span>
-        <span class="text-gray-600 text-xs">$</span>
-        <input id="capital-input" type="number" value="1000" min="1" step="100"
+        <span class="text-xs text-gray-500">$</span>
+        <input id="capital-input" type="number" value="20" min="1" step="10"
           class="w-16 bg-transparent text-gray-200 text-xs font-mono text-right focus:outline-none" />
-        <div id="cap-per-op-wrap" class="flex items-center gap-1" style="display:none">
-          <span class="text-gray-600 text-xs mx-1">·</span>
-          <span class="text-xs text-gray-500">Por op</span>
-          <span class="text-gray-600 text-xs">$</span>
-          <input id="capital-per-op" type="number" value="100" min="1" step="10"
-            class="w-16 bg-transparent text-teal-300 text-xs font-mono text-right focus:outline-none" />
-          <span id="cap-per-op-pct" class="text-xs text-gray-600 ml-0.5"></span>
-        </div>
       </div>
       <div class="w-px h-4 bg-gray-700"></div>
       <div class="flex items-center gap-1">

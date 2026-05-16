@@ -227,16 +227,14 @@ let navStep       = 0;
 let baseLeverage  = 7;
 let activeLeverage = 7;
 let baseCapital   = 200;  // capital por operación del backtest
-let activeCapital = 1000; // capital total UI (informativo)
-let activeCapPerOp = 100; // capital por operación UI (escala el PnL)
+let activeCapPerOp = 20; // capital por operación UI (escala el PnL)
 let dateFrom: number | null = null;
 let dateTo:   number | null = null;
 let lastCandles: Candle[] = [];
 let lastData: SmartFile | null = null;
 let currentStrategy: 'halcon' | 'colibri' | 'mantis' =
   (sessionStorage.getItem('smart-strategy') as 'halcon' | 'colibri' | 'mantis') ?? 'halcon';
-let currentColibriMode: 'simple' | 'multi' =
-  (sessionStorage.getItem('smart-colibri-mode') as 'simple' | 'multi') ?? 'simple';
+const currentColibriMode = 'smcbb';
 let currentMantisType: 'A' | 'B' =
   (sessionStorage.getItem('smart-mantis-type') as 'A' | 'B') ?? 'A';
 
@@ -259,8 +257,7 @@ function tradesInRange(): SmartTrade[] {
 
 // Devuelve el PnL ajustado al leverage activo
 function adjPnl(rawPnl: number) {
-  const capScale = currentColibriMode === 'multi' ? activeCapPerOp : activeCapital;
-  return rawPnl * (activeLeverage / baseLeverage) * (capScale / baseCapital);
+  return rawPnl * (activeLeverage / baseLeverage) * (activeCapPerOp / baseCapital);
 }
 
 function navTotal() { return navTrades.length * 2; }
@@ -283,9 +280,11 @@ function exitSummary(t: SmartTrade): string {
     `P&L       : ${pnlSign}$${adjPnl(t.pnl).toFixed(2)}${activeLeverage !== baseLeverage ? ` (${activeLeverage}x)` : ''}\n` +
     `Capital   : $${(t.capitalUsed + adjPnl(t.pnl)).toFixed(2)} (era $${t.capitalUsed.toFixed(2)})\n` +
     (t.result === 'TP'
-      ? `\nEl setup BB+SMC respondió según lo esperado.\nSL nunca fue amenazado.`
+      ? `\nBB+SMC respondió según lo esperado.\n→ En producción: Operador activo desde +0.6%\n  habría evaluado swap TP→TS si momentum continúa.`
+      : t.result === 'TS'
+      ? `\nTrailing Stop ejecutado — precio corrió más allá del TP.\n→ Operador capturó el upside extra.`
       : t.result === 'SL'
-      ? `\nEl precio no respetó la estructura.\nSL ejecutado al toque del nivel.`
+      ? `\nEl precio no respetó la estructura.\nSL 1% ejecutado.`
       : `\nNi TP ni SL alcanzados dentro del tiempo límite.`)
   );
 }
@@ -737,14 +736,19 @@ async function loadData(symbol: string, strategy = currentStrategy, colibriMode 
   const detectorLabel = document.getElementById('detector-label')!;
   const detectorDot   = document.getElementById('detector-dot')!;
   detectorLabel.textContent = 'Cargando...';
-  // colibri-simple → v2 mean reversion; colibri-multi → v1 multi (unchanged)
-  const isColibriV2 = strategy === 'colibri' && colibriMode === 'simple';
-  const candleFile = isColibriV2
+  // colibri-smcbb → SMC+BB multi-símbolo v3 | colibri-simple → v2 mean reversion | colibri-multi → v1 multi
+  const isColibriSmcBB = strategy === 'colibri' && colibriMode === 'smcbb';
+  const isColibriV2    = strategy === 'colibri' && colibriMode === 'simple';
+  const candleFile = isColibriSmcBB
+    ? `/pilar2/colibri-smcbb-${symbol}-15m-candles.csv`
+    : isColibriV2
     ? `/pilar2/colibri-v2-${symbol}-15m-candles.csv`
     : strategy === 'colibri'
     ? `/pilar2/smcbb-${symbol}-15m-candles.csv`
     : `/pilar2/smcbb-${symbol}-1h-candles.csv`;
-  const tradesFile = isColibriV2
+  const tradesFile = isColibriSmcBB
+    ? `/pilar2/colibri-smcbb-${symbol}-trades.json`
+    : isColibriV2
     ? `/pilar2/colibri-v2-${symbol}-trades.json`
     : strategy === 'colibri'
     ? `/pilar2/smcbb-${symbol}-colibri-${colibriMode}-trades.json`
@@ -767,16 +771,9 @@ async function loadData(symbol: string, strategy = currentStrategy, colibriMode 
     baseLeverage   = rawData.params?.leverage ?? 7;
     activeLeverage = baseLeverage;
     baseCapital    = rawData.params?.capital  ?? 200;
-    // Capital por operación: inicializar desde el archivo si el usuario no lo cambió
     activeCapPerOp = baseCapital;
-    const capPerOpEl = document.getElementById('capital-per-op') as HTMLInputElement;
-    if (capPerOpEl) capPerOpEl.value = String(activeCapPerOp);
-    // Sincronizar input de capital total con el valor activo
     const capInput = document.getElementById('capital-input') as HTMLInputElement;
-    if (capInput) capInput.value = String(activeCapital);
-    // Mostrar % inicial
-    const pctEl = document.getElementById('cap-per-op-pct');
-    if (pctEl && activeCapital > 0) pctEl.textContent = `(${(activeCapPerOp/activeCapital*100).toFixed(0)}%)`;
+    if (capInput) capInput.value = String(activeCapPerOp);
     // Sincronizar botón activo con el leverage del JSON
     document.querySelectorAll<HTMLButtonElement>('.lev-btn').forEach(b => {
       const match = parseInt(b.dataset.lev!) === baseLeverage;
@@ -801,12 +798,42 @@ async function loadData(symbol: string, strategy = currentStrategy, colibriMode 
     const candles = parseCandleCSV(candleText);
     const nShort  = tradesData.trades.filter(t => t.direction === 'SHORT').length;
     const nLong   = tradesData.trades.filter(t => t.direction === 'LONG').length;
+    const nWins   = tradesData.trades.filter(t => t.pnl > 0).length;
+    const wr      = tradesData.trades.length ? (nWins / tradesData.trades.length * 100).toFixed(1) : '0';
+    const totalPnl = tradesData.trades.reduce((a, t) => a + t.pnl, 0);
+    const pnlSign  = totalPnl >= 0 ? '+' : '';
+    const isColibri = currentStrategy === 'colibri';
     detectorLabel.textContent =
-      `${tradesData.trades.length} trades · ${nShort} SHORT · ${nLong} LONG · ` +
-      `generado ${new Date(tradesData.generatedAt).toLocaleDateString('es-AR')}`;
-    detectorDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+      `${tradesData.trades.length} trades · WR ${wr}% · PnL ${pnlSign}$${totalPnl.toFixed(2)} / ` +
+      `${nShort} SHORT · ${nLong} LONG · generado ${new Date(tradesData.generatedAt).toLocaleDateString('es-AR')}`;
+    detectorDot.className = `w-2 h-2 rounded-full ${isColibri && totalPnl >= 0 ? 'bg-emerald-400' : isColibri ? 'bg-yellow-400' : 'bg-emerald-400'}`;
     lastCandles = candles;
     lastData    = tradesData;
+    // Panel Claude inicial — resumen de la estrategia cargada
+    const claudeEl = document.getElementById('console-claude');
+    if (claudeEl && currentStrategy === 'colibri') {
+      const avgWin  = nWins ? tradesData.trades.filter(t=>t.pnl>0).reduce((a,t)=>a+t.pnl,0)/nWins : 0;
+      const nLoss   = tradesData.trades.length - nWins;
+      const avgLoss = nLoss  ? Math.abs(tradesData.trades.filter(t=>t.pnl<=0).reduce((a,t)=>a+t.pnl,0)/nLoss) : 0;
+      const exp     = tradesData.trades.length ? ((nWins/tradesData.trades.length*avgWin)-(nLoss/tradesData.trades.length*avgLoss)) : 0;
+      claudeEl.textContent = [
+        `🐦 Colibrí v3 — SMC+BB + Operador`,
+        ``,
+        `Backtest 365d | ${symbol}`,
+        `  Trades    : ${tradesData.trades.length} (~${(tradesData.trades.length/12).toFixed(0)}/mes)`,
+        `  WR        : ${wr}%  ${parseFloat(wr) >= 50 ? '✅' : '⚠️'}`,
+        `  Avg win   : $${avgWin.toFixed(2)} | Avg loss: $${avgLoss.toFixed(2)}`,
+        `  Expectancy: ${exp >= 0 ? '+' : ''}$${exp.toFixed(3)}/trade`,
+        `  PnL total : ${pnlSign}$${totalPnl.toFixed(2)}`,
+        ``,
+        `Params: TP=1% · SL=1% · 5x · $20/trade`,
+        `Operador: alerta a +0.4% → swap TP→TS(0.3%)`,
+        ``,
+        `Navegá trades con ← → para ver señales detector`,
+      ].join('\n');
+    } else if (claudeEl) {
+      claudeEl.textContent = '— esperando decisión —';
+    }
     buildChart(candles, tradesData);
   } catch (err) {
     detectorLabel.textContent = '❌ Error al cargar datos';
@@ -1224,48 +1251,21 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  function updateCapPct() {
-    const pctEl = document.getElementById('cap-per-op-pct');
-    if (pctEl && activeCapital > 0) {
-      const pct = (activeCapPerOp / activeCapital * 100).toFixed(0);
-      pctEl.textContent = `(${pct}%)`;
-    }
-  }
-
-  // Capital total (informativo, actualiza el %)
+  // Capital por operación (escala el PnL)
   const capInput = document.getElementById('capital-input') as HTMLInputElement;
   capInput?.addEventListener('change', () => {
     const val = parseFloat(capInput.value);
-    if (val > 0) { activeCapital = val; updateCapPct(); applyVisibility(); if (navTrades.length) showStep(navStep); }
-  });
-
-  // Capital por operación (escala el PnL)
-  const capPerOpInput = document.getElementById('capital-per-op') as HTMLInputElement;
-  capPerOpInput?.addEventListener('change', () => {
-    const val = parseFloat(capPerOpInput.value);
-    if (val > 0) { activeCapPerOp = val; updateCapPct(); applyVisibility(); if (navTrades.length) showStep(navStep); }
+    if (val > 0) { activeCapPerOp = val; applyVisibility(); if (navTrades.length) showStep(navStep); }
   });
 
   // ── Helpers de sincronización UI ────────────────────────────────────────────
 
   // Muestra/oculta botones de capa según la estrategia activa
-  function syncLayerButtons(strategy: 'halcon' | 'colibri', colibriMode: 'simple' | 'multi') {
-    const isV2 = strategy === 'colibri' && colibriMode === 'simple';
-    // VWAP: solo en colibri v2 MeanRev
+  function syncLayerButtons(_strategy: 'halcon' | 'colibri') {
+    // Colibrí SMC+BB: mostrar OB+CHoCH y TS, ocultar VWAP
     const vwapBtn = document.querySelector<HTMLElement>('[data-layer="vwap"]');
-    if (vwapBtn) vwapBtn.style.display = isV2 ? '' : 'none';
-    // OB+CHoCH y Trailing Stop: no aplican en v2 (mean reversion no usa SMC ni TS)
-    const strBtn = document.querySelector<HTMLElement>('[data-layer="structure"]');
-    const tsBtn  = document.querySelector<HTMLElement>('[data-layer="ts"]');
-    if (strBtn) strBtn.style.display = isV2 ? 'none' : '';
-    if (tsBtn)  tsBtn.style.display  = isV2 ? 'none' : '';
-    // Desactivar layers ocultos si estaban encendidos
-    if (isV2) {
-      vis.structure = false;
-      vis.ts        = false;
-    } else {
-      vis.vwap = false;
-    }
+    if (vwapBtn) vwapBtn.style.display = 'none';
+    vis.vwap = false;
     updateButtons();
   }
 
@@ -1277,13 +1277,23 @@ document.addEventListener('DOMContentLoaded', () => {
       b.classList.toggle('bg-gray-800', !active);
       b.classList.toggle('text-gray-500', !active);
     });
-    const colibriPanel = document.getElementById('colibri-modes')!;
-    colibriPanel.style.display = strategy === 'colibri' ? 'flex' : 'none';
+    const colibriPanel = document.getElementById('colibri-modes');
+    if (colibriPanel) colibriPanel.style.display = 'none'; // sin sub-modos
     const mantisTypePanel = document.getElementById('mantis-types');
     if (mantisTypePanel) mantisTypePanel.style.display = strategy === 'mantis' ? 'flex' : 'none';
-    const capPerOpWrap = document.getElementById('cap-per-op-wrap');
-    if (capPerOpWrap) capPerOpWrap.style.display = (strategy === 'colibri' && currentColibriMode === 'multi') ? 'flex' : 'none';
-    // Mantis: hide layer buttons (not applicable)
+    // Colibrí: defaults 5x leverage, $20/trade, $100 total
+    if (strategy === 'colibri') {
+      const defaultLev = 5;
+      activeLeverage = defaultLev;
+      document.querySelectorAll<HTMLButtonElement>('.lev-btn').forEach(b => {
+        const on = parseInt(b.dataset.lev!) === defaultLev;
+        b.classList.toggle('border-indigo-500', on); b.classList.toggle('text-indigo-300', on); b.classList.toggle('bg-indigo-900/40', on);
+        b.classList.toggle('border-gray-700', !on); b.classList.toggle('text-gray-500', !on); b.classList.toggle('bg-indigo-900/40', !on);
+        b.dataset.active = on ? '1' : '0';
+      });
+      const capInput = document.getElementById('capital-input') as HTMLInputElement;
+      if (capInput) { capInput.value = '20'; activeCapPerOp = 20; }
+    }
     const smartSub = document.getElementById('smart-sub');
     if (smartSub) smartSub.style.display = strategy === 'mantis' ? 'none' : '';
     const labelEl = document.querySelector<HTMLElement>('#strategy-label span');
@@ -1293,31 +1303,14 @@ document.addEventListener('DOMContentLoaded', () => {
           ? '1m · SHORT · Tipo B funding exhaustion · backtest-B'
           : '1m · SHORT · Tipo A pump extremo · scanner v3';
       } else {
-        const _sym = (document.getElementById('symbol-select') as HTMLSelectElement)?.value ?? '';
-        const rsiLabel = _sym === 'ADAUSDT' ? 'RSI 30/70' : 'RSI 28/72';
         labelEl.textContent = strategy === 'colibri'
-          ? (currentColibriMode === 'multi'
-              ? '15m · SHORT · Múltiple · Detector v2 + Claude en el loop'
-              : `5m señal · BOTH · Mean Reversion ${rsiLabel}+BB+VWAP · Claude en el loop`)
+          ? 'señal 15m · sim 1m · BB+SMC · score ≥6 · TP=1% SL=1% · 5x · Operador'
           : '1h · SHORT + LONG · Detector v2 + Claude en el loop';
       }
     }
     const tfBtn = document.querySelector<HTMLButtonElement>('.tf-btn');
     if (tfBtn) tfBtn.textContent = strategy === 'halcon' ? '1h' : '15m';
-    if (strategy !== 'mantis') syncLayerButtons(strategy, currentColibriMode);
-  }
-
-  function syncColibriModeUI(mode: 'simple' | 'multi') {
-    document.querySelectorAll<HTMLButtonElement>('.colibri-mode-btn').forEach(b => {
-      const active = b.dataset.mode === mode;
-      b.classList.toggle('bg-teal-800',   active);
-      b.classList.toggle('text-teal-200', active);
-      b.classList.toggle('bg-gray-800',   !active);
-      b.classList.toggle('text-gray-500', !active);
-    });
-    const capPerOpWrap = document.getElementById('cap-per-op-wrap');
-    if (capPerOpWrap) capPerOpWrap.style.display = (mode === 'multi' && currentStrategy === 'colibri') ? 'flex' : 'none';
-    if (currentStrategy !== 'mantis') syncLayerButtons(currentStrategy, mode);
+    if (strategy !== 'mantis') syncLayerButtons(strategy);
   }
 
   // Strategy sub-buttons
@@ -1339,14 +1332,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Colibrí mode sub-buttons (Simple / Múltiple)
+  // Colibrí mode sub-buttons — vacío, sin sub-modos activos
   document.querySelectorAll<HTMLButtonElement>('.colibri-mode-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      const mode = btn.dataset.mode as 'simple' | 'multi';
-      if (mode === currentColibriMode) return;
-      currentColibriMode = mode;
-      sessionStorage.setItem('smart-colibri-mode', mode);
-      syncColibriModeUI(mode);
+      const mode = btn.dataset.mode;
+      if (!mode) return;
       syncStrategyUI(currentStrategy); // actualiza el label
       const symbol = (document.getElementById('symbol-select') as HTMLSelectElement).value;
       loadData(symbol, 'colibri', mode);
@@ -1418,7 +1408,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   syncStrategyUI(currentStrategy);
-  if (currentStrategy !== 'mantis') syncColibriModeUI(currentColibriMode);
   syncMantisTypeUI(currentMantisType);
 
   updateButtons();
