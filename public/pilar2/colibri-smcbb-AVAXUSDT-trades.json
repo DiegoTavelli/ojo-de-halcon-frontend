@@ -4076,10 +4076,10 @@
       "rsi15m": 49.3,
       "rsi1h": 61.5,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=LONG score=10/6 ts=2025-08-08 05:00 (min9)\nentry=23.1220 tp=23.3532 sl=22.8908\nrsi15m=49.3 rsi1h=61.5\nvol=0.38x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=BULLISH smc4h=BEARISH er4h=0.06(UP) confluence=true\nreasons=[bb+2,smc+2,btc_bull+3,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "VETO — AVAX vol<0.5x — WR 22.2%, -$10/365d",
+      "claudeResponse": "SKIP BAJA (score 1) — ✓ Mecha 25.7% moderada | ✓ BTC BULLISH neutral — ✗ Vol 0.38x bajo (WR 51%) | ✗ 5h LONG AVAX fuera de ventana óptima | Vol 0.38x Mecha 25.7% RSI 49.3 5h BULLISH",
       "claudeDecision": "SKIP",
-      "claudeConviction": "VETO",
-      "claudeScore": -99
+      "claudeConviction": "BAJA",
+      "claudeScore": 1
     },
     {
       "id": 111,
@@ -5852,10 +5852,10 @@
       "rsi15m": 39.7,
       "rsi1h": 57.6,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=LONG score=10/6 ts=2025-09-19 05:30 (min0)\nentry=34.2830 tp=34.6258 sl=33.9402\nrsi15m=39.7 rsi1h=57.6\nvol=0.48x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=BULLISH smc4h=BULLISH er4h=0.44(UP) confluence=true\nreasons=[bb+2,smc+2,btc_bull+3,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "VETO — AVAX vol<0.5x — WR 22.2%, -$10/365d",
-      "claudeDecision": "SKIP",
-      "claudeConviction": "VETO",
-      "claudeScore": -99
+      "claudeResponse": "ESPERAR BAJA (score 3) — ✓ Mecha 12.9% limpio (WR 64.2%) | ✓ BTC BULLISH neutral — ✗ Vol 0.48x bajo (WR 51%) | ✗ 5h LONG AVAX fuera de ventana óptima | Vol 0.48x Mecha 12.9% RSI 39.7 5h BULLISH",
+      "claudeDecision": "ESPERAR",
+      "claudeConviction": "BAJA",
+      "claudeScore": 3
     },
     {
       "id": 159,
@@ -6481,10 +6481,10 @@
       "rsi15m": 65.2,
       "rsi1h": 64.5,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=7/6 ts=2025-10-03 22:15 (min0)\nentry=31.4030 tp=31.0890 sl=31.7170\nrsi15m=65.2 rsi1h=64.5\nvol=0.68x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=N/A smc4h=BULLISH er4h=0.32(UP) confluence=true\nreasons=[bb+2,smc+2,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ESPERAR BAJA (score 3) — ✓ 22h SHORT AVAX ok en todas horas | ✓ BTC NEUTRAL neutral | ✓ RSI 65.2 zona fuerte AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) — ✗ Vol 0.68x bajo (WR 51%) | ✗ Mecha 42.3% spike 40-60% | Vol 0.68x Mecha 42.3% RSI 65.2 22h NEUTRAL",
+      "claudeResponse": "ESPERAR BAJA (score 2) — ✓ 22h SHORT AVAX ok en todas horas | ✓ BTC NEUTRAL neutral | ✓ RSI 65.2 zona fuerte AVAX — ✗ Vol 0.68x bajo (WR 51%) | ✗ Mecha 42.3% spike 40-60% | Vol 0.68x Mecha 42.3% RSI 65.2 22h NEUTRAL",
       "claudeDecision": "ESPERAR",
       "claudeConviction": "BAJA",
-      "claudeScore": 3
+      "claudeScore": 2
     },
     {
       "id": 176,
@@ -6518,10 +6518,10 @@
       "rsi15m": 54.1,
       "rsi1h": 41.5,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=7/6 ts=2025-10-04 22:45 (min1)\nentry=30.2310 tp=29.9287 sl=30.5333\nrsi15m=54.1 rsi1h=41.5\nvol=0.88x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=N/A smc4h=BULLISH er4h=0.08(DOWN) confluence=true\nreasons=[bb+2,smc+2,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 5) — ✓ Mecha 15.0% limpio (WR 64.2%) | ✓ 22h SHORT AVAX ok en todas horas | ✓ BTC NEUTRAL neutral | ✓ Mes top AVAX (Nov/Oct/Feb) — ✗ Vol 0.88x bajo (WR 51%) | Vol 0.88x Mecha 15.0% RSI 54.1 22h NEUTRAL",
+      "claudeResponse": "ENTRAR MEDIA (score 4) — ✓ Mecha 15.0% limpio (WR 64.2%) | ✓ 22h SHORT AVAX ok en todas horas | ✓ BTC NEUTRAL neutral — ✗ Vol 0.88x bajo (WR 51%) | Vol 0.88x Mecha 15.0% RSI 54.1 22h NEUTRAL",
       "claudeDecision": "ENTRAR",
       "claudeConviction": "MEDIA",
-      "claudeScore": 5
+      "claudeScore": 4
     },
     {
       "id": 177,
@@ -6666,10 +6666,10 @@
       "rsi15m": 35.1,
       "rsi1h": 41.8,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=LONG score=7/6 ts=2025-10-05 20:00 (min3)\nentry=29.7120 tp=30.0091 sl=29.4149\nrsi15m=35.1 rsi1h=41.8\nvol=1.27x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=N/A smc4h=BULLISH er4h=0.01(UP) confluence=true\nreasons=[bb+2,smc+2,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ESPERAR BAJA (score 3) — ✓ Vol 1.27x moderado | ✓ Mecha 36.6% moderada | ✓ BTC NEUTRAL neutral | ✓ Mes top AVAX (Nov/Oct/Feb) — ✗ 20h LONG AVAX fuera de ventana óptima | Vol 1.27x Mecha 36.6% RSI 35.1 20h NEUTRAL",
+      "claudeResponse": "ESPERAR BAJA (score 2) — ✓ Vol 1.27x moderado | ✓ Mecha 36.6% moderada | ✓ BTC NEUTRAL neutral — ✗ 20h LONG AVAX fuera de ventana óptima | Vol 1.27x Mecha 36.6% RSI 35.1 20h NEUTRAL",
       "claudeDecision": "ESPERAR",
       "claudeConviction": "BAJA",
-      "claudeScore": 3
+      "claudeScore": 2
     },
     {
       "id": 181,
@@ -6703,10 +6703,10 @@
       "rsi15m": 57.7,
       "rsi1h": 55.3,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=7/6 ts=2025-10-06 04:30 (min0)\nentry=30.3920 tp=30.0881 sl=30.6959\nrsi15m=57.7 rsi1h=55.3\nvol=0.74x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=N/A smc4h=BULLISH er4h=0.10(DOWN) confluence=true\nreasons=[bb+2,smc+2,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 5) — ✓ Mecha 1.5% limpio (WR 64.2%) | ✓ 4h SHORT AVAX ok en todas horas | ✓ BTC NEUTRAL neutral | ✓ Mes top AVAX (Nov/Oct/Feb) — ✗ Vol 0.74x bajo (WR 51%) | Vol 0.74x Mecha 1.5% RSI 57.7 4h NEUTRAL",
+      "claudeResponse": "ENTRAR MEDIA (score 4) — ✓ Mecha 1.5% limpio (WR 64.2%) | ✓ 4h SHORT AVAX ok en todas horas | ✓ BTC NEUTRAL neutral — ✗ Vol 0.74x bajo (WR 51%) | Vol 0.74x Mecha 1.5% RSI 57.7 4h NEUTRAL",
       "claudeDecision": "ENTRAR",
       "claudeConviction": "MEDIA",
-      "claudeScore": 5
+      "claudeScore": 4
     },
     {
       "id": 182,
@@ -6740,10 +6740,10 @@
       "rsi15m": 60,
       "rsi1h": 55.5,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=7/6 ts=2025-10-06 09:30 (min1)\nentry=30.6090 tp=30.3029 sl=30.9151\nrsi15m=60.0 rsi1h=55.5\nvol=0.72x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=N/A smc4h=BULLISH er4h=0.04(DOWN) confluence=true\nreasons=[bb+2,smc+2,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR ALTA (score 7) — ✓ Mecha 19.1% limpio (WR 64.2%) | ✓ 9h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC NEUTRAL neutral | ✓ RSI 60.0 zona fuerte AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) — ✗ Vol 0.72x bajo (WR 51%) | Vol 0.72x Mecha 19.1% RSI 60.0 9h NEUTRAL",
+      "claudeResponse": "ENTRAR ALTA (score 6) — ✓ Mecha 19.1% limpio (WR 64.2%) | ✓ 9h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC NEUTRAL neutral | ✓ RSI 60.0 zona fuerte AVAX — ✗ Vol 0.72x bajo (WR 51%) | Vol 0.72x Mecha 19.1% RSI 60.0 9h NEUTRAL",
       "claudeDecision": "ENTRAR",
       "claudeConviction": "ALTA",
-      "claudeScore": 7
+      "claudeScore": 6
     },
     {
       "id": 183,
@@ -6777,10 +6777,10 @@
       "rsi15m": 57.9,
       "rsi1h": 70.2,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=6/6 ts=2025-10-06 17:30 (min4)\nentry=30.8990 tp=30.5900 sl=31.2080\nrsi15m=57.9 rsi1h=70.2\nvol=1.15x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=N/A smc4h=BULLISH er4h=0.11(UP) confluence=true\nreasons=[bb+2,smc+2,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 5) — ✓ Vol 1.15x moderado | ✓ Mecha 34.4% moderada | ✓ 17h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC NEUTRAL neutral | ✓ Mes top AVAX (Nov/Oct/Feb) | Vol 1.15x Mecha 34.4% RSI 57.9 17h NEUTRAL",
+      "claudeResponse": "ENTRAR MEDIA (score 4) — ✓ Vol 1.15x moderado | ✓ Mecha 34.4% moderada | ✓ 17h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC NEUTRAL neutral | Vol 1.15x Mecha 34.4% RSI 57.9 17h NEUTRAL",
       "claudeDecision": "ENTRAR",
       "claudeConviction": "MEDIA",
-      "claudeScore": 5
+      "claudeScore": 4
     },
     {
       "id": 184,
@@ -6814,10 +6814,10 @@
       "rsi15m": 38.9,
       "rsi1h": 47.5,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=LONG score=7/6 ts=2025-10-07 02:15 (min0)\nentry=30.3540 tp=30.6575 sl=30.0505\nrsi15m=38.9 rsi1h=47.5\nvol=0.73x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=N/A smc4h=BULLISH er4h=0.15(DOWN) confluence=true\nreasons=[bb+2,smc+2,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 5) — ✓ Mecha 29.9% moderada | ✓ 2h único slot bueno LONG AVAX (WR 80%) | ✓ BTC NEUTRAL neutral | ✓ Mes top AVAX (Nov/Oct/Feb) — ✗ Vol 0.73x bajo (WR 51%) | Vol 0.73x Mecha 29.9% RSI 38.9 2h NEUTRAL",
+      "claudeResponse": "ENTRAR MEDIA (score 4) — ✓ Mecha 29.9% moderada | ✓ 2h único slot bueno LONG AVAX (WR 80%) | ✓ BTC NEUTRAL neutral — ✗ Vol 0.73x bajo (WR 51%) | Vol 0.73x Mecha 29.9% RSI 38.9 2h NEUTRAL",
       "claudeDecision": "ENTRAR",
       "claudeConviction": "MEDIA",
-      "claudeScore": 5
+      "claudeScore": 4
     },
     {
       "id": 185,
@@ -6851,10 +6851,10 @@
       "rsi15m": 59.7,
       "rsi1h": 43.9,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=7/6 ts=2025-10-08 13:00 (min3)\nentry=28.4390 tp=28.1546 sl=28.7234\nrsi15m=59.7 rsi1h=43.9\nvol=1.85x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BULLISH smc4h=BULLISH er4h=0.48(DOWN) confluence=true\nreasons=[bb+2,smc+2,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 5) — ✓ Vol 1.85x bueno (WR 58-60%) | ✓ 13h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BULLISH neutral | ✓ Mes top AVAX (Nov/Oct/Feb) — ✗ Mecha 42.7% spike 40-60% | Vol 1.85x Mecha 42.7% RSI 59.7 13h BULLISH",
+      "claudeResponse": "ENTRAR MEDIA (score 4) — ✓ Vol 1.85x bueno (WR 58-60%) | ✓ 13h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BULLISH neutral — ✗ Mecha 42.7% spike 40-60% | Vol 1.85x Mecha 42.7% RSI 59.7 13h BULLISH",
       "claudeDecision": "ENTRAR",
       "claudeConviction": "MEDIA",
-      "claudeScore": 5
+      "claudeScore": 4
     },
     {
       "id": 186,
@@ -6888,10 +6888,10 @@
       "rsi15m": 67,
       "rsi1h": 61.8,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=7/6 ts=2025-10-08 19:00 (min0)\nentry=29.3220 tp=29.0288 sl=29.6152\nrsi15m=67.0 rsi1h=61.8\nvol=0.73x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BULLISH smc4h=BULLISH er4h=0.19(DOWN) confluence=true\nreasons=[bb+2,smc+2,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 4) — ✓ Mecha 20.6% moderada | ✓ 19h SHORT AVAX ok en todas horas | ✓ BTC BULLISH neutral | ✓ RSI 67.0 zona fuerte AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) — ✗ Vol 0.73x bajo (WR 51%) | Vol 0.73x Mecha 20.6% RSI 67.0 19h BULLISH",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "MEDIA",
-      "claudeScore": 4
+      "claudeResponse": "ESPERAR BAJA (score 3) — ✓ Mecha 20.6% moderada | ✓ 19h SHORT AVAX ok en todas horas | ✓ BTC BULLISH neutral | ✓ RSI 67.0 zona fuerte AVAX — ✗ Vol 0.73x bajo (WR 51%) | Vol 0.73x Mecha 20.6% RSI 67.0 19h BULLISH",
+      "claudeDecision": "ESPERAR",
+      "claudeConviction": "BAJA",
+      "claudeScore": 3
     },
     {
       "id": 187,
@@ -6925,10 +6925,10 @@
       "rsi15m": 63.8,
       "rsi1h": 56.8,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=7/6 ts=2025-10-09 12:45 (min14)\nentry=28.6300 tp=28.3437 sl=28.9163\nrsi15m=63.8 rsi1h=56.8\nvol=1.08x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BULLISH smc4h=BEARISH er4h=0.39(DOWN) confluence=true\nreasons=[bb+2,smc+2,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR ALTA (score 6) — ✓ Vol 1.08x moderado | ✓ Mecha 39.1% moderada | ✓ 12h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BULLISH neutral | ✓ RSI 63.8 zona fuerte AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) | Vol 1.08x Mecha 39.1% RSI 63.8 12h BULLISH",
+      "claudeResponse": "ENTRAR MEDIA (score 5) — ✓ Vol 1.08x moderado | ✓ Mecha 39.1% moderada | ✓ 12h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BULLISH neutral | ✓ RSI 63.8 zona fuerte AVAX | Vol 1.08x Mecha 39.1% RSI 63.8 12h BULLISH",
       "claudeDecision": "ENTRAR",
-      "claudeConviction": "ALTA",
-      "claudeScore": 6
+      "claudeConviction": "MEDIA",
+      "claudeScore": 5
     },
     {
       "id": 188,
@@ -6962,10 +6962,10 @@
       "rsi15m": 64.5,
       "rsi1h": 50,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=7/6 ts=2025-10-09 22:45 (min6)\nentry=28.3610 tp=28.0774 sl=28.6446\nrsi15m=64.5 rsi1h=50.0\nvol=1.52x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BULLISH smc4h=BEARISH er4h=0.42(DOWN) confluence=true\nreasons=[bb+2,smc+2,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 5) — ✓ Vol 1.52x bueno (WR 58-60%) | ✓ 22h SHORT AVAX ok en todas horas | ✓ BTC BULLISH neutral | ✓ RSI 64.5 zona fuerte AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) — ✗ Mecha 53.9% spike 40-60% | Vol 1.52x Mecha 53.9% RSI 64.5 22h BULLISH",
+      "claudeResponse": "ENTRAR MEDIA (score 4) — ✓ Vol 1.52x bueno (WR 58-60%) | ✓ 22h SHORT AVAX ok en todas horas | ✓ BTC BULLISH neutral | ✓ RSI 64.5 zona fuerte AVAX — ✗ Mecha 53.9% spike 40-60% | Vol 1.52x Mecha 53.9% RSI 64.5 22h BULLISH",
       "claudeDecision": "ENTRAR",
       "claudeConviction": "MEDIA",
-      "claudeScore": 5
+      "claudeScore": 4
     },
     {
       "id": 189,
@@ -6999,10 +6999,10 @@
       "rsi15m": 55.5,
       "rsi1h": 52.1,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=7/6 ts=2025-10-10 13:30 (min13)\nentry=28.3750 tp=28.0912 sl=28.6588\nrsi15m=55.5 rsi1h=52.1\nvol=2.30x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BEARISH er4h=0.47(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,rsi1h_lat+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR ALTA (score 7) — ✓ Vol 2.30x bueno (WR 58-60%) | ✓ 13h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) — ✗ Mecha 49.7% spike 40-60% | Vol 2.30x Mecha 49.7% RSI 55.5 13h BEARISH",
+      "claudeResponse": "ENTRAR ALTA (score 6) — ✓ Vol 2.30x bueno (WR 58-60%) | ✓ 13h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BEARISH acompaña SHORT AVAX — ✗ Mecha 49.7% spike 40-60% | Vol 2.30x Mecha 49.7% RSI 55.5 13h BEARISH",
       "claudeDecision": "ENTRAR",
       "claudeConviction": "ALTA",
-      "claudeScore": 7
+      "claudeScore": 6
     },
     {
       "id": 190,
@@ -7036,10 +7036,10 @@
       "rsi15m": 60.5,
       "rsi1h": 59.4,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=8/6 ts=2025-10-12 20:45 (min9)\nentry=23.0690 tp=22.8383 sl=23.2997\nrsi15m=60.5 rsi1h=59.4\nvol=1.01x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BEARISH er4h=0.36(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR ALTA (score 6) — ✓ Vol 1.01x moderado | ✓ 20h SHORT AVAX ok en todas horas | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ RSI 60.5 zona fuerte AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) — ✗ Mecha 50.6% spike 40-60% | Vol 1.01x Mecha 50.6% RSI 60.5 20h BEARISH",
+      "claudeResponse": "ENTRAR MEDIA (score 5) — ✓ Vol 1.01x moderado | ✓ 20h SHORT AVAX ok en todas horas | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ RSI 60.5 zona fuerte AVAX — ✗ Mecha 50.6% spike 40-60% | Vol 1.01x Mecha 50.6% RSI 60.5 20h BEARISH",
       "claudeDecision": "ENTRAR",
-      "claudeConviction": "ALTA",
-      "claudeScore": 6
+      "claudeConviction": "MEDIA",
+      "claudeScore": 5
     },
     {
       "id": 191,
@@ -7073,10 +7073,10 @@
       "rsi15m": 55.1,
       "rsi1h": 56.1,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=8/6 ts=2025-10-13 05:00 (min1)\nentry=22.4330 tp=22.2087 sl=22.6573\nrsi15m=55.1 rsi1h=56.1\nvol=0.63x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BEARISH er4h=0.36(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 5) — ✓ Mecha 22.1% moderada | ✓ 5h SHORT AVAX ok en todas horas | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) — ✗ Vol 0.63x bajo (WR 51%) | Vol 0.63x Mecha 22.1% RSI 55.1 5h BEARISH",
+      "claudeResponse": "ENTRAR MEDIA (score 4) — ✓ Mecha 22.1% moderada | ✓ 5h SHORT AVAX ok en todas horas | ✓ BTC BEARISH acompaña SHORT AVAX — ✗ Vol 0.63x bajo (WR 51%) | Vol 0.63x Mecha 22.1% RSI 55.1 5h BEARISH",
       "claudeDecision": "ENTRAR",
       "claudeConviction": "MEDIA",
-      "claudeScore": 5
+      "claudeScore": 4
     },
     {
       "id": 192,
@@ -7110,10 +7110,10 @@
       "rsi15m": 54.3,
       "rsi1h": 60.1,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=8/6 ts=2025-10-13 06:30 (min0)\nentry=22.4580 tp=22.2334 sl=22.6826\nrsi15m=54.3 rsi1h=60.1\nvol=1.67x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BEARISH er4h=0.36(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR ALTA (score 6) — ✓ Vol 1.67x bueno (WR 58-60%) | ✓ 6h SHORT AVAX ok en todas horas | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) — ✗ Mecha 58.3% spike 40-60% | Vol 1.67x Mecha 58.3% RSI 54.3 6h BEARISH",
+      "claudeResponse": "ENTRAR MEDIA (score 5) — ✓ Vol 1.67x bueno (WR 58-60%) | ✓ 6h SHORT AVAX ok en todas horas | ✓ BTC BEARISH acompaña SHORT AVAX — ✗ Mecha 58.3% spike 40-60% | Vol 1.67x Mecha 58.3% RSI 54.3 6h BEARISH",
       "claudeDecision": "ENTRAR",
-      "claudeConviction": "ALTA",
-      "claudeScore": 6
+      "claudeConviction": "MEDIA",
+      "claudeScore": 5
     },
     {
       "id": 193,
@@ -7147,10 +7147,10 @@
       "rsi15m": 69.4,
       "rsi1h": 68.3,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=7/6 ts=2025-10-13 18:00 (min0)\nentry=23.4030 tp=23.1690 sl=23.6370\nrsi15m=69.4 rsi1h=68.3\nvol=1.23x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BEARISH er4h=0.25(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR ALTA (score 7) — ✓ Vol 1.23x moderado | ✓ Mecha 34.8% moderada | ✓ 18h SHORT AVAX ok en todas horas | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ RSI 69.4 zona fuerte AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) | Vol 1.23x Mecha 34.8% RSI 69.4 18h BEARISH",
+      "claudeResponse": "ENTRAR ALTA (score 6) — ✓ Vol 1.23x moderado | ✓ Mecha 34.8% moderada | ✓ 18h SHORT AVAX ok en todas horas | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ RSI 69.4 zona fuerte AVAX | Vol 1.23x Mecha 34.8% RSI 69.4 18h BEARISH",
       "claudeDecision": "ENTRAR",
       "claudeConviction": "ALTA",
-      "claudeScore": 7
+      "claudeScore": 6
     },
     {
       "id": 194,
@@ -7184,10 +7184,10 @@
       "rsi15m": 67.6,
       "rsi1h": 68.4,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=7/6 ts=2025-10-13 19:45 (min3)\nentry=24.0080 tp=23.7679 sl=24.2481\nrsi15m=67.6 rsi1h=68.4\nvol=1.13x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BEARISH er4h=0.25(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR ALTA (score 9) — ✓ Vol 1.13x moderado | ✓ Mecha 11.4% limpio (WR 64.2%) | ✓ 19h SHORT AVAX ok en todas horas | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ RSI 67.6 zona fuerte AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) | Vol 1.13x Mecha 11.4% RSI 67.6 19h BEARISH",
+      "claudeResponse": "ENTRAR ALTA (score 8) — ✓ Vol 1.13x moderado | ✓ Mecha 11.4% limpio (WR 64.2%) | ✓ 19h SHORT AVAX ok en todas horas | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ RSI 67.6 zona fuerte AVAX | Vol 1.13x Mecha 11.4% RSI 67.6 19h BEARISH",
       "claudeDecision": "ENTRAR",
       "claudeConviction": "ALTA",
-      "claudeScore": 9
+      "claudeScore": 8
     },
     {
       "id": 195,
@@ -7221,10 +7221,10 @@
       "rsi15m": 59.3,
       "rsi1h": 49.9,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=8/6 ts=2025-10-16 10:15 (min5)\nentry=22.1930 tp=21.9711 sl=22.4149\nrsi15m=59.3 rsi1h=49.9\nvol=1.28x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BEARISH er4h=0.01(UP) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR ALTA (score 6) — ✓ Vol 1.28x moderado | ✓ 10h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) — ✗ Mecha 55.8% spike 40-60% | Vol 1.28x Mecha 55.8% RSI 59.3 10h BEARISH",
+      "claudeResponse": "ENTRAR MEDIA (score 5) — ✓ Vol 1.28x moderado | ✓ 10h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BEARISH acompaña SHORT AVAX — ✗ Mecha 55.8% spike 40-60% | Vol 1.28x Mecha 55.8% RSI 59.3 10h BEARISH",
       "claudeDecision": "ENTRAR",
-      "claudeConviction": "ALTA",
-      "claudeScore": 6
+      "claudeConviction": "MEDIA",
+      "claudeScore": 5
     },
     {
       "id": 196,
@@ -7258,10 +7258,10 @@
       "rsi15m": 55.3,
       "rsi1h": 41.2,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=8/6 ts=2025-10-17 01:15 (min3)\nentry=21.1330 tp=20.9217 sl=21.3443\nrsi15m=55.3 rsi1h=41.2\nvol=0.63x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BEARISH er4h=0.42(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 5) — ✓ Mecha 37.1% moderada | ✓ 1h SHORT AVAX ok en todas horas | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) — ✗ Vol 0.63x bajo (WR 51%) | Vol 0.63x Mecha 37.1% RSI 55.3 1h BEARISH",
+      "claudeResponse": "ENTRAR MEDIA (score 4) — ✓ Mecha 37.1% moderada | ✓ 1h SHORT AVAX ok en todas horas | ✓ BTC BEARISH acompaña SHORT AVAX — ✗ Vol 0.63x bajo (WR 51%) | Vol 0.63x Mecha 37.1% RSI 55.3 1h BEARISH",
       "claudeDecision": "ENTRAR",
       "claudeConviction": "MEDIA",
-      "claudeScore": 5
+      "claudeScore": 4
     },
     {
       "id": 197,
@@ -7295,10 +7295,10 @@
       "rsi15m": 57.2,
       "rsi1h": 46.8,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=8/6 ts=2025-10-17 20:30 (min1)\nentry=20.1170 tp=19.9158 sl=20.3182\nrsi15m=57.2 rsi1h=46.8\nvol=0.52x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BEARISH er4h=0.43(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR ALTA (score 7) — ✓ Mecha 14.7% limpio (WR 64.2%) | ✓ 20h SHORT AVAX ok en todas horas | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) — ✗ Vol 0.52x bajo (WR 51%) | Vol 0.52x Mecha 14.7% RSI 57.2 20h BEARISH",
+      "claudeResponse": "ENTRAR ALTA (score 6) — ✓ Mecha 14.7% limpio (WR 64.2%) | ✓ 20h SHORT AVAX ok en todas horas | ✓ BTC BEARISH acompaña SHORT AVAX — ✗ Vol 0.52x bajo (WR 51%) | Vol 0.52x Mecha 14.7% RSI 57.2 20h BEARISH",
       "claudeDecision": "ENTRAR",
       "claudeConviction": "ALTA",
-      "claudeScore": 7
+      "claudeScore": 6
     },
     {
       "id": 198,
@@ -7332,10 +7332,10 @@
       "rsi15m": 64.1,
       "rsi1h": 45.8,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=7/6 ts=2025-10-18 07:15 (min0)\nentry=20.2910 tp=20.0881 sl=20.4939\nrsi15m=64.1 rsi1h=45.8\nvol=2.28x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BEARISH er4h=0.40(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,rsi1h_lat+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR ALTA (score 10) — ✓ Vol 2.28x bueno (WR 58-60%) | ✓ Mecha 18.0% limpio (WR 64.2%) | ✓ 7h SHORT AVAX ok en todas horas | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ RSI 64.1 zona fuerte AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) | Vol 2.28x Mecha 18.0% RSI 64.1 7h BEARISH",
+      "claudeResponse": "ENTRAR ALTA (score 9) — ✓ Vol 2.28x bueno (WR 58-60%) | ✓ Mecha 18.0% limpio (WR 64.2%) | ✓ 7h SHORT AVAX ok en todas horas | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ RSI 64.1 zona fuerte AVAX | Vol 2.28x Mecha 18.0% RSI 64.1 7h BEARISH",
       "claudeDecision": "ENTRAR",
       "claudeConviction": "ALTA",
-      "claudeScore": 10
+      "claudeScore": 9
     },
     {
       "id": 199,
@@ -7406,10 +7406,10 @@
       "rsi15m": 44.7,
       "rsi1h": 36.6,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=8/6 ts=2025-10-22 05:00 (min5)\nentry=19.5780 tp=19.3822 sl=19.7738\nrsi15m=44.7 rsi1h=36.6\nvol=0.95x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BEARISH er4h=0.12(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 4) — ✓ 5h SHORT AVAX ok en todas horas | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) — ✗ Vol 0.95x bajo (WR 51%) | ✗ Mecha 41.1% spike 40-60% | Vol 0.95x Mecha 41.1% RSI 44.7 5h BEARISH",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "MEDIA",
-      "claudeScore": 4
+      "claudeResponse": "ESPERAR BAJA (score 3) — ✓ 5h SHORT AVAX ok en todas horas | ✓ BTC BEARISH acompaña SHORT AVAX — ✗ Vol 0.95x bajo (WR 51%) | ✗ Mecha 41.1% spike 40-60% | Vol 0.95x Mecha 41.1% RSI 44.7 5h BEARISH",
+      "claudeDecision": "ESPERAR",
+      "claudeConviction": "BAJA",
+      "claudeScore": 3
     },
     {
       "id": 201,
@@ -7443,10 +7443,10 @@
       "rsi15m": 53.5,
       "rsi1h": 46.1,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=7/6 ts=2025-10-22 08:45 (min2)\nentry=19.6250 tp=19.4288 sl=19.8212\nrsi15m=53.5 rsi1h=46.1\nvol=1.19x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BULLISH smc4h=BEARISH er4h=0.13(DOWN) confluence=true\nreasons=[bb+2,smc+2,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 4) — ✓ Vol 1.19x moderado | ✓ Mecha 38.5% moderada | ✓ 8h SHORT AVAX ok en todas horas | ✓ BTC BULLISH neutral | ✓ Mes top AVAX (Nov/Oct/Feb) | Vol 1.19x Mecha 38.5% RSI 53.5 8h BULLISH",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "MEDIA",
-      "claudeScore": 4
+      "claudeResponse": "ESPERAR BAJA (score 3) — ✓ Vol 1.19x moderado | ✓ Mecha 38.5% moderada | ✓ 8h SHORT AVAX ok en todas horas | ✓ BTC BULLISH neutral | Vol 1.19x Mecha 38.5% RSI 53.5 8h BULLISH",
+      "claudeDecision": "ESPERAR",
+      "claudeConviction": "BAJA",
+      "claudeScore": 3
     },
     {
       "id": 202,
@@ -7480,10 +7480,10 @@
       "rsi15m": 51.3,
       "rsi1h": 50.2,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=7/6 ts=2025-10-22 11:15 (min8)\nentry=19.5350 tp=19.3396 sl=19.7304\nrsi15m=51.3 rsi1h=50.2\nvol=1.92x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BULLISH smc4h=BEARISH er4h=0.13(DOWN) confluence=true\nreasons=[bb+2,smc+2,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 5) — ✓ Vol 1.92x bueno (WR 58-60%) | ✓ 11h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BULLISH neutral | ✓ Mes top AVAX (Nov/Oct/Feb) — ✗ Mecha 57.2% spike 40-60% | Vol 1.92x Mecha 57.2% RSI 51.3 11h BULLISH",
+      "claudeResponse": "ENTRAR MEDIA (score 4) — ✓ Vol 1.92x bueno (WR 58-60%) | ✓ 11h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BULLISH neutral — ✗ Mecha 57.2% spike 40-60% | Vol 1.92x Mecha 57.2% RSI 51.3 11h BULLISH",
       "claudeDecision": "ENTRAR",
       "claudeConviction": "MEDIA",
-      "claudeScore": 5
+      "claudeScore": 4
     },
     {
       "id": 203,
@@ -7517,10 +7517,10 @@
       "rsi15m": 60.5,
       "rsi1h": 59.3,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=8/6 ts=2025-10-23 16:15 (min2)\nentry=19.5620 tp=19.3664 sl=19.7576\nrsi15m=60.5 rsi1h=59.3\nvol=0.62x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BEARISH er4h=0.28(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR ALTA (score 6) — ✓ 16h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ RSI 60.5 zona fuerte AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) — ✗ Vol 0.62x bajo (WR 51%) | ✗ Mecha 40.6% spike 40-60% | Vol 0.62x Mecha 40.6% RSI 60.5 16h BEARISH",
+      "claudeResponse": "ENTRAR MEDIA (score 5) — ✓ 16h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ RSI 60.5 zona fuerte AVAX — ✗ Vol 0.62x bajo (WR 51%) | ✗ Mecha 40.6% spike 40-60% | Vol 0.62x Mecha 40.6% RSI 60.5 16h BEARISH",
       "claudeDecision": "ENTRAR",
-      "claudeConviction": "ALTA",
-      "claudeScore": 6
+      "claudeConviction": "MEDIA",
+      "claudeScore": 5
     },
     {
       "id": 204,
@@ -7554,10 +7554,10 @@
       "rsi15m": 50.7,
       "rsi1h": 43.2,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=7/6 ts=2025-10-29 07:30 (min0)\nentry=19.5740 tp=19.3783 sl=19.7697\nrsi15m=50.7 rsi1h=43.2\nvol=1.30x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BULLISH smc4h=BEARISH er4h=0.03(DOWN) confluence=true\nreasons=[bb+2,smc+2,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR ALTA (score 6) — ✓ Vol 1.30x moderado | ✓ Mecha 3.9% limpio (WR 64.2%) | ✓ 7h SHORT AVAX ok en todas horas | ✓ BTC BULLISH neutral | ✓ Mes top AVAX (Nov/Oct/Feb) | Vol 1.30x Mecha 3.9% RSI 50.7 7h BULLISH",
+      "claudeResponse": "ENTRAR MEDIA (score 5) — ✓ Vol 1.30x moderado | ✓ Mecha 3.9% limpio (WR 64.2%) | ✓ 7h SHORT AVAX ok en todas horas | ✓ BTC BULLISH neutral | Vol 1.30x Mecha 3.9% RSI 50.7 7h BULLISH",
       "claudeDecision": "ENTRAR",
-      "claudeConviction": "ALTA",
-      "claudeScore": 6
+      "claudeConviction": "MEDIA",
+      "claudeScore": 5
     },
     {
       "id": 205,
@@ -7591,10 +7591,10 @@
       "rsi15m": 62.8,
       "rsi1h": 42.3,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=6/6 ts=2025-10-29 13:30 (min3)\nentry=19.7740 tp=19.5763 sl=19.9717\nrsi15m=62.8 rsi1h=42.3\nvol=2.89x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BULLISH smc4h=BEARISH er4h=0.07(DOWN) confluence=true\nreasons=[bb+2,smc+2,rsi1h_lat+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR ALTA (score 8) — ✓ Vol 2.89x fuerte AVAX (WR 73%) | ✓ Mecha 37.6% moderada | ✓ 13h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BULLISH neutral | ✓ RSI 62.8 zona fuerte AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) | Vol 2.89x Mecha 37.6% RSI 62.8 13h BULLISH",
+      "claudeResponse": "ENTRAR ALTA (score 7) — ✓ Vol 2.89x fuerte AVAX (WR 73%) | ✓ Mecha 37.6% moderada | ✓ 13h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BULLISH neutral | ✓ RSI 62.8 zona fuerte AVAX | Vol 2.89x Mecha 37.6% RSI 62.8 13h BULLISH",
       "claudeDecision": "ENTRAR",
       "claudeConviction": "ALTA",
-      "claudeScore": 8
+      "claudeScore": 7
     },
     {
       "id": 206,
@@ -7628,10 +7628,10 @@
       "rsi15m": 32.3,
       "rsi1h": 32.9,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=LONG score=9/6 ts=2025-10-30 20:00 (min1)\nentry=17.6110 tp=17.7871 sl=17.4349\nrsi15m=32.3 rsi1h=32.9\nvol=1.60x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=BULLISH smc4h=BULLISH er4h=0.41(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bull+3,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR ALTA (score 6) — ✓ Vol 1.60x bueno (WR 58-60%) | ✓ Mecha 15.7% limpio (WR 64.2%) | ✓ BTC BULLISH neutral | ✓ Mes top AVAX (Nov/Oct/Feb) — ✗ 20h LONG AVAX fuera de ventana óptima | Vol 1.60x Mecha 15.7% RSI 32.3 20h BULLISH",
+      "claudeResponse": "ENTRAR MEDIA (score 5) — ✓ Vol 1.60x bueno (WR 58-60%) | ✓ Mecha 15.7% limpio (WR 64.2%) | ✓ BTC BULLISH neutral — ✗ 20h LONG AVAX fuera de ventana óptima | Vol 1.60x Mecha 15.7% RSI 32.3 20h BULLISH",
       "claudeDecision": "ENTRAR",
-      "claudeConviction": "ALTA",
-      "claudeScore": 6
+      "claudeConviction": "MEDIA",
+      "claudeScore": 5
     },
     {
       "id": 207,
@@ -7665,10 +7665,10 @@
       "rsi15m": 63,
       "rsi1h": 38.5,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=8/6 ts=2025-10-31 12:00 (min0)\nentry=18.4860 tp=18.3011 sl=18.6709\nrsi15m=63.0 rsi1h=38.5\nvol=1.94x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BULLISH er4h=0.35(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR ALTA (score 8) — ✓ Vol 1.94x bueno (WR 58-60%) | ✓ 12h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ RSI 63.0 zona fuerte AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) — ✗ Mecha 43.0% spike 40-60% | Vol 1.94x Mecha 43.0% RSI 63.0 12h BEARISH",
+      "claudeResponse": "ENTRAR ALTA (score 7) — ✓ Vol 1.94x bueno (WR 58-60%) | ✓ 12h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ RSI 63.0 zona fuerte AVAX — ✗ Mecha 43.0% spike 40-60% | Vol 1.94x Mecha 43.0% RSI 63.0 12h BEARISH",
       "claudeDecision": "ENTRAR",
       "claudeConviction": "ALTA",
-      "claudeScore": 8
+      "claudeScore": 7
     },
     {
       "id": 208,
@@ -7776,10 +7776,10 @@
       "rsi15m": 78.4,
       "rsi1h": 58.7,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=7/6 ts=2025-11-09 14:30 (min0)\nentry=17.7780 tp=17.6002 sl=17.9558\nrsi15m=78.4 rsi1h=58.7\nvol=3.42x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BULLISH er4h=0.23(UP) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,rsi1h_lat+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR ALTA (score 9) — ✓ Vol 3.42x fuerte AVAX (WR 73%) | ✓ 14h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ RSI 78.4 zona fuerte AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) — ✗ Mecha 44.5% spike 40-60% | Vol 3.42x Mecha 44.5% RSI 78.4 14h BEARISH",
+      "claudeResponse": "ENTRAR ALTA (score 8) — ✓ Vol 3.42x fuerte AVAX (WR 73%) | ✓ 14h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ RSI 78.4 zona fuerte AVAX — ✗ Mecha 44.5% spike 40-60% | Vol 3.42x Mecha 44.5% RSI 78.4 14h BEARISH",
       "claudeDecision": "ENTRAR",
       "claudeConviction": "ALTA",
-      "claudeScore": 9
+      "claudeScore": 8
     },
     {
       "id": 211,
@@ -7813,10 +7813,10 @@
       "rsi15m": 59,
       "rsi1h": 63.2,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=8/6 ts=2025-11-09 20:00 (min0)\nentry=17.8760 tp=17.6972 sl=18.0548\nrsi15m=59.0 rsi1h=63.2\nvol=1.20x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BULLISH er4h=0.33(UP) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR ALTA (score 8) — ✓ Vol 1.20x moderado | ✓ Mecha 16.2% limpio (WR 64.2%) | ✓ 20h SHORT AVAX ok en todas horas | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) | Vol 1.20x Mecha 16.2% RSI 59.0 20h BEARISH",
+      "claudeResponse": "ENTRAR ALTA (score 7) — ✓ Vol 1.20x moderado | ✓ Mecha 16.2% limpio (WR 64.2%) | ✓ 20h SHORT AVAX ok en todas horas | ✓ BTC BEARISH acompaña SHORT AVAX | Vol 1.20x Mecha 16.2% RSI 59.0 20h BEARISH",
       "claudeDecision": "ENTRAR",
       "claudeConviction": "ALTA",
-      "claudeScore": 8
+      "claudeScore": 7
     },
     {
       "id": 212,
@@ -7850,10 +7850,10 @@
       "rsi15m": 58.6,
       "rsi1h": 60.7,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=8/6 ts=2025-11-11 02:45 (min1)\nentry=18.3940 tp=18.2101 sl=18.5779\nrsi15m=58.6 rsi1h=60.7\nvol=1.09x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BULLISH er4h=0.14(UP) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR ALTA (score 6) — ✓ Vol 1.09x moderado | ✓ Mecha 25.3% moderada | ✓ 2h SHORT AVAX ok en todas horas | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) | Vol 1.09x Mecha 25.3% RSI 58.6 2h BEARISH",
+      "claudeResponse": "ENTRAR MEDIA (score 5) — ✓ Vol 1.09x moderado | ✓ Mecha 25.3% moderada | ✓ 2h SHORT AVAX ok en todas horas | ✓ BTC BEARISH acompaña SHORT AVAX | Vol 1.09x Mecha 25.3% RSI 58.6 2h BEARISH",
       "claudeDecision": "ENTRAR",
-      "claudeConviction": "ALTA",
-      "claudeScore": 6
+      "claudeConviction": "MEDIA",
+      "claudeScore": 5
     },
     {
       "id": 213,
@@ -7887,10 +7887,10 @@
       "rsi15m": 63.9,
       "rsi1h": 42.6,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=8/6 ts=2025-11-12 06:30 (min0)\nentry=17.4200 tp=17.2458 sl=17.5942\nrsi15m=63.9 rsi1h=42.6\nvol=1.22x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BULLISH er4h=0.08(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR ALTA (score 9) — ✓ Vol 1.22x moderado | ✓ Mecha 6.3% limpio (WR 64.2%) | ✓ 6h SHORT AVAX ok en todas horas | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ RSI 63.9 zona fuerte AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) | Vol 1.22x Mecha 6.3% RSI 63.9 6h BEARISH",
+      "claudeResponse": "ENTRAR ALTA (score 8) — ✓ Vol 1.22x moderado | ✓ Mecha 6.3% limpio (WR 64.2%) | ✓ 6h SHORT AVAX ok en todas horas | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ RSI 63.9 zona fuerte AVAX | Vol 1.22x Mecha 6.3% RSI 63.9 6h BEARISH",
       "claudeDecision": "ENTRAR",
       "claudeConviction": "ALTA",
-      "claudeScore": 9
+      "claudeScore": 8
     },
     {
       "id": 214,
@@ -7924,10 +7924,10 @@
       "rsi15m": 55.3,
       "rsi1h": 48.6,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=8/6 ts=2025-11-13 01:15 (min4)\nentry=17.0110 tp=16.8409 sl=17.1811\nrsi15m=55.3 rsi1h=48.6\nvol=1.85x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BULLISH er4h=0.09(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR ALTA (score 9) — ✓ Vol 1.85x bueno (WR 58-60%) | ✓ Mecha 18.1% limpio (WR 64.2%) | ✓ 1h SHORT AVAX ok en todas horas | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) | Vol 1.85x Mecha 18.1% RSI 55.3 1h BEARISH",
+      "claudeResponse": "ENTRAR ALTA (score 8) — ✓ Vol 1.85x bueno (WR 58-60%) | ✓ Mecha 18.1% limpio (WR 64.2%) | ✓ 1h SHORT AVAX ok en todas horas | ✓ BTC BEARISH acompaña SHORT AVAX | Vol 1.85x Mecha 18.1% RSI 55.3 1h BEARISH",
       "claudeDecision": "ENTRAR",
       "claudeConviction": "ALTA",
-      "claudeScore": 9
+      "claudeScore": 8
     },
     {
       "id": 215,
@@ -7998,10 +7998,10 @@
       "rsi15m": 61.6,
       "rsi1h": 48.8,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=7/6 ts=2025-11-15 03:00 (min2)\nentry=15.5750 tp=15.4192 sl=15.7307\nrsi15m=61.6 rsi1h=48.8\nvol=0.67x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BULLISH smc4h=BULLISH er4h=0.29(DOWN) confluence=true\nreasons=[bb+2,smc+2,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 4) — ✓ Mecha 28.3% moderada | ✓ 3h SHORT AVAX ok en todas horas | ✓ BTC BULLISH neutral | ✓ RSI 61.6 zona fuerte AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) — ✗ Vol 0.67x bajo (WR 51%) | Vol 0.67x Mecha 28.3% RSI 61.6 3h BULLISH",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "MEDIA",
-      "claudeScore": 4
+      "claudeResponse": "ESPERAR BAJA (score 3) — ✓ Mecha 28.3% moderada | ✓ 3h SHORT AVAX ok en todas horas | ✓ BTC BULLISH neutral | ✓ RSI 61.6 zona fuerte AVAX — ✗ Vol 0.67x bajo (WR 51%) | Vol 0.67x Mecha 28.3% RSI 61.6 3h BULLISH",
+      "claudeDecision": "ESPERAR",
+      "claudeConviction": "BAJA",
+      "claudeScore": 3
     },
     {
       "id": 217,
@@ -8035,10 +8035,10 @@
       "rsi15m": 57.6,
       "rsi1h": 45.3,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=8/6 ts=2025-11-18 08:45 (min4)\nentry=14.6880 tp=14.5411 sl=14.8349\nrsi15m=57.6 rsi1h=45.3\nvol=0.87x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BEARISH er4h=0.26(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 5) — ✓ Mecha 27.1% moderada | ✓ 8h SHORT AVAX ok en todas horas | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) — ✗ Vol 0.87x bajo (WR 51%) | Vol 0.87x Mecha 27.1% RSI 57.6 8h BEARISH",
+      "claudeResponse": "ENTRAR MEDIA (score 4) — ✓ Mecha 27.1% moderada | ✓ 8h SHORT AVAX ok en todas horas | ✓ BTC BEARISH acompaña SHORT AVAX — ✗ Vol 0.87x bajo (WR 51%) | Vol 0.87x Mecha 27.1% RSI 57.6 8h BEARISH",
       "claudeDecision": "ENTRAR",
       "claudeConviction": "MEDIA",
-      "claudeScore": 5
+      "claudeScore": 4
     },
     {
       "id": 218,
@@ -8109,10 +8109,10 @@
       "rsi15m": 58.6,
       "rsi1h": 45.8,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=7/6 ts=2025-11-18 15:30 (min3)\nentry=14.7470 tp=14.5995 sl=14.8945\nrsi15m=58.6 rsi1h=45.8\nvol=2.22x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BEARISH er4h=0.23(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,rsi1h_lat+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR ALTA (score 8) — ✓ Vol 2.22x bueno (WR 58-60%) | ✓ Mecha 37.6% moderada | ✓ 15h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) | Vol 2.22x Mecha 37.6% RSI 58.6 15h BEARISH",
+      "claudeResponse": "ENTRAR ALTA (score 7) — ✓ Vol 2.22x bueno (WR 58-60%) | ✓ Mecha 37.6% moderada | ✓ 15h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BEARISH acompaña SHORT AVAX | Vol 2.22x Mecha 37.6% RSI 58.6 15h BEARISH",
       "claudeDecision": "ENTRAR",
       "claudeConviction": "ALTA",
-      "claudeScore": 8
+      "claudeScore": 7
     },
     {
       "id": 220,
@@ -8146,10 +8146,10 @@
       "rsi15m": 61.4,
       "rsi1h": 48.2,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=8/6 ts=2025-11-18 16:30 (min0)\nentry=14.8600 tp=14.7114 sl=15.0086\nrsi15m=61.4 rsi1h=48.2\nvol=1.00x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BEARISH er4h=0.19(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR ALTA (score 8) — ✓ Vol 1.00x moderado | ✓ Mecha 33.8% moderada | ✓ 16h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ RSI 61.4 zona fuerte AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) | Vol 1.00x Mecha 33.8% RSI 61.4 16h BEARISH",
+      "claudeResponse": "ENTRAR ALTA (score 7) — ✓ Vol 1.00x moderado | ✓ Mecha 33.8% moderada | ✓ 16h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ RSI 61.4 zona fuerte AVAX | Vol 1.00x Mecha 33.8% RSI 61.4 16h BEARISH",
       "claudeDecision": "ENTRAR",
       "claudeConviction": "ALTA",
-      "claudeScore": 8
+      "claudeScore": 7
     },
     {
       "id": 221,
@@ -8183,10 +8183,10 @@
       "rsi15m": 59.2,
       "rsi1h": 49,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=8/6 ts=2025-11-20 05:00 (min0)\nentry=14.4120 tp=14.2679 sl=14.5561\nrsi15m=59.2 rsi1h=49.0\nvol=1.21x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BEARISH er4h=0.20(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR ALTA (score 8) — ✓ Vol 1.21x moderado | ✓ Mecha 18.4% limpio (WR 64.2%) | ✓ 5h SHORT AVAX ok en todas horas | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) | Vol 1.21x Mecha 18.4% RSI 59.2 5h BEARISH",
+      "claudeResponse": "ENTRAR ALTA (score 7) — ✓ Vol 1.21x moderado | ✓ Mecha 18.4% limpio (WR 64.2%) | ✓ 5h SHORT AVAX ok en todas horas | ✓ BTC BEARISH acompaña SHORT AVAX | Vol 1.21x Mecha 18.4% RSI 59.2 5h BEARISH",
       "claudeDecision": "ENTRAR",
       "claudeConviction": "ALTA",
-      "claudeScore": 8
+      "claudeScore": 7
     },
     {
       "id": 222,
@@ -8220,10 +8220,10 @@
       "rsi15m": 52.5,
       "rsi1h": 37.2,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=8/6 ts=2025-11-21 14:45 (min14)\nentry=13.2120 tp=13.0799 sl=13.3441\nrsi15m=52.5 rsi1h=37.2\nvol=0.99x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BEARISH er4h=0.42(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 5) — ✓ 14h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) — ✗ Vol 0.99x bajo (WR 51%) | ✗ Mecha 55.2% spike 40-60% | Vol 0.99x Mecha 55.2% RSI 52.5 14h BEARISH",
+      "claudeResponse": "ENTRAR MEDIA (score 4) — ✓ 14h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BEARISH acompaña SHORT AVAX — ✗ Vol 0.99x bajo (WR 51%) | ✗ Mecha 55.2% spike 40-60% | Vol 0.99x Mecha 55.2% RSI 52.5 14h BEARISH",
       "claudeDecision": "ENTRAR",
       "claudeConviction": "MEDIA",
-      "claudeScore": 5
+      "claudeScore": 4
     },
     {
       "id": 223,
@@ -8294,10 +8294,10 @@
       "rsi15m": 56.5,
       "rsi1h": 47.4,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=7/6 ts=2025-11-22 23:00 (min0)\nentry=13.2990 tp=13.1660 sl=13.4320\nrsi15m=56.5 rsi1h=47.4\nvol=2.17x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BEARISH er4h=0.27(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,rsi1h_lat+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR ALTA (score 9) — ✓ Vol 2.17x bueno (WR 58-60%) | ✓ Mecha 9.9% limpio (WR 64.2%) | ✓ 23h SHORT AVAX ok en todas horas | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) | Vol 2.17x Mecha 9.9% RSI 56.5 23h BEARISH",
+      "claudeResponse": "ENTRAR ALTA (score 8) — ✓ Vol 2.17x bueno (WR 58-60%) | ✓ Mecha 9.9% limpio (WR 64.2%) | ✓ 23h SHORT AVAX ok en todas horas | ✓ BTC BEARISH acompaña SHORT AVAX | Vol 2.17x Mecha 9.9% RSI 56.5 23h BEARISH",
       "claudeDecision": "ENTRAR",
       "claudeConviction": "ALTA",
-      "claudeScore": 9
+      "claudeScore": 8
     },
     {
       "id": 225,
@@ -8331,10 +8331,10 @@
       "rsi15m": 51.9,
       "rsi1h": 58.8,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=8/6 ts=2025-11-23 22:00 (min1)\nentry=13.4260 tp=13.2917 sl=13.5603\nrsi15m=51.9 rsi1h=58.8\nvol=1.35x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BEARISH er4h=0.40(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR ALTA (score 6) — ✓ Vol 1.35x moderado | ✓ Mecha 20.8% moderada | ✓ 22h SHORT AVAX ok en todas horas | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) | Vol 1.35x Mecha 20.8% RSI 51.9 22h BEARISH",
+      "claudeResponse": "ENTRAR MEDIA (score 5) — ✓ Vol 1.35x moderado | ✓ Mecha 20.8% moderada | ✓ 22h SHORT AVAX ok en todas horas | ✓ BTC BEARISH acompaña SHORT AVAX | Vol 1.35x Mecha 20.8% RSI 51.9 22h BEARISH",
       "claudeDecision": "ENTRAR",
-      "claudeConviction": "ALTA",
-      "claudeScore": 6
+      "claudeConviction": "MEDIA",
+      "claudeScore": 5
     },
     {
       "id": 226,
@@ -8368,10 +8368,10 @@
       "rsi15m": 60.6,
       "rsi1h": 57.8,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=8/6 ts=2025-11-24 03:30 (min6)\nentry=13.4560 tp=13.3214 sl=13.5906\nrsi15m=60.6 rsi1h=57.8\nvol=0.54x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BEARISH er4h=0.14(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 5) — ✓ 3h SHORT AVAX ok en todas horas | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ RSI 60.6 zona fuerte AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) — ✗ Vol 0.54x bajo (WR 51%) | ✗ Mecha 44.6% spike 40-60% | Vol 0.54x Mecha 44.6% RSI 60.6 3h BEARISH",
+      "claudeResponse": "ENTRAR MEDIA (score 4) — ✓ 3h SHORT AVAX ok en todas horas | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ RSI 60.6 zona fuerte AVAX — ✗ Vol 0.54x bajo (WR 51%) | ✗ Mecha 44.6% spike 40-60% | Vol 0.54x Mecha 44.6% RSI 60.6 3h BEARISH",
       "claudeDecision": "ENTRAR",
       "claudeConviction": "MEDIA",
-      "claudeScore": 5
+      "claudeScore": 4
     },
     {
       "id": 227,
@@ -8479,10 +8479,10 @@
       "rsi15m": 42.6,
       "rsi1h": 34.6,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=LONG score=9/6 ts=2025-11-28 22:00 (min5)\nentry=14.8410 tp=14.9894 sl=14.6926\nrsi15m=42.6 rsi1h=34.6\nvol=1.21x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=BULLISH smc4h=N/A er4h=0.43(UP) confluence=true\nreasons=[bb+2,smc+2,btc_bull+3,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 5) — ✓ Vol 1.21x moderado | ✓ Mecha 17.1% limpio (WR 64.2%) | ✓ BTC BULLISH neutral | ✓ Mes top AVAX (Nov/Oct/Feb) — ✗ 22h LONG AVAX fuera de ventana óptima | Vol 1.21x Mecha 17.1% RSI 42.6 22h BULLISH",
+      "claudeResponse": "ENTRAR MEDIA (score 4) — ✓ Vol 1.21x moderado | ✓ Mecha 17.1% limpio (WR 64.2%) | ✓ BTC BULLISH neutral — ✗ 22h LONG AVAX fuera de ventana óptima | Vol 1.21x Mecha 17.1% RSI 42.6 22h BULLISH",
       "claudeDecision": "ENTRAR",
       "claudeConviction": "MEDIA",
-      "claudeScore": 5
+      "claudeScore": 4
     },
     {
       "id": 230,
@@ -8516,10 +8516,10 @@
       "rsi15m": 66.6,
       "rsi1h": 49,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=7/6 ts=2025-11-29 11:45 (min1)\nentry=14.8640 tp=14.7154 sl=15.0126\nrsi15m=66.6 rsi1h=49.0\nvol=0.62x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BULLISH smc4h=BULLISH er4h=0.39(UP) confluence=true\nreasons=[bb+2,smc+2,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 4) — ✓ 11h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BULLISH neutral | ✓ RSI 66.6 zona fuerte AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) — ✗ Vol 0.62x bajo (WR 51%) | ✗ Mecha 55.0% spike 40-60% | Vol 0.62x Mecha 55.0% RSI 66.6 11h BULLISH",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "MEDIA",
-      "claudeScore": 4
+      "claudeResponse": "ESPERAR BAJA (score 3) — ✓ 11h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BULLISH neutral | ✓ RSI 66.6 zona fuerte AVAX — ✗ Vol 0.62x bajo (WR 51%) | ✗ Mecha 55.0% spike 40-60% | Vol 0.62x Mecha 55.0% RSI 66.6 11h BULLISH",
+      "claudeDecision": "ESPERAR",
+      "claudeConviction": "BAJA",
+      "claudeScore": 3
     },
     {
       "id": 231,
@@ -8553,10 +8553,10 @@
       "rsi15m": 27.3,
       "rsi1h": 25.6,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=LONG score=9/6 ts=2025-11-29 19:45 (min6)\nentry=14.4120 tp=14.5561 sl=14.2679\nrsi15m=27.3 rsi1h=25.6\nvol=0.80x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=BULLISH smc4h=BULLISH er4h=0.19(UP) confluence=true\nreasons=[bb+2,smc+2,btc_bull+3,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ESPERAR BAJA (score 2) — ✓ Mecha 25.8% moderada | ✓ BTC BULLISH neutral | ✓ Mes top AVAX (Nov/Oct/Feb) — ✗ Vol 0.80x bajo (WR 51%) | ✗ 19h LONG AVAX fuera de ventana óptima | Vol 0.80x Mecha 25.8% RSI 27.3 19h BULLISH",
-      "claudeDecision": "ESPERAR",
+      "claudeResponse": "SKIP BAJA (score 1) — ✓ Mecha 25.8% moderada | ✓ BTC BULLISH neutral — ✗ Vol 0.80x bajo (WR 51%) | ✗ 19h LONG AVAX fuera de ventana óptima | Vol 0.80x Mecha 25.8% RSI 27.3 19h BULLISH",
+      "claudeDecision": "SKIP",
       "claudeConviction": "BAJA",
-      "claudeScore": 2
+      "claudeScore": 1
     },
     {
       "id": 232,
@@ -8590,10 +8590,10 @@
       "rsi15m": 63.5,
       "rsi1h": 45.9,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=7/6 ts=2025-11-30 13:30 (min0)\nentry=14.2570 tp=14.1144 sl=14.3996\nrsi15m=63.5 rsi1h=45.9\nvol=1.15x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BULLISH smc4h=BEARISH er4h=0.43(DOWN) confluence=true\nreasons=[bb+2,smc+2,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR ALTA (score 6) — ✓ Vol 1.15x moderado | ✓ Mecha 32.6% moderada | ✓ 13h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BULLISH neutral | ✓ RSI 63.5 zona fuerte AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) | Vol 1.15x Mecha 32.6% RSI 63.5 13h BULLISH",
+      "claudeResponse": "ENTRAR MEDIA (score 5) — ✓ Vol 1.15x moderado | ✓ Mecha 32.6% moderada | ✓ 13h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BULLISH neutral | ✓ RSI 63.5 zona fuerte AVAX | Vol 1.15x Mecha 32.6% RSI 63.5 13h BULLISH",
       "claudeDecision": "ENTRAR",
-      "claudeConviction": "ALTA",
-      "claudeScore": 6
+      "claudeConviction": "MEDIA",
+      "claudeScore": 5
     },
     {
       "id": 233,
@@ -10773,10 +10773,10 @@
       "rsi15m": 57.4,
       "rsi1h": 50.6,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=7/6 ts=2026-02-02 09:30 (min8)\nentry=9.9900 tp=9.8901 sl=10.0899\nrsi15m=57.4 rsi1h=50.6\nvol=1.20x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BULLISH smc4h=BULLISH er4h=0.40(DOWN) confluence=true\nreasons=[bb+2,smc+2,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 4) — ✓ Vol 1.20x moderado | ✓ 9h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BULLISH neutral | ✓ Mes top AVAX (Nov/Oct/Feb) — ✗ Mecha 53.6% spike 40-60% | Vol 1.20x Mecha 53.6% RSI 57.4 9h BULLISH",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "MEDIA",
-      "claudeScore": 4
+      "claudeResponse": "ESPERAR BAJA (score 3) — ✓ Vol 1.20x moderado | ✓ 9h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BULLISH neutral — ✗ Mecha 53.6% spike 40-60% | Vol 1.20x Mecha 53.6% RSI 57.4 9h BULLISH",
+      "claudeDecision": "ESPERAR",
+      "claudeConviction": "BAJA",
+      "claudeScore": 3
     },
     {
       "id": 292,
@@ -10810,10 +10810,10 @@
       "rsi15m": 62.3,
       "rsi1h": 55.6,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=6/6 ts=2026-02-02 14:45 (min0)\nentry=10.1730 tp=10.0713 sl=10.2747\nrsi15m=62.3 rsi1h=55.6\nvol=2.08x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BULLISH smc4h=BULLISH er4h=0.27(DOWN) confluence=true\nreasons=[bb+2,smc+2,rsi1h_lat+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR ALTA (score 6) — ✓ Vol 2.08x bueno (WR 58-60%) | ✓ 14h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BULLISH neutral | ✓ RSI 62.3 zona fuerte AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) — ✗ Mecha 41.9% spike 40-60% | Vol 2.08x Mecha 41.9% RSI 62.3 14h BULLISH",
+      "claudeResponse": "ENTRAR MEDIA (score 5) — ✓ Vol 2.08x bueno (WR 58-60%) | ✓ 14h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BULLISH neutral | ✓ RSI 62.3 zona fuerte AVAX — ✗ Mecha 41.9% spike 40-60% | Vol 2.08x Mecha 41.9% RSI 62.3 14h BULLISH",
       "claudeDecision": "ENTRAR",
-      "claudeConviction": "ALTA",
-      "claudeScore": 6
+      "claudeConviction": "MEDIA",
+      "claudeScore": 5
     },
     {
       "id": 293,
@@ -10847,10 +10847,10 @@
       "rsi15m": 51.6,
       "rsi1h": 33.7,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=7/6 ts=2026-02-05 09:15 (min4)\nentry=9.6220 tp=9.5258 sl=9.7182\nrsi15m=51.6 rsi1h=33.7\nvol=0.52x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BULLISH er4h=0.24(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 5) — ✓ 9h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) — ✗ Vol 0.52x bajo (WR 51%) | ✗ Mecha 47.4% spike 40-60% | Vol 0.52x Mecha 47.4% RSI 51.6 9h BEARISH",
+      "claudeResponse": "ENTRAR MEDIA (score 4) — ✓ 9h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BEARISH acompaña SHORT AVAX — ✗ Vol 0.52x bajo (WR 51%) | ✗ Mecha 47.4% spike 40-60% | Vol 0.52x Mecha 47.4% RSI 51.6 9h BEARISH",
       "claudeDecision": "ENTRAR",
       "claudeConviction": "MEDIA",
-      "claudeScore": 5
+      "claudeScore": 4
     },
     {
       "id": 294,
@@ -10921,10 +10921,10 @@
       "rsi15m": 56,
       "rsi1h": 65.1,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=6/6 ts=2026-02-07 04:15 (min10)\nentry=9.3160 tp=9.2228 sl=9.4092\nrsi15m=56.0 rsi1h=65.1\nvol=1.14x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=N/A smc4h=BEARISH er4h=0.24(DOWN) confluence=true\nreasons=[bb+2,smc+2,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ESPERAR BAJA (score 3) — ✓ Vol 1.14x moderado | ✓ 4h SHORT AVAX ok en todas horas | ✓ BTC NEUTRAL neutral | ✓ Mes top AVAX (Nov/Oct/Feb) — ✗ Mecha 44.4% spike 40-60% | Vol 1.14x Mecha 44.4% RSI 56.0 4h NEUTRAL",
+      "claudeResponse": "ESPERAR BAJA (score 2) — ✓ Vol 1.14x moderado | ✓ 4h SHORT AVAX ok en todas horas | ✓ BTC NEUTRAL neutral — ✗ Mecha 44.4% spike 40-60% | Vol 1.14x Mecha 44.4% RSI 56.0 4h NEUTRAL",
       "claudeDecision": "ESPERAR",
       "claudeConviction": "BAJA",
-      "claudeScore": 3
+      "claudeScore": 2
     },
     {
       "id": 296,
@@ -10958,10 +10958,10 @@
       "rsi15m": 60.9,
       "rsi1h": 61.1,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=7/6 ts=2026-02-07 16:15 (min2)\nentry=9.2610 tp=9.1684 sl=9.3536\nrsi15m=60.9 rsi1h=61.1\nvol=4.52x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BEARISH er4h=0.20(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,rsi1h_lat+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR ALTA (score 9) — ✓ Vol 4.52x fuerte AVAX (WR 73%) | ✓ 16h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ RSI 60.9 zona fuerte AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) — ✗ Mecha 45.8% spike 40-60% | Vol 4.52x Mecha 45.8% RSI 60.9 16h BEARISH",
+      "claudeResponse": "ENTRAR ALTA (score 8) — ✓ Vol 4.52x fuerte AVAX (WR 73%) | ✓ 16h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ RSI 60.9 zona fuerte AVAX — ✗ Mecha 45.8% spike 40-60% | Vol 4.52x Mecha 45.8% RSI 60.9 16h BEARISH",
       "claudeDecision": "ENTRAR",
       "claudeConviction": "ALTA",
-      "claudeScore": 9
+      "claudeScore": 8
     },
     {
       "id": 297,
@@ -10995,10 +10995,10 @@
       "rsi15m": 51.9,
       "rsi1h": 45.8,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=8/6 ts=2026-02-09 02:45 (min1)\nentry=9.1480 tp=9.0565 sl=9.2395\nrsi15m=51.9 rsi1h=45.8\nvol=0.56x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BEARISH er4h=0.18(UP) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR ALTA (score 7) — ✓ Mecha 14.0% limpio (WR 64.2%) | ✓ 2h SHORT AVAX ok en todas horas | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) — ✗ Vol 0.56x bajo (WR 51%) | Vol 0.56x Mecha 14.0% RSI 51.9 2h BEARISH",
+      "claudeResponse": "ENTRAR ALTA (score 6) — ✓ Mecha 14.0% limpio (WR 64.2%) | ✓ 2h SHORT AVAX ok en todas horas | ✓ BTC BEARISH acompaña SHORT AVAX — ✗ Vol 0.56x bajo (WR 51%) | Vol 0.56x Mecha 14.0% RSI 51.9 2h BEARISH",
       "claudeDecision": "ENTRAR",
       "claudeConviction": "ALTA",
-      "claudeScore": 7
+      "claudeScore": 6
     },
     {
       "id": 298,
@@ -11032,10 +11032,10 @@
       "rsi15m": 38.6,
       "rsi1h": 42.3,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=7/6 ts=2026-02-10 14:30 (min7)\nentry=8.7870 tp=8.6991 sl=8.8749\nrsi15m=38.6 rsi1h=42.3\nvol=5.41x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BEARISH er4h=0.11(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,rsi1h_lat+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR ALTA (score 9) — ✓ Vol 5.41x fuerte AVAX (WR 73%) | ✓ Mecha 24.0% moderada | ✓ 14h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) | Vol 5.41x Mecha 24.0% RSI 38.6 14h BEARISH",
+      "claudeResponse": "ENTRAR ALTA (score 8) — ✓ Vol 5.41x fuerte AVAX (WR 73%) | ✓ Mecha 24.0% moderada | ✓ 14h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BEARISH acompaña SHORT AVAX | Vol 5.41x Mecha 24.0% RSI 38.6 14h BEARISH",
       "claudeDecision": "ENTRAR",
       "claudeConviction": "ALTA",
-      "claudeScore": 9
+      "claudeScore": 8
     },
     {
       "id": 299,
@@ -11069,10 +11069,10 @@
       "rsi15m": 63.4,
       "rsi1h": 37,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=7/6 ts=2026-02-11 14:15 (min0)\nentry=8.8440 tp=8.7556 sl=8.9324\nrsi15m=63.4 rsi1h=37.0\nvol=2.99x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BEARISH er4h=0.30(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,rsi1h_lat+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR ALTA (score 12) — ✓ Vol 2.99x fuerte AVAX (WR 73%) | ✓ Mecha 7.3% limpio (WR 64.2%) | ✓ 14h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ RSI 63.4 zona fuerte AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) | Vol 2.99x Mecha 7.3% RSI 63.4 14h BEARISH",
+      "claudeResponse": "ENTRAR ALTA (score 11) — ✓ Vol 2.99x fuerte AVAX (WR 73%) | ✓ Mecha 7.3% limpio (WR 64.2%) | ✓ 14h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ RSI 63.4 zona fuerte AVAX | Vol 2.99x Mecha 7.3% RSI 63.4 14h BEARISH",
       "claudeDecision": "ENTRAR",
       "claudeConviction": "ALTA",
-      "claudeScore": 12
+      "claudeScore": 11
     },
     {
       "id": 300,
@@ -11106,10 +11106,10 @@
       "rsi15m": 58.3,
       "rsi1h": 56.6,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=7/6 ts=2026-02-11 21:30 (min10)\nentry=8.7600 tp=8.6724 sl=8.8476\nrsi15m=58.3 rsi1h=56.6\nvol=1.39x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=N/A smc4h=BEARISH er4h=0.25(DOWN) confluence=true\nreasons=[bb+2,smc+2,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 4) — ✓ Vol 1.39x moderado | ✓ Mecha 35.9% moderada | ✓ 21h SHORT AVAX ok en todas horas | ✓ BTC NEUTRAL neutral | ✓ Mes top AVAX (Nov/Oct/Feb) | Vol 1.39x Mecha 35.9% RSI 58.3 21h NEUTRAL",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "MEDIA",
-      "claudeScore": 4
+      "claudeResponse": "ESPERAR BAJA (score 3) — ✓ Vol 1.39x moderado | ✓ Mecha 35.9% moderada | ✓ 21h SHORT AVAX ok en todas horas | ✓ BTC NEUTRAL neutral | Vol 1.39x Mecha 35.9% RSI 58.3 21h NEUTRAL",
+      "claudeDecision": "ESPERAR",
+      "claudeConviction": "BAJA",
+      "claudeScore": 3
     },
     {
       "id": 301,
@@ -11143,10 +11143,10 @@
       "rsi15m": 44.2,
       "rsi1h": 50.5,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=LONG score=7/6 ts=2026-02-13 05:15 (min1)\nentry=8.7870 tp=8.8749 sl=8.6991\nrsi15m=44.2 rsi1h=50.5\nvol=0.63x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=N/A smc4h=BEARISH er4h=0.13(DOWN) confluence=true\nreasons=[bb+2,smc+2,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 4) — ✓ Mecha 17.2% limpio (WR 64.2%) | ✓ BTC NEUTRAL neutral | ✓ Mes top AVAX (Nov/Oct/Feb) — ✗ Vol 0.63x bajo (WR 51%) | ✗ 5h LONG AVAX fuera de ventana óptima | Vol 0.63x Mecha 17.2% RSI 44.2 5h NEUTRAL",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "MEDIA",
-      "claudeScore": 4
+      "claudeResponse": "ESPERAR BAJA (score 3) — ✓ Mecha 17.2% limpio (WR 64.2%) | ✓ BTC NEUTRAL neutral — ✗ Vol 0.63x bajo (WR 51%) | ✗ 5h LONG AVAX fuera de ventana óptima | Vol 0.63x Mecha 17.2% RSI 44.2 5h NEUTRAL",
+      "claudeDecision": "ESPERAR",
+      "claudeConviction": "BAJA",
+      "claudeScore": 3
     },
     {
       "id": 302,
@@ -11217,10 +11217,10 @@
       "rsi15m": 60.9,
       "rsi1h": 47,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=6/6 ts=2026-02-16 12:30 (min0)\nentry=9.3250 tp=9.2317 sl=9.4182\nrsi15m=60.9 rsi1h=47.0\nvol=4.34x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BULLISH smc4h=BULLISH er4h=0.13(UP) confluence=true\nreasons=[bb+2,smc+2,rsi1h_lat+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR ALTA (score 8) — ✓ Vol 4.34x fuerte AVAX (WR 73%) | ✓ Mecha 22.2% moderada | ✓ 12h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BULLISH neutral | ✓ RSI 60.9 zona fuerte AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) | Vol 4.34x Mecha 22.2% RSI 60.9 12h BULLISH",
+      "claudeResponse": "ENTRAR ALTA (score 7) — ✓ Vol 4.34x fuerte AVAX (WR 73%) | ✓ Mecha 22.2% moderada | ✓ 12h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BULLISH neutral | ✓ RSI 60.9 zona fuerte AVAX | Vol 4.34x Mecha 22.2% RSI 60.9 12h BULLISH",
       "claudeDecision": "ENTRAR",
       "claudeConviction": "ALTA",
-      "claudeScore": 8
+      "claudeScore": 7
     },
     {
       "id": 304,
@@ -11328,10 +11328,10 @@
       "rsi15m": 57.4,
       "rsi1h": 53.5,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=7/6 ts=2026-02-18 15:45 (min0)\nentry=9.1630 tp=9.0714 sl=9.2546\nrsi15m=57.4 rsi1h=53.5\nvol=1.41x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BULLISH smc4h=BULLISH er4h=0.37(DOWN) confluence=true\nreasons=[bb+2,smc+2,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR ALTA (score 7) — ✓ Vol 1.41x moderado | ✓ Mecha 5.9% limpio (WR 64.2%) | ✓ 15h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BULLISH neutral | ✓ Mes top AVAX (Nov/Oct/Feb) | Vol 1.41x Mecha 5.9% RSI 57.4 15h BULLISH",
+      "claudeResponse": "ENTRAR ALTA (score 6) — ✓ Vol 1.41x moderado | ✓ Mecha 5.9% limpio (WR 64.2%) | ✓ 15h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BULLISH neutral | Vol 1.41x Mecha 5.9% RSI 57.4 15h BULLISH",
       "claudeDecision": "ENTRAR",
       "claudeConviction": "ALTA",
-      "claudeScore": 7
+      "claudeScore": 6
     },
     {
       "id": 307,
@@ -11365,10 +11365,10 @@
       "rsi15m": 60.3,
       "rsi1h": 60.8,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=7/6 ts=2026-02-20 00:30 (min0)\nentry=8.9530 tp=8.8635 sl=9.0425\nrsi15m=60.3 rsi1h=60.8\nvol=1.55x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BULLISH smc4h=BULLISH er4h=0.16(DOWN) confluence=true\nreasons=[bb+2,smc+2,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR ALTA (score 6) — ✓ Vol 1.55x bueno (WR 58-60%) | ✓ Mecha 21.6% moderada | ✓ 0h SHORT AVAX ok en todas horas | ✓ BTC BULLISH neutral | ✓ RSI 60.3 zona fuerte AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) | Vol 1.55x Mecha 21.6% RSI 60.3 0h BULLISH",
+      "claudeResponse": "ENTRAR MEDIA (score 5) — ✓ Vol 1.55x bueno (WR 58-60%) | ✓ Mecha 21.6% moderada | ✓ 0h SHORT AVAX ok en todas horas | ✓ BTC BULLISH neutral | ✓ RSI 60.3 zona fuerte AVAX | Vol 1.55x Mecha 21.6% RSI 60.3 0h BULLISH",
       "claudeDecision": "ENTRAR",
-      "claudeConviction": "ALTA",
-      "claudeScore": 6
+      "claudeConviction": "MEDIA",
+      "claudeScore": 5
     },
     {
       "id": 308,
@@ -11402,10 +11402,10 @@
       "rsi15m": 49.8,
       "rsi1h": 37.8,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=8/6 ts=2026-02-23 06:15 (min3)\nentry=8.5230 tp=8.4378 sl=8.6082\nrsi15m=49.8 rsi1h=37.8\nvol=0.64x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BULLISH er4h=0.19(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 5) — ✓ Mecha 30.2% moderada | ✓ 6h SHORT AVAX ok en todas horas | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) — ✗ Vol 0.64x bajo (WR 51%) | Vol 0.64x Mecha 30.2% RSI 49.8 6h BEARISH",
+      "claudeResponse": "ENTRAR MEDIA (score 4) — ✓ Mecha 30.2% moderada | ✓ 6h SHORT AVAX ok en todas horas | ✓ BTC BEARISH acompaña SHORT AVAX — ✗ Vol 0.64x bajo (WR 51%) | Vol 0.64x Mecha 30.2% RSI 49.8 6h BEARISH",
       "claudeDecision": "ENTRAR",
       "claudeConviction": "MEDIA",
-      "claudeScore": 5
+      "claudeScore": 4
     },
     {
       "id": 309,
@@ -11439,10 +11439,10 @@
       "rsi15m": 57.3,
       "rsi1h": 47.9,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=8/6 ts=2026-02-24 16:15 (min1)\nentry=8.3790 tp=8.2952 sl=8.4628\nrsi15m=57.3 rsi1h=47.9\nvol=0.91x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BEARISH er4h=0.53(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR ALTA (score 6) — ✓ Mecha 24.0% moderada | ✓ 16h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) — ✗ Vol 0.91x bajo (WR 51%) | Vol 0.91x Mecha 24.0% RSI 57.3 16h BEARISH",
+      "claudeResponse": "ENTRAR MEDIA (score 5) — ✓ Mecha 24.0% moderada | ✓ 16h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BEARISH acompaña SHORT AVAX — ✗ Vol 0.91x bajo (WR 51%) | Vol 0.91x Mecha 24.0% RSI 57.3 16h BEARISH",
       "claudeDecision": "ENTRAR",
-      "claudeConviction": "ALTA",
-      "claudeScore": 6
+      "claudeConviction": "MEDIA",
+      "claudeScore": 5
     },
     {
       "id": 310,
@@ -11476,10 +11476,10 @@
       "rsi15m": 44.6,
       "rsi1h": 39.1,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=8/6 ts=2026-02-28 13:15 (min2)\nentry=8.5410 tp=8.4556 sl=8.6264\nrsi15m=44.6 rsi1h=39.1\nvol=1.11x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BULLISH er4h=0.02(UP) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR ALTA (score 7) — ✓ Vol 1.11x moderado | ✓ Mecha 35.8% moderada | ✓ 13h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) | Vol 1.11x Mecha 35.8% RSI 44.6 13h BEARISH",
+      "claudeResponse": "ENTRAR ALTA (score 6) — ✓ Vol 1.11x moderado | ✓ Mecha 35.8% moderada | ✓ 13h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BEARISH acompaña SHORT AVAX | Vol 1.11x Mecha 35.8% RSI 44.6 13h BEARISH",
       "claudeDecision": "ENTRAR",
       "claudeConviction": "ALTA",
-      "claudeScore": 7
+      "claudeScore": 6
     },
     {
       "id": 311,
@@ -11513,10 +11513,10 @@
       "rsi15m": 59.1,
       "rsi1h": 36.4,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=7/6 ts=2026-02-28 14:00 (min2)\nentry=8.6530 tp=8.5665 sl=8.7395\nrsi15m=59.1 rsi1h=36.4\nvol=2.54x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BULLISH er4h=0.02(UP) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,rsi1h_lat+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR ALTA (score 8) — ✓ Vol 2.54x fuerte AVAX (WR 73%) | ✓ 14h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) — ✗ Mecha 45.7% spike 40-60% | Vol 2.54x Mecha 45.7% RSI 59.1 14h BEARISH",
+      "claudeResponse": "ENTRAR ALTA (score 7) — ✓ Vol 2.54x fuerte AVAX (WR 73%) | ✓ 14h óptimo SHORT AVAX (WR 60-68%) | ✓ BTC BEARISH acompaña SHORT AVAX — ✗ Mecha 45.7% spike 40-60% | Vol 2.54x Mecha 45.7% RSI 59.1 14h BEARISH",
       "claudeDecision": "ENTRAR",
       "claudeConviction": "ALTA",
-      "claudeScore": 8
+      "claudeScore": 7
     },
     {
       "id": 312,
@@ -11550,10 +11550,10 @@
       "rsi15m": 69.6,
       "rsi1h": 59.7,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=8/6 ts=2026-02-28 19:45 (min1)\nentry=8.9360 tp=8.8466 sl=9.0254\nrsi15m=69.6 rsi1h=59.7\nvol=0.79x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BEARISH er4h=0.01(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR ALTA (score 6) — ✓ Mecha 31.4% moderada | ✓ 19h SHORT AVAX ok en todas horas | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ RSI 69.6 zona fuerte AVAX | ✓ Mes top AVAX (Nov/Oct/Feb) — ✗ Vol 0.79x bajo (WR 51%) | Vol 0.79x Mecha 31.4% RSI 69.6 19h BEARISH",
+      "claudeResponse": "ENTRAR MEDIA (score 5) — ✓ Mecha 31.4% moderada | ✓ 19h SHORT AVAX ok en todas horas | ✓ BTC BEARISH acompaña SHORT AVAX | ✓ RSI 69.6 zona fuerte AVAX — ✗ Vol 0.79x bajo (WR 51%) | Vol 0.79x Mecha 31.4% RSI 69.6 19h BEARISH",
       "claudeDecision": "ENTRAR",
-      "claudeConviction": "ALTA",
-      "claudeScore": 6
+      "claudeConviction": "MEDIA",
+      "claudeScore": 5
     },
     {
       "id": 313,
@@ -12993,10 +12993,10 @@
       "rsi15m": 49.9,
       "rsi1h": 33.8,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=6/6 ts=2026-03-29 20:30 (min0)\nentry=8.6620 tp=8.5754 sl=8.7486\nrsi15m=49.9 rsi1h=33.8\nvol=0.34x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BULLISH smc4h=BULLISH er4h=0.41(DOWN) confluence=true\nreasons=[bb+2,smc+2,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "VETO — AVAX vol<0.5x — WR 22.2%, -$10/365d",
-      "claudeDecision": "SKIP",
-      "claudeConviction": "VETO",
-      "claudeScore": -99
+      "claudeResponse": "ENTRAR MEDIA (score 4) — ✓ Mecha 6.5% limpio (WR 64.2%) | ✓ 20h SHORT AVAX ok en todas horas | ✓ BTC BULLISH neutral — ✗ Vol 0.34x bajo (WR 51%) | Vol 0.34x Mecha 6.5% RSI 49.9 20h BULLISH",
+      "claudeDecision": "ENTRAR",
+      "claudeConviction": "MEDIA",
+      "claudeScore": 4
     },
     {
       "id": 352,
@@ -13067,10 +13067,10 @@
       "rsi15m": 60.1,
       "rsi1h": 58.2,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=7/6 ts=2026-03-30 02:15 (min0)\nentry=8.7670 tp=8.6793 sl=8.8547\nrsi15m=60.1 rsi1h=58.2\nvol=0.41x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BULLISH smc4h=BULLISH er4h=0.14(DOWN) confluence=true\nreasons=[bb+2,smc+2,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "VETO — AVAX vol<0.5x — WR 22.2%, -$10/365d",
-      "claudeDecision": "SKIP",
-      "claudeConviction": "VETO",
-      "claudeScore": -99
+      "claudeResponse": "ENTRAR MEDIA (score 5) — ✓ Mecha 19.0% limpio (WR 64.2%) | ✓ 2h SHORT AVAX ok en todas horas | ✓ BTC BULLISH neutral | ✓ RSI 60.1 zona fuerte AVAX — ✗ Vol 0.41x bajo (WR 51%) | Vol 0.41x Mecha 19.0% RSI 60.1 2h BULLISH",
+      "claudeDecision": "ENTRAR",
+      "claudeConviction": "MEDIA",
+      "claudeScore": 5
     },
     {
       "id": 354,
@@ -14954,10 +14954,10 @@
       "rsi15m": 56.6,
       "rsi1h": 44.7,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=AVAXUSDT dir=SHORT score=7/6 ts=2026-05-10 06:45 (min8)\nentry=9.9390 tp=9.8396 sl=10.0384\nrsi15m=56.6 rsi1h=44.7\nvol=0.49x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BULLISH smc4h=BULLISH er4h=0.19(UP) confluence=true\nreasons=[bb+2,smc+2,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "VETO — AVAX vol<0.5x — WR 22.2%, -$10/365d",
-      "claudeDecision": "SKIP",
-      "claudeConviction": "VETO",
-      "claudeScore": -99
+      "claudeResponse": "ESPERAR BAJA (score 2) — ✓ Mecha 38.5% moderada | ✓ 6h SHORT AVAX ok en todas horas | ✓ BTC BULLISH neutral — ✗ Vol 0.49x bajo (WR 51%) | Vol 0.49x Mecha 38.5% RSI 56.6 6h BULLISH",
+      "claudeDecision": "ESPERAR",
+      "claudeConviction": "BAJA",
+      "claudeScore": 2
     },
     {
       "id": 405,

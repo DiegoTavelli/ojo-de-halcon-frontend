@@ -43,9 +43,9 @@
       "rsi15m": 49,
       "rsi1h": 47.8,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=DOTUSDT dir=LONG score=10/6 ts=2025-05-11 16:15 (fallback)\nentry=5.0570 tp=5.1076 sl=5.0064\nrsi15m=49.0 rsi1h=47.8\nvol=1.13x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=BULLISH smc4h=N/A er4h=0.51(UP) confluence=true\nreasons=[bb+2,smc+2,btc_bull+3,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 2) — ✓ Mecha 38% moderada | ✓ Vol 1.13x normal | ✓ RSI 49.0 zona media | Vol 1.13x Mecha 37.7% RSI 49.0 16h BULLISH",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "MEDIA",
+      "claudeResponse": "ESPERAR BAJA (score 2) — ✓ Mecha 38% moderada | ✓ Vol 1.13x normal | ✓ RSI 49.0 zona media | Vol 1.13x Mecha 37.7% RSI 49.0 16h BULLISH",
+      "claudeDecision": "ESPERAR",
+      "claudeConviction": "BAJA",
       "claudeScore": 2
     },
     {
@@ -524,9 +524,9 @@
       "rsi15m": 42.4,
       "rsi1h": 36.2,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=DOTUSDT dir=LONG score=10/6 ts=2025-05-23 19:00 (min5)\nentry=4.7020 tp=4.7490 sl=4.6550\nrsi15m=42.4 rsi1h=36.2\nvol=0.94x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=BULLISH smc4h=BEARISH er4h=0.11(UP) confluence=true\nreasons=[bb+2,smc+2,btc_bull+3,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 2) — ✓ Mecha 27% limpia (WR 66%) | ✓ Vol 0.94x normal — ✗ RSI 42.4 neutro | Vol 0.94x Mecha 26.8% RSI 42.4 19h BULLISH",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "MEDIA",
+      "claudeResponse": "ESPERAR BAJA (score 2) — ✓ Mecha 27% limpia (WR 66%) | ✓ Vol 0.94x normal — ✗ RSI 42.4 neutro | Vol 0.94x Mecha 26.8% RSI 42.4 19h BULLISH",
+      "claudeDecision": "ESPERAR",
+      "claudeConviction": "BAJA",
       "claudeScore": 2
     },
     {
@@ -820,9 +820,9 @@
       "rsi15m": 41.1,
       "rsi1h": 41,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=DOTUSDT dir=LONG score=10/6 ts=2025-05-28 15:15 (min0)\nentry=4.4840 tp=4.5288 sl=4.4392\nrsi15m=41.1 rsi1h=41.0\nvol=0.91x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=BULLISH smc4h=BEARISH er4h=0.02(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bull+3,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 2) — ✓ Mecha 5% limpia (WR 66%) | ✓ Vol 0.91x normal — ✗ RSI 41.1 neutro | Vol 0.91x Mecha 5.3% RSI 41.1 15h BULLISH",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "MEDIA",
+      "claudeResponse": "ESPERAR BAJA (score 2) — ✓ Mecha 5% limpia (WR 66%) | ✓ Vol 0.91x normal — ✗ RSI 41.1 neutro | Vol 0.91x Mecha 5.3% RSI 41.1 15h BULLISH",
+      "claudeDecision": "ESPERAR",
+      "claudeConviction": "BAJA",
       "claudeScore": 2
     },
     {
@@ -857,9 +857,9 @@
       "rsi15m": 42,
       "rsi1h": 36.4,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=DOTUSDT dir=LONG score=10/6 ts=2025-05-28 19:00 (min0)\nentry=4.4610 tp=4.5056 sl=4.4164\nrsi15m=42.0 rsi1h=36.4\nvol=0.81x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=BULLISH smc4h=BEARISH er4h=0.03(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bull+3,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 2) — ✓ Mecha 10% limpia (WR 66%) | ✓ Vol 0.81x normal — ✗ RSI 42.0 neutro | Vol 0.81x Mecha 10.0% RSI 42.0 19h BULLISH",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "MEDIA",
+      "claudeResponse": "ESPERAR BAJA (score 2) — ✓ Mecha 10% limpia (WR 66%) | ✓ Vol 0.81x normal — ✗ RSI 42.0 neutro | Vol 0.81x Mecha 10.0% RSI 42.0 19h BULLISH",
+      "claudeDecision": "ESPERAR",
+      "claudeConviction": "BAJA",
       "claudeScore": 2
     },
     {
@@ -1301,9 +1301,9 @@
       "rsi15m": 44.8,
       "rsi1h": 53.7,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=DOTUSDT dir=LONG score=9/6 ts=2025-06-03 20:30 (min6)\nentry=4.1460 tp=4.1875 sl=4.1045\nrsi15m=44.8 rsi1h=53.7\nvol=2.34x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=BULLISH smc4h=BEARISH er4h=0.11(UP) confluence=true\nreasons=[bb+2,smc+2,btc_bull+3,rsi1h_lat+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 2) — ✓ Mecha 49% moderada | ✓ Vol 2.34x elevado — ✗ RSI 44.8 neutro | Vol 2.34x Mecha 48.9% RSI 44.8 20h BULLISH",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "MEDIA",
+      "claudeResponse": "ESPERAR BAJA (score 2) — ✓ Mecha 49% moderada | ✓ Vol 2.34x elevado — ✗ RSI 44.8 neutro | Vol 2.34x Mecha 48.9% RSI 44.8 20h BULLISH",
+      "claudeDecision": "ESPERAR",
+      "claudeConviction": "BAJA",
       "claudeScore": 2
     },
     {
@@ -2041,9 +2041,9 @@
       "rsi15m": 44.9,
       "rsi1h": 39.1,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=DOTUSDT dir=LONG score=10/6 ts=2025-07-01 13:15 (min0)\nentry=3.3140 tp=3.3471 sl=3.2809\nrsi15m=44.9 rsi1h=39.1\nvol=1.06x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=BULLISH smc4h=BULLISH er4h=0.04(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bull+3,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 2) — ✓ Mecha 12% limpia (WR 66%) | ✓ Vol 1.06x normal — ✗ RSI 44.9 neutro | Vol 1.06x Mecha 11.8% RSI 44.9 13h BULLISH",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "MEDIA",
+      "claudeResponse": "ESPERAR BAJA (score 2) — ✓ Mecha 12% limpia (WR 66%) | ✓ Vol 1.06x normal — ✗ RSI 44.9 neutro | Vol 1.06x Mecha 11.8% RSI 44.9 13h BULLISH",
+      "claudeDecision": "ESPERAR",
+      "claudeConviction": "BAJA",
       "claudeScore": 2
     },
     {
@@ -2337,9 +2337,9 @@
       "rsi15m": 30.4,
       "rsi1h": 19.4,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=DOTUSDT dir=LONG score=8/6 ts=2025-07-04 14:15 (min9)\nentry=3.3860 tp=3.4199 sl=3.3521\nrsi15m=30.4 rsi1h=19.4\nvol=2.54x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=BULLISH smc4h=BULLISH er4h=0.00(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bull+3,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 2) — ✓ Vol 2.54x elevado | ✓ RSI 30.4 sobrevendido — favorece LONG — ✗ Mecha 65% alta — señal débil | Vol 2.54x Mecha 64.7% RSI 30.4 14h BULLISH",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "MEDIA",
+      "claudeResponse": "ESPERAR BAJA (score 2) — ✓ Vol 2.54x elevado | ✓ RSI 30.4 sobrevendido — favorece LONG — ✗ Mecha 65% alta — señal débil | Vol 2.54x Mecha 64.7% RSI 30.4 14h BULLISH",
+      "claudeDecision": "ESPERAR",
+      "claudeConviction": "BAJA",
       "claudeScore": 2
     },
     {
@@ -2411,9 +2411,9 @@
       "rsi15m": 40.7,
       "rsi1h": 51.7,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=DOTUSDT dir=LONG score=10/6 ts=2025-07-07 06:45 (min1)\nentry=3.3890 tp=3.4229 sl=3.3551\nrsi15m=40.7 rsi1h=51.7\nvol=1.00x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=BULLISH smc4h=BULLISH er4h=0.34(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bull+3,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 2) — ✓ Mecha 17% limpia (WR 66%) | ✓ Vol 1.00x normal — ✗ RSI 40.7 neutro | Vol 1.00x Mecha 16.7% RSI 40.7 6h BULLISH",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "MEDIA",
+      "claudeResponse": "ESPERAR BAJA (score 2) — ✓ Mecha 17% limpia (WR 66%) | ✓ Vol 1.00x normal — ✗ RSI 40.7 neutro | Vol 1.00x Mecha 16.7% RSI 40.7 6h BULLISH",
+      "claudeDecision": "ESPERAR",
+      "claudeConviction": "BAJA",
       "claudeScore": 2
     },
     {
@@ -2707,9 +2707,9 @@
       "rsi15m": 39.6,
       "rsi1h": 46.1,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=DOTUSDT dir=LONG score=6/6 ts=2025-07-17 16:30 (min11)\nentry=4.1440 tp=4.1854 sl=4.1026\nrsi15m=39.6 rsi1h=46.1\nvol=2.05x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=N/A smc4h=BULLISH er4h=0.04(UP) confluence=true\nreasons=[bb+2,smc+2,rsi1h_lat+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 2) — ✓ Vol 2.05x elevado | ✓ RSI 39.6 sobrevendido — favorece LONG — ✗ Mecha 60% alta — señal débil | Vol 2.05x Mecha 59.6% RSI 39.6 16h NEUTRAL",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "MEDIA",
+      "claudeResponse": "ESPERAR BAJA (score 2) — ✓ Vol 2.05x elevado | ✓ RSI 39.6 sobrevendido — favorece LONG — ✗ Mecha 60% alta — señal débil | Vol 2.05x Mecha 59.6% RSI 39.6 16h NEUTRAL",
+      "claudeDecision": "ESPERAR",
+      "claudeConviction": "BAJA",
       "claudeScore": 2
     },
     {
@@ -2744,9 +2744,9 @@
       "rsi15m": 30.7,
       "rsi1h": 40.7,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=DOTUSDT dir=LONG score=9/6 ts=2025-07-18 20:30 (min1)\nentry=4.1720 tp=4.2137 sl=4.1303\nrsi15m=30.7 rsi1h=40.7\nvol=2.73x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=BULLISH smc4h=BULLISH er4h=0.23(UP) confluence=true\nreasons=[bb+2,smc+2,btc_bull+3,rsi1h_lat+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 2) — ✓ Vol 2.73x elevado | ✓ RSI 30.7 sobrevendido — favorece LONG — ✗ Mecha 69% alta — señal débil | Vol 2.73x Mecha 69.4% RSI 30.7 20h BULLISH",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "MEDIA",
+      "claudeResponse": "ESPERAR BAJA (score 2) — ✓ Vol 2.73x elevado | ✓ RSI 30.7 sobrevendido — favorece LONG — ✗ Mecha 69% alta — señal débil | Vol 2.73x Mecha 69.4% RSI 30.7 20h BULLISH",
+      "claudeDecision": "ESPERAR",
+      "claudeConviction": "BAJA",
       "claudeScore": 2
     },
     {
@@ -2892,9 +2892,9 @@
       "rsi15m": 42.7,
       "rsi1h": 51,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=DOTUSDT dir=LONG score=9/6 ts=2025-07-22 01:15 (min4)\nentry=4.4070 tp=4.4511 sl=4.3629\nrsi15m=42.7 rsi1h=51.0\nvol=4.85x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=BULLISH smc4h=BULLISH er4h=0.16(UP) confluence=true\nreasons=[bb+2,smc+2,btc_bull+3,rsi1h_lat+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 2) — ✓ Mecha 43% moderada | ✓ Vol 4.85x elevado — ✗ RSI 42.7 neutro | Vol 4.85x Mecha 42.9% RSI 42.7 1h BULLISH",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "MEDIA",
+      "claudeResponse": "ESPERAR BAJA (score 2) — ✓ Mecha 43% moderada | ✓ Vol 4.85x elevado — ✗ RSI 42.7 neutro | Vol 4.85x Mecha 42.9% RSI 42.7 1h BULLISH",
+      "claudeDecision": "ESPERAR",
+      "claudeConviction": "BAJA",
       "claudeScore": 2
     },
     {
@@ -3299,9 +3299,9 @@
       "rsi15m": 36.4,
       "rsi1h": 38.6,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=DOTUSDT dir=LONG score=9/6 ts=2025-08-11 10:15 (min6)\nentry=4.0390 tp=4.0794 sl=3.9986\nrsi15m=36.4 rsi1h=38.6\nvol=2.16x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=BULLISH smc4h=BULLISH er4h=0.06(UP) confluence=true\nreasons=[bb+2,smc+2,btc_bull+3,rsi1h_lat+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 2) — ✓ Vol 2.16x elevado | ✓ RSI 36.4 sobrevendido — favorece LONG — ✗ Mecha 62% alta — señal débil | Vol 2.16x Mecha 61.5% RSI 36.4 10h BULLISH",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "MEDIA",
+      "claudeResponse": "ESPERAR BAJA (score 2) — ✓ Vol 2.16x elevado | ✓ RSI 36.4 sobrevendido — favorece LONG — ✗ Mecha 62% alta — señal débil | Vol 2.16x Mecha 61.5% RSI 36.4 10h BULLISH",
+      "claudeDecision": "ESPERAR",
+      "claudeConviction": "BAJA",
       "claudeScore": 2
     },
     {
@@ -3447,9 +3447,9 @@
       "rsi15m": 31.3,
       "rsi1h": 33,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=DOTUSDT dir=LONG score=8/6 ts=2025-08-14 13:00 (min9)\nentry=4.0090 tp=4.0491 sl=3.9689\nrsi15m=31.3 rsi1h=33.0\nvol=4.21x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=BULLISH smc4h=BEARISH er4h=0.02(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bull+3,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 2) — ✓ Vol 4.21x elevado | ✓ RSI 31.3 sobrevendido — favorece LONG — ✗ Mecha 61% alta — señal débil | Vol 4.21x Mecha 61.2% RSI 31.3 13h BULLISH",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "MEDIA",
+      "claudeResponse": "ESPERAR BAJA (score 2) — ✓ Vol 4.21x elevado | ✓ RSI 31.3 sobrevendido — favorece LONG — ✗ Mecha 61% alta — señal débil | Vol 4.21x Mecha 61.2% RSI 31.3 13h BULLISH",
+      "claudeDecision": "ESPERAR",
+      "claudeConviction": "BAJA",
       "claudeScore": 2
     },
     {
@@ -3928,9 +3928,9 @@
       "rsi15m": 47,
       "rsi1h": 53.1,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=DOTUSDT dir=LONG score=10/6 ts=2025-08-27 08:45 (min8)\nentry=3.8550 tp=3.8935 sl=3.8165\nrsi15m=47.0 rsi1h=53.1\nvol=1.11x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=BULLISH smc4h=BULLISH er4h=0.30(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bull+3,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 2) — ✓ Mecha 47% moderada | ✓ Vol 1.11x normal | ✓ RSI 47.0 zona media | Vol 1.11x Mecha 46.9% RSI 47.0 8h BULLISH",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "MEDIA",
+      "claudeResponse": "ESPERAR BAJA (score 2) — ✓ Mecha 47% moderada | ✓ Vol 1.11x normal | ✓ RSI 47.0 zona media | Vol 1.11x Mecha 46.9% RSI 47.0 8h BULLISH",
+      "claudeDecision": "ESPERAR",
+      "claudeConviction": "BAJA",
       "claudeScore": 2
     },
     {
@@ -4076,9 +4076,9 @@
       "rsi15m": 42.6,
       "rsi1h": 48.5,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=DOTUSDT dir=LONG score=9/6 ts=2025-08-29 06:30 (min11)\nentry=3.8990 tp=3.9380 sl=3.8600\nrsi15m=42.6 rsi1h=48.5\nvol=2.96x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=BULLISH smc4h=BULLISH er4h=0.09(UP) confluence=true\nreasons=[bb+2,smc+2,btc_bull+3,rsi1h_lat+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 2) — ✓ Mecha 44% moderada | ✓ Vol 2.96x elevado — ✗ RSI 42.6 neutro | Vol 2.96x Mecha 44.0% RSI 42.6 6h BULLISH",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "MEDIA",
+      "claudeResponse": "ESPERAR BAJA (score 2) — ✓ Mecha 44% moderada | ✓ Vol 2.96x elevado — ✗ RSI 42.6 neutro | Vol 2.96x Mecha 44.0% RSI 42.6 6h BULLISH",
+      "claudeDecision": "ESPERAR",
+      "claudeConviction": "BAJA",
       "claudeScore": 2
     },
     {
@@ -4483,9 +4483,9 @@
       "rsi15m": 31,
       "rsi1h": 55.6,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=DOTUSDT dir=LONG score=10/6 ts=2025-09-14 01:15 (min13)\nentry=4.4180 tp=4.4622 sl=4.3738\nrsi15m=31.0 rsi1h=55.6\nvol=1.61x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=BULLISH smc4h=BULLISH er4h=0.24(UP) confluence=true\nreasons=[bb+2,smc+2,btc_bull+3,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 2) — ✓ Vol 1.61x elevado | ✓ RSI 31.0 sobrevendido — favorece LONG — ✗ Mecha 50% alta — señal débil | Vol 1.61x Mecha 50.0% RSI 31.0 1h BULLISH",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "MEDIA",
+      "claudeResponse": "ESPERAR BAJA (score 2) — ✓ Vol 1.61x elevado | ✓ RSI 31.0 sobrevendido — favorece LONG — ✗ Mecha 50% alta — señal débil | Vol 1.61x Mecha 50.0% RSI 31.0 1h BULLISH",
+      "claudeDecision": "ESPERAR",
+      "claudeConviction": "BAJA",
       "claudeScore": 2
     },
     {
@@ -4557,9 +4557,9 @@
       "rsi15m": 33.7,
       "rsi1h": 36.2,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=DOTUSDT dir=LONG score=9/6 ts=2025-09-14 12:45 (min0)\nentry=4.3470 tp=4.3905 sl=4.3035\nrsi15m=33.7 rsi1h=36.2\nvol=2.16x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=BULLISH smc4h=BULLISH er4h=0.10(UP) confluence=true\nreasons=[bb+2,smc+2,btc_bull+3,rsi1h_lat+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 2) — ✓ Vol 2.16x elevado | ✓ RSI 33.7 sobrevendido — favorece LONG — ✗ Mecha 58% alta — señal débil | Vol 2.16x Mecha 57.6% RSI 33.7 12h BULLISH",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "MEDIA",
+      "claudeResponse": "ESPERAR BAJA (score 2) — ✓ Vol 2.16x elevado | ✓ RSI 33.7 sobrevendido — favorece LONG — ✗ Mecha 58% alta — señal débil | Vol 2.16x Mecha 57.6% RSI 33.7 12h BULLISH",
+      "claudeDecision": "ESPERAR",
+      "claudeConviction": "BAJA",
       "claudeScore": 2
     },
     {
@@ -4594,9 +4594,9 @@
       "rsi15m": 36.2,
       "rsi1h": 29.9,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=DOTUSDT dir=LONG score=9/6 ts=2025-09-14 14:45 (min9)\nentry=4.3000 tp=4.3430 sl=4.2570\nrsi15m=36.2 rsi1h=29.9\nvol=1.68x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=BULLISH smc4h=BULLISH er4h=0.10(UP) confluence=true\nreasons=[bb+2,smc+2,btc_bull+3,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 2) — ✓ Vol 1.68x elevado | ✓ RSI 36.2 sobrevendido — favorece LONG — ✗ Mecha 51% alta — señal débil | Vol 1.68x Mecha 51.2% RSI 36.2 14h BULLISH",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "MEDIA",
+      "claudeResponse": "ESPERAR BAJA (score 2) — ✓ Vol 1.68x elevado | ✓ RSI 36.2 sobrevendido — favorece LONG — ✗ Mecha 51% alta — señal débil | Vol 1.68x Mecha 51.2% RSI 36.2 14h BULLISH",
+      "claudeDecision": "ESPERAR",
+      "claudeConviction": "BAJA",
       "claudeScore": 2
     },
     {
@@ -4816,9 +4816,9 @@
       "rsi15m": 44.3,
       "rsi1h": 48.3,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=DOTUSDT dir=LONG score=10/6 ts=2025-09-17 16:15 (min1)\nentry=4.1460 tp=4.1875 sl=4.1045\nrsi15m=44.3 rsi1h=48.3\nvol=1.80x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=BULLISH smc4h=BULLISH er4h=0.12(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bull+3,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 2) — ✓ Mecha 39% moderada | ✓ Vol 1.80x elevado — ✗ RSI 44.3 neutro | Vol 1.80x Mecha 39.3% RSI 44.3 16h BULLISH",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "MEDIA",
+      "claudeResponse": "ESPERAR BAJA (score 2) — ✓ Mecha 39% moderada | ✓ Vol 1.80x elevado — ✗ RSI 44.3 neutro | Vol 1.80x Mecha 39.3% RSI 44.3 16h BULLISH",
+      "claudeDecision": "ESPERAR",
+      "claudeConviction": "BAJA",
       "claudeScore": 2
     },
     {
@@ -4927,9 +4927,9 @@
       "rsi15m": 33.8,
       "rsi1h": 37.1,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=DOTUSDT dir=LONG score=10/6 ts=2025-09-19 15:15 (min0)\nentry=4.4530 tp=4.4975 sl=4.4085\nrsi15m=33.8 rsi1h=37.1\nvol=1.93x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=BULLISH smc4h=BULLISH er4h=0.28(UP) confluence=true\nreasons=[bb+2,smc+2,btc_bull+3,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 2) — ✓ Vol 1.93x elevado | ✓ RSI 33.8 sobrevendido — favorece LONG — ✗ Mecha 66% alta — señal débil | Vol 1.93x Mecha 65.7% RSI 33.8 15h BULLISH",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "MEDIA",
+      "claudeResponse": "ESPERAR BAJA (score 2) — ✓ Vol 1.93x elevado | ✓ RSI 33.8 sobrevendido — favorece LONG — ✗ Mecha 66% alta — señal débil | Vol 1.93x Mecha 65.7% RSI 33.8 15h BULLISH",
+      "claudeDecision": "ESPERAR",
+      "claudeConviction": "BAJA",
       "claudeScore": 2
     },
     {
@@ -5001,9 +5001,9 @@
       "rsi15m": 36.6,
       "rsi1h": 37.2,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=DOTUSDT dir=LONG score=9/6 ts=2025-09-20 02:15 (min7)\nentry=4.3160 tp=4.3592 sl=4.2728\nrsi15m=36.6 rsi1h=37.2\nvol=2.28x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=BULLISH smc4h=BULLISH er4h=0.06(UP) confluence=true\nreasons=[bb+2,smc+2,btc_bull+3,rsi1h_lat+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 2) — ✓ Vol 2.28x elevado | ✓ RSI 36.6 sobrevendido — favorece LONG — ✗ Mecha 61% alta — señal débil | Vol 2.28x Mecha 60.5% RSI 36.6 2h BULLISH",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "MEDIA",
+      "claudeResponse": "ESPERAR BAJA (score 2) — ✓ Vol 2.28x elevado | ✓ RSI 36.6 sobrevendido — favorece LONG — ✗ Mecha 61% alta — señal débil | Vol 2.28x Mecha 60.5% RSI 36.6 2h BULLISH",
+      "claudeDecision": "ESPERAR",
+      "claudeConviction": "BAJA",
       "claudeScore": 2
     },
     {
@@ -5149,9 +5149,9 @@
       "rsi15m": 43.1,
       "rsi1h": 50.1,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=DOTUSDT dir=LONG score=10/6 ts=2025-09-24 19:45 (min2)\nentry=4.0260 tp=4.0663 sl=3.9857\nrsi15m=43.1 rsi1h=50.1\nvol=0.63x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=BULLISH smc4h=BULLISH er4h=0.35(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bull+3,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 2) — ✓ Mecha 19% limpia (WR 66%) | ✓ Vol 0.63x normal — ✗ RSI 43.1 neutro | Vol 0.63x Mecha 19.2% RSI 43.1 19h BULLISH",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "MEDIA",
+      "claudeResponse": "ESPERAR BAJA (score 2) — ✓ Mecha 19% limpia (WR 66%) | ✓ Vol 0.63x normal — ✗ RSI 43.1 neutro | Vol 0.63x Mecha 19.2% RSI 43.1 19h BULLISH",
+      "claudeDecision": "ESPERAR",
+      "claudeConviction": "BAJA",
       "claudeScore": 2
     },
     {
@@ -6407,9 +6407,9 @@
       "rsi15m": 41.1,
       "rsi1h": 24.9,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=DOTUSDT dir=LONG score=9/6 ts=2025-10-22 20:30 (min6)\nentry=2.9270 tp=2.9563 sl=2.8977\nrsi15m=41.1 rsi1h=24.9\nvol=1.21x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=BULLISH smc4h=BULLISH er4h=0.16(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bull+3,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 2) — ✓ Mecha 44% moderada | ✓ Vol 1.21x elevado — ✗ RSI 41.1 neutro | Vol 1.21x Mecha 44.4% RSI 41.1 20h BULLISH",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "MEDIA",
+      "claudeResponse": "ESPERAR BAJA (score 2) — ✓ Mecha 44% moderada | ✓ Vol 1.21x elevado — ✗ RSI 41.1 neutro | Vol 1.21x Mecha 44.4% RSI 41.1 20h BULLISH",
+      "claudeDecision": "ESPERAR",
+      "claudeConviction": "BAJA",
       "claudeScore": 2
     },
     {
@@ -7036,9 +7036,9 @@
       "rsi15m": 40.9,
       "rsi1h": 45,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=DOTUSDT dir=LONG score=10/6 ts=2025-11-16 01:45 (min4)\nentry=2.7990 tp=2.8270 sl=2.7710\nrsi15m=40.9 rsi1h=45.0\nvol=1.78x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=BULLISH smc4h=BEARISH er4h=0.04(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bull+3,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 2) — ✓ Mecha 39% moderada | ✓ Vol 1.78x elevado — ✗ RSI 40.9 neutro | Vol 1.78x Mecha 38.9% RSI 40.9 1h BULLISH",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "MEDIA",
+      "claudeResponse": "ESPERAR BAJA (score 2) — ✓ Mecha 39% moderada | ✓ Vol 1.78x elevado — ✗ RSI 40.9 neutro | Vol 1.78x Mecha 38.9% RSI 40.9 1h BULLISH",
+      "claudeDecision": "ESPERAR",
+      "claudeConviction": "BAJA",
       "claudeScore": 2
     },
     {
@@ -8294,9 +8294,9 @@
       "rsi15m": 19.3,
       "rsi1h": 20.6,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=DOTUSDT dir=LONG score=8/6 ts=2025-12-11 02:15 (min7)\nentry=2.0820 tp=2.1028 sl=2.0612\nrsi15m=19.3 rsi1h=20.6\nvol=2.27x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=BULLISH smc4h=BULLISH er4h=0.11(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bull+3,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 2) — ✓ Vol 2.27x elevado | ✓ RSI 19.3 sobrevendido — favorece LONG — ✗ Mecha 60% alta — señal débil | Vol 2.27x Mecha 60.0% RSI 19.3 2h BULLISH",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "MEDIA",
+      "claudeResponse": "ESPERAR BAJA (score 2) — ✓ Vol 2.27x elevado | ✓ RSI 19.3 sobrevendido — favorece LONG — ✗ Mecha 60% alta — señal débil | Vol 2.27x Mecha 60.0% RSI 19.3 2h BULLISH",
+      "claudeDecision": "ESPERAR",
+      "claudeConviction": "BAJA",
       "claudeScore": 2
     },
     {
@@ -9589,9 +9589,9 @@
       "rsi15m": 38,
       "rsi1h": 43.5,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=DOTUSDT dir=LONG score=9/6 ts=2026-01-08 07:00 (min2)\nentry=2.0950 tp=2.1160 sl=2.0741\nrsi15m=38.0 rsi1h=43.5\nvol=6.12x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=BULLISH smc4h=BULLISH er4h=0.02(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bull+3,rsi1h_lat+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 2) — ✓ Vol 6.12x elevado | ✓ RSI 38.0 sobrevendido — favorece LONG — ✗ Mecha 52% alta — señal débil | Vol 6.12x Mecha 52.2% RSI 38.0 7h BULLISH",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "MEDIA",
+      "claudeResponse": "ESPERAR BAJA (score 2) — ✓ Vol 6.12x elevado | ✓ RSI 38.0 sobrevendido — favorece LONG — ✗ Mecha 52% alta — señal débil | Vol 6.12x Mecha 52.2% RSI 38.0 7h BULLISH",
+      "claudeDecision": "ESPERAR",
+      "claudeConviction": "BAJA",
       "claudeScore": 2
     },
     {
@@ -12586,9 +12586,9 @@
       "rsi15m": 42.5,
       "rsi1h": 64.9,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=DOTUSDT dir=LONG score=10/6 ts=2026-03-17 05:45 (min5)\nentry=1.5920 tp=1.6079 sl=1.5761\nrsi15m=42.5 rsi1h=64.9\nvol=0.86x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=BULLISH smc4h=BEARISH er4h=0.38(UP) confluence=true\nreasons=[bb+2,smc+2,btc_bull+3,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 2) — ✓ Mecha 18% limpia (WR 66%) | ✓ Vol 0.86x normal — ✗ RSI 42.5 neutro | Vol 0.86x Mecha 18.2% RSI 42.5 5h BULLISH",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "MEDIA",
+      "claudeResponse": "ESPERAR BAJA (score 2) — ✓ Mecha 18% limpia (WR 66%) | ✓ Vol 0.86x normal — ✗ RSI 42.5 neutro | Vol 0.86x Mecha 18.2% RSI 42.5 5h BULLISH",
+      "claudeDecision": "ESPERAR",
+      "claudeConviction": "BAJA",
       "claudeScore": 2
     },
     {
@@ -13326,9 +13326,9 @@
       "rsi15m": 44.8,
       "rsi1h": 27.1,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=DOTUSDT dir=LONG score=9/6 ts=2026-04-02 11:15 (min0)\nentry=1.2110 tp=1.2231 sl=1.1989\nrsi15m=44.8 rsi1h=27.1\nvol=1.83x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=BULLISH smc4h=BEARISH er4h=0.22(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bull+3,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 2) — ✓ Mecha 30% moderada | ✓ Vol 1.83x elevado — ✗ RSI 44.8 neutro | Vol 1.83x Mecha 30.0% RSI 44.8 11h BULLISH",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "MEDIA",
+      "claudeResponse": "ESPERAR BAJA (score 2) — ✓ Mecha 30% moderada | ✓ Vol 1.83x elevado — ✗ RSI 44.8 neutro | Vol 1.83x Mecha 30.0% RSI 44.8 11h BULLISH",
+      "claudeDecision": "ESPERAR",
+      "claudeConviction": "BAJA",
       "claudeScore": 2
     },
     {
@@ -13696,9 +13696,9 @@
       "rsi15m": 40.1,
       "rsi1h": 25.6,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=DOTUSDT dir=LONG score=9/6 ts=2026-04-09 12:30 (min9)\nentry=1.2420 tp=1.2544 sl=1.2296\nrsi15m=40.1 rsi1h=25.6\nvol=1.14x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=BULLISH smc4h=BULLISH er4h=0.03(UP) confluence=true\nreasons=[bb+2,smc+2,btc_bull+3,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 2) — ✓ Mecha 17% limpia (WR 66%) | ✓ Vol 1.14x normal — ✗ RSI 40.1 neutro | Vol 1.14x Mecha 16.7% RSI 40.1 12h BULLISH",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "MEDIA",
+      "claudeResponse": "ESPERAR BAJA (score 2) — ✓ Mecha 17% limpia (WR 66%) | ✓ Vol 1.14x normal — ✗ RSI 40.1 neutro | Vol 1.14x Mecha 16.7% RSI 40.1 12h BULLISH",
+      "claudeDecision": "ESPERAR",
+      "claudeConviction": "BAJA",
       "claudeScore": 2
     },
     {
@@ -14029,9 +14029,9 @@
       "rsi15m": 43.3,
       "rsi1h": 44.5,
       "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=DOTUSDT dir=LONG score=10/6 ts=2026-04-18 04:45 (min0)\nentry=1.3180 tp=1.3312 sl=1.3048\nrsi15m=43.3 rsi1h=44.5\nvol=0.86x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=BULLISH smc4h=BEARISH er4h=0.44(UP) confluence=true\nreasons=[bb+2,smc+2,btc_bull+3,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 2) — ✓ Mecha 13% limpia (WR 66%) | ✓ Vol 0.86x normal — ✗ RSI 43.3 neutro | Vol 0.86x Mecha 12.5% RSI 43.3 4h BULLISH",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "MEDIA",
+      "claudeResponse": "ESPERAR BAJA (score 2) — ✓ Mecha 13% limpia (WR 66%) | ✓ Vol 0.86x normal — ✗ RSI 43.3 neutro | Vol 0.86x Mecha 12.5% RSI 43.3 4h BULLISH",
+      "claudeDecision": "ESPERAR",
+      "claudeConviction": "BAJA",
       "claudeScore": 2
     },
     {
