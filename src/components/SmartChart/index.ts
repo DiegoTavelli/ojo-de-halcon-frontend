@@ -225,9 +225,9 @@ let allTrades: SmartTrade[] = [];
 let navTrades: SmartTrade[] = [];
 let navStep       = 0;
 let baseLeverage  = 7;
-let activeLeverage = 7;
+let activeLeverage = parseFloat(localStorage.getItem('colibri_leverage') ?? '7') || 7;
 let baseCapital   = 200;  // capital por operación del backtest
-let activeCapPerOp = 20; // capital por operación UI (escala el PnL)
+let activeCapPerOp = parseFloat(localStorage.getItem('colibri_capital') ?? '20') || 20;
 let dateFrom: number | null = null;
 let dateTo:   number | null = null;
 let lastCandles: Candle[] = [];
@@ -769,14 +769,16 @@ async function loadData(symbol: string, strategy = currentStrategy, colibriMode 
     ]);
     // Leverage base del export
     baseLeverage   = rawData.params?.leverage ?? 7;
-    activeLeverage = baseLeverage;
+    const savedLev = parseFloat(localStorage.getItem('colibri_leverage') ?? '');
+    activeLeverage = savedLev > 0 ? savedLev : baseLeverage;
     baseCapital    = rawData.params?.capital  ?? 200;
-    activeCapPerOp = baseCapital;
+    const savedCap = parseFloat(localStorage.getItem('colibri_capital') ?? '');
+    activeCapPerOp = savedCap > 0 ? savedCap : baseCapital;
     const capInput = document.getElementById('capital-input') as HTMLInputElement;
     if (capInput) capInput.value = String(activeCapPerOp);
-    // Sincronizar botón activo con el leverage del JSON
+    // Sincronizar botón activo con el leverage guardado (o del JSON si no hay guardado)
     document.querySelectorAll<HTMLButtonElement>('.lev-btn').forEach(b => {
-      const match = parseInt(b.dataset.lev!) === baseLeverage;
+      const match = parseInt(b.dataset.lev!) === activeLeverage;
       b.classList.toggle('border-indigo-500', match);
       b.classList.toggle('text-indigo-300', match);
       b.classList.toggle('bg-indigo-900/40', match);
@@ -1237,6 +1239,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll<HTMLButtonElement>('.lev-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       activeLeverage = parseInt(btn.dataset.lev!);
+      localStorage.setItem('colibri_leverage', String(activeLeverage));
       document.querySelectorAll<HTMLButtonElement>('.lev-btn').forEach(b => {
         const active = b === btn;
         b.classList.toggle('border-indigo-500', active);
@@ -1255,7 +1258,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const capInput = document.getElementById('capital-input') as HTMLInputElement;
   capInput?.addEventListener('change', () => {
     const val = parseFloat(capInput.value);
-    if (val > 0) { activeCapPerOp = val; applyVisibility(); if (navTrades.length) showStep(navStep); }
+    if (val > 0) { activeCapPerOp = val; localStorage.setItem('colibri_capital', String(val)); applyVisibility(); if (navTrades.length) showStep(navStep); }
   });
 
   // ── Helpers de sincronización UI ────────────────────────────────────────────
@@ -1283,7 +1286,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (mantisTypePanel) mantisTypePanel.style.display = strategy === 'mantis' ? 'flex' : 'none';
     // Colibrí: defaults 5x leverage, $20/trade, $100 total
     if (strategy === 'colibri') {
-      const defaultLev = 5;
+      const defaultLev = parseFloat(localStorage.getItem('colibri_leverage') ?? '5') || 5;
       activeLeverage = defaultLev;
       document.querySelectorAll<HTMLButtonElement>('.lev-btn').forEach(b => {
         const on = parseInt(b.dataset.lev!) === defaultLev;
@@ -1292,7 +1295,7 @@ document.addEventListener('DOMContentLoaded', () => {
         b.dataset.active = on ? '1' : '0';
       });
       const capInput = document.getElementById('capital-input') as HTMLInputElement;
-      if (capInput) { capInput.value = '20'; activeCapPerOp = 20; }
+      if (capInput) { const saved = parseFloat(localStorage.getItem('colibri_capital') ?? '20') || 20; capInput.value = String(saved); activeCapPerOp = saved; }
     }
     const smartSub = document.getElementById('smart-sub');
     if (smartSub) smartSub.style.display = strategy === 'mantis' ? 'none' : '';
