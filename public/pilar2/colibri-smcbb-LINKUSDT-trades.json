@@ -1,52 +1,52 @@
 {
   "symbol": "LINKUSDT",
   "mode": "colibri-smcbb",
-  "generatedAt": 1779163880121,
+  "generatedAt": 1779647404144,
   "params": {
-    "tp": 0,
+    "tp": 1,
     "sl": 1,
     "leverage": 10,
-    "capital": 20,
+    "capital": 200,
     "maxCandles": 96,
     "threshold": 6
   },
   "trades": [
     {
       "id": 1,
-      "direction": "LONG",
-      "bias": "BULLISH",
+      "direction": "SHORT",
+      "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
-      "score": 9,
-      "entryTime": 1747060200,
-      "entryPrice": 17.174,
-      "exitTime": 1747146600,
-      "exitPrice": 15.712,
-      "tpPrice": 17.34574,
-      "slPrice": 17.00226,
-      "liqPrice": 15.4635,
+      "score": 7,
+      "entryTime": 1747394100,
+      "entryPrice": 16.372,
+      "exitTime": 1747480500,
+      "exitPrice": 16.20828,
+      "tpPrice": 16.20828,
+      "slPrice": 16.53572,
+      "liqPrice": 18.0027,
       "liqDistancePct": 9.96,
-      "result": "MAX_TIME",
-      "pnl": -17.03,
-      "win": false,
+      "result": "TP",
+      "pnl": 2,
+      "win": true,
       "capitalUsed": 20,
-      "hourUTC": 14,
+      "hourUTC": 11,
       "monthUTC": 5,
-      "volRatio": 2.88,
-      "mechaPct": 39.7,
+      "volRatio": 1.14,
+      "mechaPct": 43.9,
       "btcBias": "BULLISH",
-      "smc4hBias": "BEARISH",
-      "er4h": 0.147,
+      "smc4hBias": "BULLISH",
+      "er4h": 0.072,
       "erDir4h": "UP",
       "virtualMinute": 14,
       "priceImprovement": 0,
-      "price15mClose": 17.174,
-      "rsi15m": 45.5,
-      "rsi1h": 46.5,
-      "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=LINKUSDT dir=LONG score=9/6 ts=2025-05-12 14:30 (fallback)\nentry=17.1740 tp=17.3457 sl=17.0023\nrsi15m=45.5 rsi1h=46.5\nvol=2.88x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=BULLISH smc4h=BEARISH er4h=0.15(UP) confluence=true\nreasons=[bb+2,smc+2,btc_bull+3,rsi1h_lat+1,ob_choch+1]",
-      "claudeResponse": "VETO — LINK LONG mecha 20-40% — WR 51%, -$24.45/365d (N=41)",
-      "claudeDecision": "SKIP",
-      "claudeConviction": "VETO",
-      "claudeScore": -99,
+      "price15mClose": 16.372,
+      "rsi15m": 53.7,
+      "rsi1h": 50.4,
+      "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=LINKUSDT dir=SHORT score=7/6 ts=2025-05-16 11:15 (fallback)\nentry=16.3720 tp=16.2083 sl=16.5357\nrsi15m=53.7 rsi1h=50.4\nvol=1.14x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BULLISH smc4h=BULLISH er4h=0.07(UP) confluence=true\nreasons=[bb+2,smc+2,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
+      "claudeResponse": "ESPERAR BAJA (score 2) — ✓ Vol 1.14x óptimo | ✓ RSI 53.7 zona 45-55 SHORT (WR=80%) — ✗ Mecha 43.9% débil | ✗ 11h hora neutral SHORT | ✗ BTC BULLISH contra SHORT | Vol 1.14x Mecha 43.9% RSI 53.7 11h BULLISH",
+      "claudeDecision": "ESPERAR",
+      "claudeConviction": "BAJA",
+      "claudeScore": 2,
       "microPass": true,
       "microPending": false
     },
@@ -56,32 +56,32 @@
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
       "score": 9,
-      "entryTime": 1747213200,
-      "entryPrice": 16.922,
-      "exitTime": 1747299600,
-      "exitPrice": 15.712,
-      "tpPrice": 17.09122,
-      "slPrice": 16.75278,
-      "liqPrice": 15.2366,
+      "entryTime": 1747486800,
+      "entryPrice": 15.311,
+      "exitTime": 1747573200,
+      "exitPrice": 15.15789,
+      "tpPrice": 15.46411,
+      "slPrice": 15.15789,
+      "liqPrice": 13.786,
       "liqDistancePct": 9.96,
-      "result": "MAX_TIME",
-      "pnl": -14.3,
+      "result": "SL",
+      "pnl": -2,
       "win": false,
       "capitalUsed": 20,
-      "hourUTC": 9,
+      "hourUTC": 13,
       "monthUTC": 5,
-      "volRatio": 2.18,
-      "mechaPct": 37.2,
+      "volRatio": 1.32,
+      "mechaPct": 39.7,
       "btcBias": "BULLISH",
-      "smc4hBias": "NEUTRAL",
-      "er4h": 0.031,
-      "erDir4h": "UP",
+      "smc4hBias": "BULLISH",
+      "er4h": 0.62,
+      "erDir4h": "DOWN",
       "virtualMinute": 14,
       "priceImprovement": 0,
-      "price15mClose": 16.922,
-      "rsi15m": 34.6,
-      "rsi1h": 49.6,
-      "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=LINKUSDT dir=LONG score=9/6 ts=2025-05-14 09:00 (fallback)\nentry=16.9220 tp=17.0912 sl=16.7528\nrsi15m=34.6 rsi1h=49.6\nvol=2.18x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=BULLISH smc4h=N/A er4h=0.03(UP) confluence=true\nreasons=[bb+2,smc+2,btc_bull+3,rsi1h_lat+1,ob_choch+1]",
+      "price15mClose": 15.311,
+      "rsi15m": 46.7,
+      "rsi1h": 30.1,
+      "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=LINKUSDT dir=LONG score=9/6 ts=2025-05-17 13:00 (fallback)\nentry=15.3110 tp=15.4641 sl=15.1579\nrsi15m=46.7 rsi1h=30.1\nvol=1.32x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=BULLISH smc4h=BULLISH er4h=0.62(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bull+3,vol_ok+1,ob_choch+1]",
       "claudeResponse": "VETO — LINK LONG mecha 20-40% — WR 51%, -$24.45/365d (N=41)",
       "claudeDecision": "SKIP",
       "claudeConviction": "VETO",
@@ -94,135 +94,18 @@
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
-      "score": 7,
-      "entryTime": 1747328400,
-      "entryPrice": 16.486,
-      "exitTime": 1747414800,
-      "exitPrice": 15.712,
-      "tpPrice": 16.32114,
-      "slPrice": 16.65086,
-      "liqPrice": 18.128,
-      "liqDistancePct": 9.96,
-      "result": "MAX_TIME",
-      "pnl": 9.39,
-      "win": true,
-      "capitalUsed": 20,
-      "hourUTC": 17,
-      "monthUTC": 5,
-      "volRatio": 0.74,
-      "mechaPct": 6,
-      "btcBias": "BULLISH",
-      "smc4hBias": "BULLISH",
-      "er4h": 0.192,
-      "erDir4h": "DOWN",
-      "virtualMinute": 14,
-      "priceImprovement": 0,
-      "price15mClose": 16.486,
-      "rsi15m": 57.6,
-      "rsi1h": 49.1,
-      "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=LINKUSDT dir=SHORT score=7/6 ts=2025-05-15 17:00 (fallback)\nentry=16.4860 tp=16.3211 sl=16.6509\nrsi15m=57.6 rsi1h=49.1\nvol=0.74x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BULLISH smc4h=BULLISH er4h=0.19(DOWN) confluence=true\nreasons=[bb+2,smc+2,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 5) — ✓ Mecha 6.0% premium (WR=92% shorts) | ✓ Vol 0.74x bajo | ✓ 17h americana (88-93% WR) | ✓ RSI 57.6 zona SHORT alta — ✗ BTC BULLISH contra SHORT | Vol 0.74x Mecha 6.0% RSI 57.6 17h BULLISH",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "MEDIA",
-      "claudeScore": 5,
-      "microPass": true,
-      "microPending": false
-    },
-    {
-      "id": 4,
-      "direction": "LONG",
-      "bias": "BULLISH",
-      "smcDetail": "OB/CHoCH",
-      "score": 10,
-      "entryTime": 1747428300,
-      "entryPrice": 15.893,
-      "exitTime": 1747514700,
-      "exitPrice": 15.712,
-      "tpPrice": 16.051930000000002,
-      "slPrice": 15.734070000000001,
-      "liqPrice": 14.3101,
-      "liqDistancePct": 9.96,
-      "result": "MAX_TIME",
-      "pnl": -2.28,
-      "win": false,
-      "capitalUsed": 20,
-      "hourUTC": 20,
-      "monthUTC": 5,
-      "volRatio": 1.76,
-      "mechaPct": 12.8,
-      "btcBias": "BULLISH",
-      "smc4hBias": "BULLISH",
-      "er4h": 0.296,
-      "erDir4h": "DOWN",
-      "virtualMinute": 14,
-      "priceImprovement": 0,
-      "price15mClose": 15.893,
-      "rsi15m": 39.1,
-      "rsi1h": 37.5,
-      "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=LINKUSDT dir=LONG score=10/6 ts=2025-05-16 20:45 (fallback)\nentry=15.8930 tp=16.0519 sl=15.7341\nrsi15m=39.1 rsi1h=37.5\nvol=1.76x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=BULLISH smc4h=BULLISH er4h=0.30(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bull+3,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 5) — ✓ Mecha 12.8% limpia (WR 68%) | ✓ Vol 1.76x bueno (WR 57%) | ✓ 20h neutral | ✓ BTC BULLISH acompaña LONG | ✓ RSI 39.1 zona mediocre | Vol 1.76x Mecha 12.8% RSI 39.1 20h BULLISH",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "MEDIA",
-      "claudeScore": 5,
-      "microPass": true,
-      "microPending": false
-    },
-    {
-      "id": 5,
-      "direction": "SHORT",
-      "bias": "BEARISH",
-      "smcDetail": "OB/CHoCH",
       "score": 8,
-      "entryTime": 1747546200,
-      "entryPrice": 15.589,
-      "exitTime": 1747604700,
-      "exitPrice": 15.433110000000001,
-      "tpPrice": 15.433110000000001,
-      "slPrice": 15.74489,
-      "liqPrice": 17.1417,
+      "entryTime": 1747612800,
+      "entryPrice": 15.827,
+      "exitTime": 1747699200,
+      "exitPrice": 15.66873,
+      "tpPrice": 15.66873,
+      "slPrice": 15.98527,
+      "liqPrice": 17.4034,
       "liqDistancePct": 9.96,
       "result": "TP",
       "pnl": 2,
       "win": true,
-      "capitalUsed": 20,
-      "hourUTC": 5,
-      "monthUTC": 5,
-      "volRatio": 1.3,
-      "mechaPct": 40.4,
-      "btcBias": "BEARISH",
-      "smc4hBias": "BULLISH",
-      "er4h": 0.377,
-      "erDir4h": "DOWN",
-      "virtualMinute": 14,
-      "priceImprovement": 0,
-      "price15mClose": 15.589,
-      "rsi15m": 65.7,
-      "rsi1h": 61.4,
-      "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=LINKUSDT dir=SHORT score=8/6 ts=2025-05-18 05:30 (fallback)\nentry=15.5890 tp=15.4331 sl=15.7449\nrsi15m=65.7 rsi1h=61.4\nvol=1.30x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BULLISH er4h=0.38(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 4) — ✓ Vol 1.30x óptimo | ✓ BTC BEARISH acompaña SHORT | ✓ RSI 65.7 zona SHORT alta — ✗ Mecha 40.4% débil | ✗ 5h hora neutral SHORT | Vol 1.30x Mecha 40.4% RSI 65.7 5h BEARISH",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "MEDIA",
-      "claudeScore": 4,
-      "microPass": true,
-      "microPending": false
-    },
-    {
-      "id": 6,
-      "direction": "SHORT",
-      "bias": "BEARISH",
-      "smcDetail": "OB/CHoCH",
-      "score": 8,
-      "entryTime": 1747612800,
-      "entryPrice": 15.804,
-      "exitTime": 1747613700,
-      "exitPrice": 15.96204,
-      "tpPrice": 15.64596,
-      "slPrice": 15.96204,
-      "liqPrice": 17.3781,
-      "liqDistancePct": 9.96,
-      "result": "SL",
-      "pnl": -2,
-      "win": false,
       "capitalUsed": 20,
       "hourUTC": 0,
       "monthUTC": 5,
@@ -232,12 +115,12 @@
       "smc4hBias": "BULLISH",
       "er4h": 0.189,
       "erDir4h": "DOWN",
-      "virtualMinute": 1,
-      "priceImprovement": -0.1453,
+      "virtualMinute": 14,
+      "priceImprovement": 0,
       "price15mClose": 15.827,
       "rsi15m": 59.1,
       "rsi1h": 48.4,
-      "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=LINKUSDT dir=SHORT score=8/6 ts=2025-05-19 00:00 (min1)\nentry=15.8040 tp=15.6460 sl=15.9620\nrsi15m=59.1 rsi1h=48.4\nvol=1.65x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BULLISH er4h=0.19(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
+      "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=LINKUSDT dir=SHORT score=8/6 ts=2025-05-19 00:00 (fallback)\nentry=15.8270 tp=15.6687 sl=15.9853\nrsi15m=59.1 rsi1h=48.4\nvol=1.65x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BULLISH er4h=0.19(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
       "claudeResponse": "ESPERAR BAJA (score 3) — ✓ Vol 1.65x óptimo | ✓ BTC BEARISH acompaña SHORT | ✓ RSI 59.1 zona SHORT alta — ✗ Mecha 57.4% spike | ✗ 0h hora neutral SHORT | Vol 1.65x Mecha 57.4% RSI 59.1 0h BEARISH",
       "claudeDecision": "ESPERAR",
       "claudeConviction": "BAJA",
@@ -246,57 +129,18 @@
       "microPending": false
     },
     {
-      "id": 7,
-      "direction": "SHORT",
-      "bias": "BEARISH",
-      "smcDetail": "OB/CHoCH",
-      "score": 7,
-      "entryTime": 1747662300,
-      "entryPrice": 15.287,
-      "exitTime": 1747665900,
-      "exitPrice": 15.43987,
-      "tpPrice": 15.13413,
-      "slPrice": 15.43987,
-      "liqPrice": 16.8096,
-      "liqDistancePct": 9.96,
-      "result": "SL",
-      "pnl": -2,
-      "win": false,
-      "capitalUsed": 20,
-      "hourUTC": 13,
-      "monthUTC": 5,
-      "volRatio": 2.26,
-      "mechaPct": 62.2,
-      "btcBias": "BEARISH",
-      "smc4hBias": "BULLISH",
-      "er4h": 0.164,
-      "erDir4h": "DOWN",
-      "virtualMinute": 4,
-      "priceImprovement": 0.2623,
-      "price15mClose": 15.247,
-      "rsi15m": 55,
-      "rsi1h": 46.1,
-      "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=LINKUSDT dir=SHORT score=7/6 ts=2025-05-19 13:45 (min4)\nentry=15.2870 tp=15.1341 sl=15.4399\nrsi15m=55.0 rsi1h=46.1\nvol=2.26x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BULLISH er4h=0.16(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,rsi1h_lat+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR MEDIA (score 5) — ✓ Vol 2.26x alto | ✓ 13h americana (88-93% WR) | ✓ BTC BEARISH acompaña SHORT | ✓ RSI 55.0 zona 45-55 SHORT (WR=80%) — ✗ Mecha 62.2% spike | Vol 2.26x Mecha 62.2% RSI 55.0 13h BEARISH",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "MEDIA",
-      "claudeScore": 5,
-      "microPass": true,
-      "microPending": false
-    },
-    {
-      "id": 8,
+      "id": 4,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
       "score": 7,
       "entryTime": 1747700100,
-      "entryPrice": 15.84,
-      "exitTime": 1747701900,
-      "exitPrice": 15.6816,
-      "tpPrice": 15.6816,
-      "slPrice": 15.9984,
-      "liqPrice": 17.4177,
+      "entryPrice": 15.76,
+      "exitTime": 1747786500,
+      "exitPrice": 15.6024,
+      "tpPrice": 15.6024,
+      "slPrice": 15.9176,
+      "liqPrice": 17.3297,
       "liqDistancePct": 9.96,
       "result": "TP",
       "pnl": 2,
@@ -310,12 +154,12 @@
       "smc4hBias": "BEARISH",
       "er4h": 0.012,
       "erDir4h": "UP",
-      "virtualMinute": 9,
-      "priceImprovement": 0.5076,
+      "virtualMinute": 14,
+      "priceImprovement": 0,
       "price15mClose": 15.76,
       "rsi15m": 54.9,
       "rsi1h": 58.1,
-      "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=LINKUSDT dir=SHORT score=7/6 ts=2025-05-20 00:15 (min9)\nentry=15.8400 tp=15.6816 sl=15.9984\nrsi15m=54.9 rsi1h=58.1\nvol=2.28x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BEARISH er4h=0.01(UP) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,rsi1h_lat+1,ob_choch+1]",
+      "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=LINKUSDT dir=SHORT score=7/6 ts=2025-05-20 00:15 (fallback)\nentry=15.7600 tp=15.6024 sl=15.9176\nrsi15m=54.9 rsi1h=58.1\nvol=2.28x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BEARISH er4h=0.01(UP) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,rsi1h_lat+1,ob_choch+1]",
       "claudeResponse": "ESPERAR BAJA (score 3) — ✓ Vol 2.28x alto | ✓ BTC BEARISH acompaña SHORT | ✓ RSI 54.9 zona 45-55 SHORT (WR=80%) — ✗ Mecha 52.3% spike | ✗ 0h hora neutral SHORT | Vol 2.28x Mecha 52.3% RSI 54.9 0h BEARISH",
       "claudeDecision": "ESPERAR",
       "claudeConviction": "BAJA",
@@ -324,57 +168,18 @@
       "microPending": false
     },
     {
-      "id": 9,
-      "direction": "SHORT",
-      "bias": "BEARISH",
-      "smcDetail": "OB/CHoCH",
-      "score": 7,
-      "entryTime": 1747774800,
-      "entryPrice": 15.651,
-      "exitTime": 1747796400,
-      "exitPrice": 15.80751,
-      "tpPrice": 15.494489999999999,
-      "slPrice": 15.80751,
-      "liqPrice": 17.2098,
-      "liqDistancePct": 9.96,
-      "result": "SL",
-      "pnl": -2,
-      "win": false,
-      "capitalUsed": 20,
-      "hourUTC": 21,
-      "monthUTC": 5,
-      "volRatio": 1.61,
-      "mechaPct": 79,
-      "btcBias": "BULLISH",
-      "smc4hBias": "BULLISH",
-      "er4h": 0.069,
-      "erDir4h": "UP",
-      "virtualMinute": 14,
-      "priceImprovement": 0,
-      "price15mClose": 15.651,
-      "rsi15m": 57.9,
-      "rsi1h": 52.6,
-      "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=LINKUSDT dir=SHORT score=7/6 ts=2025-05-20 21:00 (min14)\nentry=15.6510 tp=15.4945 sl=15.8075\nrsi15m=57.9 rsi1h=52.6\nvol=1.61x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BULLISH smc4h=BULLISH er4h=0.07(UP) confluence=true\nreasons=[bb+2,smc+2,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "SKIP BAJA (score -1) — ✓ Vol 1.61x óptimo | ✓ RSI 57.9 zona SHORT alta — ✗ Mecha 79.0% spike | ✗ 21h hora débil SHORT | ✗ BTC BULLISH contra SHORT | Vol 1.61x Mecha 79.0% RSI 57.9 21h BULLISH",
-      "claudeDecision": "SKIP",
-      "claudeConviction": "BAJA",
-      "claudeScore": -1,
-      "microPass": true,
-      "microPending": false
-    },
-    {
-      "id": 10,
+      "id": 5,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
       "score": 7,
       "entryTime": 1747802700,
-      "entryPrice": 15.936,
-      "exitTime": 1747816200,
-      "exitPrice": 15.77664,
-      "tpPrice": 15.77664,
-      "slPrice": 16.09536,
-      "liqPrice": 17.5232,
+      "entryPrice": 15.869,
+      "exitTime": 1747889100,
+      "exitPrice": 15.71031,
+      "tpPrice": 15.71031,
+      "slPrice": 16.02769,
+      "liqPrice": 17.4496,
       "liqDistancePct": 9.96,
       "result": "TP",
       "pnl": 2,
@@ -388,12 +193,12 @@
       "smc4hBias": "BEARISH",
       "er4h": 0.09,
       "erDir4h": "UP",
-      "virtualMinute": 0,
-      "priceImprovement": 0.4222,
+      "virtualMinute": 14,
+      "priceImprovement": 0,
       "price15mClose": 15.869,
       "rsi15m": 58.5,
       "rsi1h": 56.9,
-      "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=LINKUSDT dir=SHORT score=7/6 ts=2025-05-21 04:45 (min0)\nentry=15.9360 tp=15.7766 sl=16.0954\nrsi15m=58.5 rsi1h=56.9\nvol=1.15x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BULLISH smc4h=BEARISH er4h=0.09(UP) confluence=true\nreasons=[bb+2,smc+2,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
+      "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=LINKUSDT dir=SHORT score=7/6 ts=2025-05-21 04:45 (fallback)\nentry=15.8690 tp=15.7103 sl=16.0277\nrsi15m=58.5 rsi1h=56.9\nvol=1.15x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BULLISH smc4h=BEARISH er4h=0.09(UP) confluence=true\nreasons=[bb+2,smc+2,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
       "claudeResponse": "ENTRAR ALTA (score 7) — ✓ Mecha 19.3% premium (WR=92% shorts) | ✓ Vol 1.15x óptimo | ✓ 4h Asia media (100% WR) | ✓ RSI 58.5 zona SHORT alta — ✗ BTC BULLISH contra SHORT | Vol 1.15x Mecha 19.3% RSI 58.5 4h BULLISH",
       "claudeDecision": "ENTRAR",
       "claudeConviction": "ALTA",
@@ -402,18 +207,18 @@
       "microPending": false
     },
     {
-      "id": 11,
+      "id": 6,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
       "score": 10,
       "entryTime": 1748026800,
-      "entryPrice": 16.072,
-      "exitTime": 1748032200,
-      "exitPrice": 15.91128,
-      "tpPrice": 16.23272,
-      "slPrice": 15.91128,
-      "liqPrice": 14.4712,
+      "entryPrice": 16.166,
+      "exitTime": 1748088000,
+      "exitPrice": 16.00434,
+      "tpPrice": 16.32766,
+      "slPrice": 16.00434,
+      "liqPrice": 14.5559,
       "liqDistancePct": 9.96,
       "result": "SL",
       "pnl": -2,
@@ -427,12 +232,12 @@
       "smc4hBias": "BEARISH",
       "er4h": 0.109,
       "erDir4h": "UP",
-      "virtualMinute": 1,
-      "priceImprovement": 0.5815,
+      "virtualMinute": 14,
+      "priceImprovement": 0,
       "price15mClose": 16.166,
       "rsi15m": 43.3,
       "rsi1h": 36.1,
-      "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=LINKUSDT dir=LONG score=10/6 ts=2025-05-23 19:00 (min1)\nentry=16.0720 tp=16.2327 sl=15.9113\nrsi15m=43.3 rsi1h=36.1\nvol=1.00x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=BULLISH smc4h=BEARISH er4h=0.11(UP) confluence=true\nreasons=[bb+2,smc+2,btc_bull+3,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
+      "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=LINKUSDT dir=LONG score=10/6 ts=2025-05-23 19:00 (fallback)\nentry=16.1660 tp=16.3277 sl=16.0043\nrsi15m=43.3 rsi1h=36.1\nvol=1.00x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=BULLISH smc4h=BEARISH er4h=0.11(UP) confluence=true\nreasons=[bb+2,smc+2,btc_bull+3,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
       "claudeResponse": "ENTRAR MEDIA (score 6) — ✓ Mecha 19.3% limpia (WR 68%) | ✓ Vol 1.00x bueno (WR 57%) | ✓ 19h neutral | ✓ BTC BULLISH acompaña LONG | ✓ RSI 43.3 zona media | Vol 1.00x Mecha 19.3% RSI 43.3 19h BULLISH",
       "claudeDecision": "ENTRAR",
       "claudeConviction": "MEDIA",
@@ -441,46 +246,7 @@
       "microPending": false
     },
     {
-      "id": 12,
-      "direction": "LONG",
-      "bias": "BULLISH",
-      "smcDetail": "OB/CHoCH",
-      "score": 9,
-      "entryTime": 1748043900,
-      "entryPrice": 15.533,
-      "exitTime": 1748055600,
-      "exitPrice": 15.688329999999999,
-      "tpPrice": 15.688329999999999,
-      "slPrice": 15.37767,
-      "liqPrice": 13.9859,
-      "liqDistancePct": 9.96,
-      "result": "TP",
-      "pnl": 2,
-      "win": true,
-      "capitalUsed": 20,
-      "hourUTC": 23,
-      "monthUTC": 5,
-      "volRatio": 1.79,
-      "mechaPct": 56.5,
-      "btcBias": "BULLISH",
-      "smc4hBias": "BEARISH",
-      "er4h": 0.001,
-      "erDir4h": "UP",
-      "virtualMinute": 4,
-      "priceImprovement": -0.0322,
-      "price15mClose": 15.528,
-      "rsi15m": 27.6,
-      "rsi1h": 28.4,
-      "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=LINKUSDT dir=LONG score=9/6 ts=2025-05-23 23:45 (min4)\nentry=15.5330 tp=15.6883 sl=15.3777\nrsi15m=27.6 rsi1h=28.4\nvol=1.79x fund=N/A (backtest)\nsmcBias=BULLISH btcBias=BULLISH smc4h=BEARISH er4h=0.00(UP) confluence=true\nreasons=[bb+2,smc+2,btc_bull+3,vol_ok+1,ob_choch+1]",
-      "claudeResponse": "ENTRAR ALTA (score 7) — ✓ Mecha 56.5% media-alta (WR 64%) | ✓ Vol 1.79x bueno (WR 57%) | ✓ 23h neutral | ✓ BTC BULLISH acompaña LONG | ✓ RSI 27.6 oversold premium (WR 80%) | Vol 1.79x Mecha 56.5% RSI 27.6 23h BULLISH",
-      "claudeDecision": "ENTRAR",
-      "claudeConviction": "ALTA",
-      "claudeScore": 7,
-      "microPass": true,
-      "microPending": false
-    },
-    {
-      "id": 13,
+      "id": 7,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -519,7 +285,7 @@
       "microPending": false
     },
     {
-      "id": 14,
+      "id": 8,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -558,7 +324,7 @@
       "microPending": false
     },
     {
-      "id": 15,
+      "id": 9,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -597,7 +363,7 @@
       "microPending": false
     },
     {
-      "id": 16,
+      "id": 10,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -636,7 +402,7 @@
       "microPending": false
     },
     {
-      "id": 17,
+      "id": 11,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -675,7 +441,7 @@
       "microPending": false
     },
     {
-      "id": 18,
+      "id": 12,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -714,7 +480,7 @@
       "microPending": false
     },
     {
-      "id": 19,
+      "id": 13,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -753,7 +519,7 @@
       "microPending": false
     },
     {
-      "id": 20,
+      "id": 14,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -792,7 +558,7 @@
       "microPending": false
     },
     {
-      "id": 21,
+      "id": 15,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -831,7 +597,7 @@
       "microPending": false
     },
     {
-      "id": 22,
+      "id": 16,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -870,7 +636,7 @@
       "microPending": false
     },
     {
-      "id": 23,
+      "id": 17,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -909,7 +675,7 @@
       "microPending": false
     },
     {
-      "id": 24,
+      "id": 18,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -948,7 +714,7 @@
       "microPending": false
     },
     {
-      "id": 25,
+      "id": 19,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -987,7 +753,7 @@
       "microPending": false
     },
     {
-      "id": 26,
+      "id": 20,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -1026,7 +792,7 @@
       "microPending": false
     },
     {
-      "id": 27,
+      "id": 21,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -1065,7 +831,7 @@
       "microPending": false
     },
     {
-      "id": 28,
+      "id": 22,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -1104,7 +870,7 @@
       "microPending": false
     },
     {
-      "id": 29,
+      "id": 23,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -1143,7 +909,7 @@
       "microPending": false
     },
     {
-      "id": 30,
+      "id": 24,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -1182,7 +948,7 @@
       "microPending": false
     },
     {
-      "id": 31,
+      "id": 25,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -1221,7 +987,7 @@
       "microPending": false
     },
     {
-      "id": 32,
+      "id": 26,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -1260,7 +1026,7 @@
       "microPending": false
     },
     {
-      "id": 33,
+      "id": 27,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -1299,7 +1065,7 @@
       "microPending": false
     },
     {
-      "id": 34,
+      "id": 28,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -1338,7 +1104,7 @@
       "microPending": false
     },
     {
-      "id": 35,
+      "id": 29,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -1377,7 +1143,7 @@
       "microPending": false
     },
     {
-      "id": 36,
+      "id": 30,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -1416,7 +1182,7 @@
       "microPending": false
     },
     {
-      "id": 37,
+      "id": 31,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -1455,7 +1221,7 @@
       "microPending": false
     },
     {
-      "id": 38,
+      "id": 32,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -1494,7 +1260,7 @@
       "microPending": false
     },
     {
-      "id": 39,
+      "id": 33,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -1533,7 +1299,7 @@
       "microPending": false
     },
     {
-      "id": 40,
+      "id": 34,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -1572,7 +1338,7 @@
       "microPending": false
     },
     {
-      "id": 41,
+      "id": 35,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -1611,7 +1377,7 @@
       "microPending": false
     },
     {
-      "id": 42,
+      "id": 36,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -1650,7 +1416,7 @@
       "microPending": false
     },
     {
-      "id": 43,
+      "id": 37,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -1689,7 +1455,7 @@
       "microPending": false
     },
     {
-      "id": 44,
+      "id": 38,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -1728,7 +1494,7 @@
       "microPending": false
     },
     {
-      "id": 45,
+      "id": 39,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -1767,7 +1533,7 @@
       "microPending": false
     },
     {
-      "id": 46,
+      "id": 40,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -1806,7 +1572,7 @@
       "microPending": false
     },
     {
-      "id": 47,
+      "id": 41,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -1845,7 +1611,7 @@
       "microPending": false
     },
     {
-      "id": 48,
+      "id": 42,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -1884,7 +1650,7 @@
       "microPending": false
     },
     {
-      "id": 49,
+      "id": 43,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -1923,7 +1689,7 @@
       "microPending": false
     },
     {
-      "id": 50,
+      "id": 44,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -1962,7 +1728,7 @@
       "microPending": false
     },
     {
-      "id": 51,
+      "id": 45,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -2001,7 +1767,7 @@
       "microPending": false
     },
     {
-      "id": 52,
+      "id": 46,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -2040,7 +1806,7 @@
       "microPending": false
     },
     {
-      "id": 53,
+      "id": 47,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -2079,7 +1845,7 @@
       "microPending": false
     },
     {
-      "id": 54,
+      "id": 48,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -2118,7 +1884,7 @@
       "microPending": false
     },
     {
-      "id": 55,
+      "id": 49,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -2157,7 +1923,7 @@
       "microPending": false
     },
     {
-      "id": 56,
+      "id": 50,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -2196,7 +1962,7 @@
       "microPending": false
     },
     {
-      "id": 57,
+      "id": 51,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -2235,7 +2001,7 @@
       "microPending": false
     },
     {
-      "id": 58,
+      "id": 52,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -2274,7 +2040,7 @@
       "microPending": false
     },
     {
-      "id": 59,
+      "id": 53,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -2313,7 +2079,7 @@
       "microPending": false
     },
     {
-      "id": 60,
+      "id": 54,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -2352,7 +2118,7 @@
       "microPending": false
     },
     {
-      "id": 61,
+      "id": 55,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -2391,7 +2157,7 @@
       "microPending": false
     },
     {
-      "id": 62,
+      "id": 56,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -2430,7 +2196,7 @@
       "microPending": false
     },
     {
-      "id": 63,
+      "id": 57,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -2469,7 +2235,7 @@
       "microPending": false
     },
     {
-      "id": 64,
+      "id": 58,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -2508,7 +2274,7 @@
       "microPending": false
     },
     {
-      "id": 65,
+      "id": 59,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -2547,7 +2313,7 @@
       "microPending": false
     },
     {
-      "id": 66,
+      "id": 60,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -2586,7 +2352,7 @@
       "microPending": false
     },
     {
-      "id": 67,
+      "id": 61,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -2625,7 +2391,7 @@
       "microPending": false
     },
     {
-      "id": 68,
+      "id": 62,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -2664,7 +2430,7 @@
       "microPending": false
     },
     {
-      "id": 69,
+      "id": 63,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -2703,7 +2469,7 @@
       "microPending": false
     },
     {
-      "id": 70,
+      "id": 64,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -2742,7 +2508,7 @@
       "microPending": false
     },
     {
-      "id": 71,
+      "id": 65,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -2781,7 +2547,7 @@
       "microPending": false
     },
     {
-      "id": 72,
+      "id": 66,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -2820,7 +2586,7 @@
       "microPending": false
     },
     {
-      "id": 73,
+      "id": 67,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -2859,7 +2625,7 @@
       "microPending": false
     },
     {
-      "id": 74,
+      "id": 68,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -2898,7 +2664,7 @@
       "microPending": false
     },
     {
-      "id": 75,
+      "id": 69,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -2937,7 +2703,7 @@
       "microPending": false
     },
     {
-      "id": 76,
+      "id": 70,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -2976,7 +2742,7 @@
       "microPending": false
     },
     {
-      "id": 77,
+      "id": 71,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -3015,7 +2781,7 @@
       "microPending": false
     },
     {
-      "id": 78,
+      "id": 72,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -3054,7 +2820,7 @@
       "microPending": false
     },
     {
-      "id": 79,
+      "id": 73,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -3093,7 +2859,7 @@
       "microPending": false
     },
     {
-      "id": 80,
+      "id": 74,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -3132,7 +2898,7 @@
       "microPending": false
     },
     {
-      "id": 81,
+      "id": 75,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -3171,7 +2937,7 @@
       "microPending": false
     },
     {
-      "id": 82,
+      "id": 76,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -3210,7 +2976,7 @@
       "microPending": false
     },
     {
-      "id": 83,
+      "id": 77,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -3249,7 +3015,7 @@
       "microPending": false
     },
     {
-      "id": 84,
+      "id": 78,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -3288,7 +3054,7 @@
       "microPending": false
     },
     {
-      "id": 85,
+      "id": 79,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -3327,7 +3093,7 @@
       "microPending": false
     },
     {
-      "id": 86,
+      "id": 80,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -3366,7 +3132,7 @@
       "microPending": false
     },
     {
-      "id": 87,
+      "id": 81,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -3405,7 +3171,7 @@
       "microPending": false
     },
     {
-      "id": 88,
+      "id": 82,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -3444,7 +3210,7 @@
       "microPending": false
     },
     {
-      "id": 89,
+      "id": 83,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -3483,7 +3249,7 @@
       "microPending": false
     },
     {
-      "id": 90,
+      "id": 84,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -3522,7 +3288,7 @@
       "microPending": false
     },
     {
-      "id": 91,
+      "id": 85,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -3561,7 +3327,7 @@
       "microPending": false
     },
     {
-      "id": 92,
+      "id": 86,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -3600,7 +3366,7 @@
       "microPending": false
     },
     {
-      "id": 93,
+      "id": 87,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -3639,7 +3405,7 @@
       "microPending": false
     },
     {
-      "id": 94,
+      "id": 88,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -3678,7 +3444,7 @@
       "microPending": false
     },
     {
-      "id": 95,
+      "id": 89,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -3717,7 +3483,7 @@
       "microPending": false
     },
     {
-      "id": 96,
+      "id": 90,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -3756,7 +3522,7 @@
       "microPending": false
     },
     {
-      "id": 97,
+      "id": 91,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -3795,7 +3561,7 @@
       "microPending": false
     },
     {
-      "id": 98,
+      "id": 92,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -3834,7 +3600,7 @@
       "microPending": false
     },
     {
-      "id": 99,
+      "id": 93,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -3873,7 +3639,7 @@
       "microPending": false
     },
     {
-      "id": 100,
+      "id": 94,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -3912,7 +3678,7 @@
       "microPending": false
     },
     {
-      "id": 101,
+      "id": 95,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -3951,7 +3717,7 @@
       "microPending": false
     },
     {
-      "id": 102,
+      "id": 96,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -3990,7 +3756,7 @@
       "microPending": false
     },
     {
-      "id": 103,
+      "id": 97,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -4029,7 +3795,7 @@
       "microPending": false
     },
     {
-      "id": 104,
+      "id": 98,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -4068,7 +3834,7 @@
       "microPending": false
     },
     {
-      "id": 105,
+      "id": 99,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -4107,7 +3873,7 @@
       "microPending": false
     },
     {
-      "id": 106,
+      "id": 100,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -4146,7 +3912,7 @@
       "microPending": false
     },
     {
-      "id": 107,
+      "id": 101,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -4185,7 +3951,7 @@
       "microPending": false
     },
     {
-      "id": 108,
+      "id": 102,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -4224,7 +3990,7 @@
       "microPending": false
     },
     {
-      "id": 109,
+      "id": 103,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -4263,7 +4029,7 @@
       "microPending": false
     },
     {
-      "id": 110,
+      "id": 104,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -4302,7 +4068,7 @@
       "microPending": false
     },
     {
-      "id": 111,
+      "id": 105,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -4341,7 +4107,7 @@
       "microPending": false
     },
     {
-      "id": 112,
+      "id": 106,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -4380,7 +4146,7 @@
       "microPending": false
     },
     {
-      "id": 113,
+      "id": 107,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -4419,7 +4185,7 @@
       "microPending": false
     },
     {
-      "id": 114,
+      "id": 108,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -4458,7 +4224,7 @@
       "microPending": false
     },
     {
-      "id": 115,
+      "id": 109,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -4497,7 +4263,7 @@
       "microPending": false
     },
     {
-      "id": 116,
+      "id": 110,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -4536,7 +4302,7 @@
       "microPending": false
     },
     {
-      "id": 117,
+      "id": 111,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -4575,7 +4341,7 @@
       "microPending": false
     },
     {
-      "id": 118,
+      "id": 112,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -4614,7 +4380,7 @@
       "microPending": false
     },
     {
-      "id": 119,
+      "id": 113,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -4653,7 +4419,7 @@
       "microPending": false
     },
     {
-      "id": 120,
+      "id": 114,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -4692,7 +4458,7 @@
       "microPending": false
     },
     {
-      "id": 121,
+      "id": 115,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -4731,7 +4497,7 @@
       "microPending": false
     },
     {
-      "id": 122,
+      "id": 116,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -4770,7 +4536,7 @@
       "microPending": false
     },
     {
-      "id": 123,
+      "id": 117,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -4809,7 +4575,7 @@
       "microPending": false
     },
     {
-      "id": 124,
+      "id": 118,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -4848,7 +4614,7 @@
       "microPending": false
     },
     {
-      "id": 125,
+      "id": 119,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -4887,7 +4653,7 @@
       "microPending": false
     },
     {
-      "id": 126,
+      "id": 120,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -4926,7 +4692,7 @@
       "microPending": false
     },
     {
-      "id": 127,
+      "id": 121,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -4965,7 +4731,7 @@
       "microPending": false
     },
     {
-      "id": 128,
+      "id": 122,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -5004,7 +4770,7 @@
       "microPending": false
     },
     {
-      "id": 129,
+      "id": 123,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -5043,7 +4809,7 @@
       "microPending": false
     },
     {
-      "id": 130,
+      "id": 124,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -5082,7 +4848,7 @@
       "microPending": false
     },
     {
-      "id": 131,
+      "id": 125,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -5121,7 +4887,7 @@
       "microPending": false
     },
     {
-      "id": 132,
+      "id": 126,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -5160,7 +4926,7 @@
       "microPending": false
     },
     {
-      "id": 133,
+      "id": 127,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -5199,7 +4965,7 @@
       "microPending": false
     },
     {
-      "id": 134,
+      "id": 128,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -5238,7 +5004,7 @@
       "microPending": false
     },
     {
-      "id": 135,
+      "id": 129,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -5277,7 +5043,7 @@
       "microPending": false
     },
     {
-      "id": 136,
+      "id": 130,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -5316,7 +5082,7 @@
       "microPending": false
     },
     {
-      "id": 137,
+      "id": 131,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -5355,7 +5121,7 @@
       "microPending": false
     },
     {
-      "id": 138,
+      "id": 132,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -5394,7 +5160,7 @@
       "microPending": false
     },
     {
-      "id": 139,
+      "id": 133,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -5433,7 +5199,7 @@
       "microPending": false
     },
     {
-      "id": 140,
+      "id": 134,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -5472,7 +5238,7 @@
       "microPending": false
     },
     {
-      "id": 141,
+      "id": 135,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -5511,7 +5277,7 @@
       "microPending": false
     },
     {
-      "id": 142,
+      "id": 136,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -5550,7 +5316,7 @@
       "microPending": false
     },
     {
-      "id": 143,
+      "id": 137,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -5589,7 +5355,7 @@
       "microPending": false
     },
     {
-      "id": 144,
+      "id": 138,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -5628,7 +5394,7 @@
       "microPending": false
     },
     {
-      "id": 145,
+      "id": 139,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -5667,7 +5433,7 @@
       "microPending": false
     },
     {
-      "id": 146,
+      "id": 140,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -5706,7 +5472,7 @@
       "microPending": false
     },
     {
-      "id": 147,
+      "id": 141,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -5745,7 +5511,7 @@
       "microPending": false
     },
     {
-      "id": 148,
+      "id": 142,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -5784,7 +5550,7 @@
       "microPending": false
     },
     {
-      "id": 149,
+      "id": 143,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -5823,7 +5589,7 @@
       "microPending": false
     },
     {
-      "id": 150,
+      "id": 144,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -5862,7 +5628,7 @@
       "microPending": false
     },
     {
-      "id": 151,
+      "id": 145,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -5901,7 +5667,7 @@
       "microPending": false
     },
     {
-      "id": 152,
+      "id": 146,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -5940,7 +5706,7 @@
       "microPending": false
     },
     {
-      "id": 153,
+      "id": 147,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -5979,7 +5745,7 @@
       "microPending": false
     },
     {
-      "id": 154,
+      "id": 148,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -6018,7 +5784,7 @@
       "microPending": false
     },
     {
-      "id": 155,
+      "id": 149,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -6057,7 +5823,7 @@
       "microPending": false
     },
     {
-      "id": 156,
+      "id": 150,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -6096,7 +5862,7 @@
       "microPending": false
     },
     {
-      "id": 157,
+      "id": 151,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -6135,7 +5901,7 @@
       "microPending": false
     },
     {
-      "id": 158,
+      "id": 152,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -6174,7 +5940,7 @@
       "microPending": false
     },
     {
-      "id": 159,
+      "id": 153,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -6213,7 +5979,7 @@
       "microPending": false
     },
     {
-      "id": 160,
+      "id": 154,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -6252,7 +6018,7 @@
       "microPending": false
     },
     {
-      "id": 161,
+      "id": 155,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -6291,7 +6057,7 @@
       "microPending": false
     },
     {
-      "id": 162,
+      "id": 156,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -6330,7 +6096,7 @@
       "microPending": false
     },
     {
-      "id": 163,
+      "id": 157,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -6369,7 +6135,7 @@
       "microPending": false
     },
     {
-      "id": 164,
+      "id": 158,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -6408,7 +6174,7 @@
       "microPending": false
     },
     {
-      "id": 165,
+      "id": 159,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -6447,7 +6213,7 @@
       "microPending": false
     },
     {
-      "id": 166,
+      "id": 160,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -6486,7 +6252,7 @@
       "microPending": false
     },
     {
-      "id": 167,
+      "id": 161,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -6525,7 +6291,7 @@
       "microPending": false
     },
     {
-      "id": 168,
+      "id": 162,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -6564,7 +6330,7 @@
       "microPending": false
     },
     {
-      "id": 169,
+      "id": 163,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -6603,7 +6369,7 @@
       "microPending": false
     },
     {
-      "id": 170,
+      "id": 164,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -6642,7 +6408,7 @@
       "microPending": false
     },
     {
-      "id": 171,
+      "id": 165,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -6681,7 +6447,7 @@
       "microPending": false
     },
     {
-      "id": 172,
+      "id": 166,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -6720,7 +6486,7 @@
       "microPending": false
     },
     {
-      "id": 173,
+      "id": 167,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -6759,7 +6525,7 @@
       "microPending": false
     },
     {
-      "id": 174,
+      "id": 168,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -6798,7 +6564,7 @@
       "microPending": false
     },
     {
-      "id": 175,
+      "id": 169,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -6837,7 +6603,7 @@
       "microPending": false
     },
     {
-      "id": 176,
+      "id": 170,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -6876,7 +6642,7 @@
       "microPending": false
     },
     {
-      "id": 177,
+      "id": 171,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -6915,7 +6681,7 @@
       "microPending": false
     },
     {
-      "id": 178,
+      "id": 172,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -6954,7 +6720,7 @@
       "microPending": false
     },
     {
-      "id": 179,
+      "id": 173,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -6993,7 +6759,7 @@
       "microPending": false
     },
     {
-      "id": 180,
+      "id": 174,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -7032,7 +6798,7 @@
       "microPending": false
     },
     {
-      "id": 181,
+      "id": 175,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -7071,7 +6837,7 @@
       "microPending": false
     },
     {
-      "id": 182,
+      "id": 176,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -7110,7 +6876,7 @@
       "microPending": false
     },
     {
-      "id": 183,
+      "id": 177,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -7149,7 +6915,7 @@
       "microPending": false
     },
     {
-      "id": 184,
+      "id": 178,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -7188,7 +6954,7 @@
       "microPending": false
     },
     {
-      "id": 185,
+      "id": 179,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -7227,7 +6993,7 @@
       "microPending": false
     },
     {
-      "id": 186,
+      "id": 180,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -7266,7 +7032,7 @@
       "microPending": false
     },
     {
-      "id": 187,
+      "id": 181,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -7305,7 +7071,7 @@
       "microPending": false
     },
     {
-      "id": 188,
+      "id": 182,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -7344,7 +7110,7 @@
       "microPending": false
     },
     {
-      "id": 189,
+      "id": 183,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -7383,7 +7149,7 @@
       "microPending": false
     },
     {
-      "id": 190,
+      "id": 184,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -7422,7 +7188,7 @@
       "microPending": false
     },
     {
-      "id": 191,
+      "id": 185,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -7461,7 +7227,7 @@
       "microPending": false
     },
     {
-      "id": 192,
+      "id": 186,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -7500,7 +7266,7 @@
       "microPending": false
     },
     {
-      "id": 193,
+      "id": 187,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -7539,7 +7305,7 @@
       "microPending": false
     },
     {
-      "id": 194,
+      "id": 188,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -7578,7 +7344,7 @@
       "microPending": false
     },
     {
-      "id": 195,
+      "id": 189,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -7617,7 +7383,7 @@
       "microPending": false
     },
     {
-      "id": 196,
+      "id": 190,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -7656,7 +7422,7 @@
       "microPending": false
     },
     {
-      "id": 197,
+      "id": 191,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -7695,7 +7461,7 @@
       "microPending": false
     },
     {
-      "id": 198,
+      "id": 192,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -7734,7 +7500,7 @@
       "microPending": false
     },
     {
-      "id": 199,
+      "id": 193,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -7773,7 +7539,7 @@
       "microPending": false
     },
     {
-      "id": 200,
+      "id": 194,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -7812,7 +7578,7 @@
       "microPending": false
     },
     {
-      "id": 201,
+      "id": 195,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -7851,7 +7617,7 @@
       "microPending": false
     },
     {
-      "id": 202,
+      "id": 196,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -7890,7 +7656,7 @@
       "microPending": false
     },
     {
-      "id": 203,
+      "id": 197,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -7929,7 +7695,7 @@
       "microPending": false
     },
     {
-      "id": 204,
+      "id": 198,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -7968,7 +7734,7 @@
       "microPending": false
     },
     {
-      "id": 205,
+      "id": 199,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -8007,7 +7773,7 @@
       "microPending": false
     },
     {
-      "id": 206,
+      "id": 200,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -8046,7 +7812,7 @@
       "microPending": false
     },
     {
-      "id": 207,
+      "id": 201,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -8085,7 +7851,7 @@
       "microPending": false
     },
     {
-      "id": 208,
+      "id": 202,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -8124,7 +7890,7 @@
       "microPending": false
     },
     {
-      "id": 209,
+      "id": 203,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -8163,7 +7929,7 @@
       "microPending": false
     },
     {
-      "id": 210,
+      "id": 204,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -8202,7 +7968,7 @@
       "microPending": false
     },
     {
-      "id": 211,
+      "id": 205,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -8241,7 +8007,7 @@
       "microPending": false
     },
     {
-      "id": 212,
+      "id": 206,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -8280,7 +8046,7 @@
       "microPending": false
     },
     {
-      "id": 213,
+      "id": 207,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -8319,7 +8085,7 @@
       "microPending": false
     },
     {
-      "id": 214,
+      "id": 208,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -8358,7 +8124,7 @@
       "microPending": false
     },
     {
-      "id": 215,
+      "id": 209,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -8397,7 +8163,7 @@
       "microPending": false
     },
     {
-      "id": 216,
+      "id": 210,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -8436,7 +8202,7 @@
       "microPending": false
     },
     {
-      "id": 217,
+      "id": 211,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -8475,7 +8241,7 @@
       "microPending": false
     },
     {
-      "id": 218,
+      "id": 212,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -8514,7 +8280,7 @@
       "microPending": false
     },
     {
-      "id": 219,
+      "id": 213,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -8553,7 +8319,7 @@
       "microPending": false
     },
     {
-      "id": 220,
+      "id": 214,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -8592,7 +8358,7 @@
       "microPending": false
     },
     {
-      "id": 221,
+      "id": 215,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -8631,7 +8397,7 @@
       "microPending": false
     },
     {
-      "id": 222,
+      "id": 216,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -8670,7 +8436,7 @@
       "microPending": false
     },
     {
-      "id": 223,
+      "id": 217,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -8709,7 +8475,7 @@
       "microPending": false
     },
     {
-      "id": 224,
+      "id": 218,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -8748,7 +8514,7 @@
       "microPending": false
     },
     {
-      "id": 225,
+      "id": 219,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -8787,7 +8553,7 @@
       "microPending": false
     },
     {
-      "id": 226,
+      "id": 220,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -8826,7 +8592,7 @@
       "microPending": false
     },
     {
-      "id": 227,
+      "id": 221,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -8865,7 +8631,7 @@
       "microPending": false
     },
     {
-      "id": 228,
+      "id": 222,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -8904,7 +8670,7 @@
       "microPending": false
     },
     {
-      "id": 229,
+      "id": 223,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -8943,7 +8709,7 @@
       "microPending": false
     },
     {
-      "id": 230,
+      "id": 224,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -8982,7 +8748,7 @@
       "microPending": false
     },
     {
-      "id": 231,
+      "id": 225,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -9021,7 +8787,7 @@
       "microPending": false
     },
     {
-      "id": 232,
+      "id": 226,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -9060,7 +8826,7 @@
       "microPending": false
     },
     {
-      "id": 233,
+      "id": 227,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -9099,7 +8865,7 @@
       "microPending": false
     },
     {
-      "id": 234,
+      "id": 228,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -9138,7 +8904,7 @@
       "microPending": false
     },
     {
-      "id": 235,
+      "id": 229,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -9177,7 +8943,7 @@
       "microPending": false
     },
     {
-      "id": 236,
+      "id": 230,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -9216,7 +8982,7 @@
       "microPending": false
     },
     {
-      "id": 237,
+      "id": 231,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -9255,7 +9021,7 @@
       "microPending": false
     },
     {
-      "id": 238,
+      "id": 232,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -9294,7 +9060,7 @@
       "microPending": false
     },
     {
-      "id": 239,
+      "id": 233,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -9333,7 +9099,7 @@
       "microPending": false
     },
     {
-      "id": 240,
+      "id": 234,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -9372,7 +9138,7 @@
       "microPending": false
     },
     {
-      "id": 241,
+      "id": 235,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -9411,7 +9177,7 @@
       "microPending": false
     },
     {
-      "id": 242,
+      "id": 236,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -9450,7 +9216,7 @@
       "microPending": false
     },
     {
-      "id": 243,
+      "id": 237,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -9489,7 +9255,7 @@
       "microPending": false
     },
     {
-      "id": 244,
+      "id": 238,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -9528,7 +9294,7 @@
       "microPending": false
     },
     {
-      "id": 245,
+      "id": 239,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -9567,7 +9333,7 @@
       "microPending": false
     },
     {
-      "id": 246,
+      "id": 240,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -9606,7 +9372,7 @@
       "microPending": false
     },
     {
-      "id": 247,
+      "id": 241,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -9645,7 +9411,7 @@
       "microPending": false
     },
     {
-      "id": 248,
+      "id": 242,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -9684,7 +9450,7 @@
       "microPending": false
     },
     {
-      "id": 249,
+      "id": 243,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -9723,7 +9489,7 @@
       "microPending": false
     },
     {
-      "id": 250,
+      "id": 244,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -9762,7 +9528,7 @@
       "microPending": false
     },
     {
-      "id": 251,
+      "id": 245,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -9801,7 +9567,7 @@
       "microPending": false
     },
     {
-      "id": 252,
+      "id": 246,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -9840,7 +9606,7 @@
       "microPending": false
     },
     {
-      "id": 253,
+      "id": 247,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -9879,7 +9645,7 @@
       "microPending": false
     },
     {
-      "id": 254,
+      "id": 248,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -9918,7 +9684,7 @@
       "microPending": false
     },
     {
-      "id": 255,
+      "id": 249,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -9957,7 +9723,7 @@
       "microPending": false
     },
     {
-      "id": 256,
+      "id": 250,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -9996,7 +9762,7 @@
       "microPending": false
     },
     {
-      "id": 257,
+      "id": 251,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -10035,7 +9801,7 @@
       "microPending": false
     },
     {
-      "id": 258,
+      "id": 252,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -10074,7 +9840,7 @@
       "microPending": false
     },
     {
-      "id": 259,
+      "id": 253,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -10113,7 +9879,7 @@
       "microPending": false
     },
     {
-      "id": 260,
+      "id": 254,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -10152,7 +9918,7 @@
       "microPending": false
     },
     {
-      "id": 261,
+      "id": 255,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -10191,7 +9957,7 @@
       "microPending": false
     },
     {
-      "id": 262,
+      "id": 256,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -10230,7 +9996,7 @@
       "microPending": false
     },
     {
-      "id": 263,
+      "id": 257,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -10269,7 +10035,7 @@
       "microPending": false
     },
     {
-      "id": 264,
+      "id": 258,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -10308,7 +10074,7 @@
       "microPending": false
     },
     {
-      "id": 265,
+      "id": 259,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -10347,7 +10113,7 @@
       "microPending": false
     },
     {
-      "id": 266,
+      "id": 260,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -10386,7 +10152,7 @@
       "microPending": false
     },
     {
-      "id": 267,
+      "id": 261,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -10425,7 +10191,7 @@
       "microPending": false
     },
     {
-      "id": 268,
+      "id": 262,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -10464,7 +10230,7 @@
       "microPending": false
     },
     {
-      "id": 269,
+      "id": 263,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -10503,7 +10269,7 @@
       "microPending": false
     },
     {
-      "id": 270,
+      "id": 264,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -10542,7 +10308,7 @@
       "microPending": false
     },
     {
-      "id": 271,
+      "id": 265,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -10581,7 +10347,7 @@
       "microPending": false
     },
     {
-      "id": 272,
+      "id": 266,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -10620,7 +10386,7 @@
       "microPending": false
     },
     {
-      "id": 273,
+      "id": 267,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -10659,7 +10425,7 @@
       "microPending": false
     },
     {
-      "id": 274,
+      "id": 268,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -10698,7 +10464,7 @@
       "microPending": false
     },
     {
-      "id": 275,
+      "id": 269,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -10737,7 +10503,7 @@
       "microPending": false
     },
     {
-      "id": 276,
+      "id": 270,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -10776,7 +10542,7 @@
       "microPending": false
     },
     {
-      "id": 277,
+      "id": 271,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -10815,7 +10581,7 @@
       "microPending": false
     },
     {
-      "id": 278,
+      "id": 272,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -10854,7 +10620,7 @@
       "microPending": false
     },
     {
-      "id": 279,
+      "id": 273,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -10893,7 +10659,7 @@
       "microPending": false
     },
     {
-      "id": 280,
+      "id": 274,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -10932,7 +10698,7 @@
       "microPending": false
     },
     {
-      "id": 281,
+      "id": 275,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -10971,7 +10737,7 @@
       "microPending": false
     },
     {
-      "id": 282,
+      "id": 276,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -11010,7 +10776,7 @@
       "microPending": false
     },
     {
-      "id": 283,
+      "id": 277,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -11049,7 +10815,7 @@
       "microPending": false
     },
     {
-      "id": 284,
+      "id": 278,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -11088,7 +10854,7 @@
       "microPending": false
     },
     {
-      "id": 285,
+      "id": 279,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -11127,7 +10893,7 @@
       "microPending": false
     },
     {
-      "id": 286,
+      "id": 280,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -11166,7 +10932,7 @@
       "microPending": false
     },
     {
-      "id": 287,
+      "id": 281,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -11205,7 +10971,7 @@
       "microPending": false
     },
     {
-      "id": 288,
+      "id": 282,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -11244,7 +11010,7 @@
       "microPending": false
     },
     {
-      "id": 289,
+      "id": 283,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -11283,7 +11049,7 @@
       "microPending": false
     },
     {
-      "id": 290,
+      "id": 284,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -11322,7 +11088,7 @@
       "microPending": false
     },
     {
-      "id": 291,
+      "id": 285,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -11361,7 +11127,7 @@
       "microPending": false
     },
     {
-      "id": 292,
+      "id": 286,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -11400,7 +11166,7 @@
       "microPending": false
     },
     {
-      "id": 293,
+      "id": 287,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -11439,7 +11205,7 @@
       "microPending": false
     },
     {
-      "id": 294,
+      "id": 288,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -11478,7 +11244,7 @@
       "microPending": false
     },
     {
-      "id": 295,
+      "id": 289,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -11517,7 +11283,7 @@
       "microPending": false
     },
     {
-      "id": 296,
+      "id": 290,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -11556,7 +11322,7 @@
       "microPending": false
     },
     {
-      "id": 297,
+      "id": 291,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -11595,7 +11361,7 @@
       "microPending": false
     },
     {
-      "id": 298,
+      "id": 292,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -11634,7 +11400,7 @@
       "microPending": false
     },
     {
-      "id": 299,
+      "id": 293,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -11673,7 +11439,7 @@
       "microPending": false
     },
     {
-      "id": 300,
+      "id": 294,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -11712,7 +11478,7 @@
       "microPending": false
     },
     {
-      "id": 301,
+      "id": 295,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -11751,7 +11517,7 @@
       "microPending": false
     },
     {
-      "id": 302,
+      "id": 296,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -11790,7 +11556,7 @@
       "microPending": false
     },
     {
-      "id": 303,
+      "id": 297,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -11829,7 +11595,7 @@
       "microPending": false
     },
     {
-      "id": 304,
+      "id": 298,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -11868,7 +11634,7 @@
       "microPending": false
     },
     {
-      "id": 305,
+      "id": 299,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -11907,7 +11673,7 @@
       "microPending": false
     },
     {
-      "id": 306,
+      "id": 300,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -11946,7 +11712,7 @@
       "microPending": false
     },
     {
-      "id": 307,
+      "id": 301,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -11985,7 +11751,7 @@
       "microPending": false
     },
     {
-      "id": 308,
+      "id": 302,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -12024,7 +11790,7 @@
       "microPending": false
     },
     {
-      "id": 309,
+      "id": 303,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -12063,7 +11829,7 @@
       "microPending": false
     },
     {
-      "id": 310,
+      "id": 304,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -12102,7 +11868,7 @@
       "microPending": false
     },
     {
-      "id": 311,
+      "id": 305,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -12141,7 +11907,7 @@
       "microPending": false
     },
     {
-      "id": 312,
+      "id": 306,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -12180,7 +11946,7 @@
       "microPending": false
     },
     {
-      "id": 313,
+      "id": 307,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -12219,7 +11985,7 @@
       "microPending": false
     },
     {
-      "id": 314,
+      "id": 308,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -12258,7 +12024,7 @@
       "microPending": false
     },
     {
-      "id": 315,
+      "id": 309,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -12297,7 +12063,7 @@
       "microPending": false
     },
     {
-      "id": 316,
+      "id": 310,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -12336,7 +12102,7 @@
       "microPending": false
     },
     {
-      "id": 317,
+      "id": 311,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -12375,7 +12141,7 @@
       "microPending": false
     },
     {
-      "id": 318,
+      "id": 312,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -12414,7 +12180,7 @@
       "microPending": false
     },
     {
-      "id": 319,
+      "id": 313,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -12453,7 +12219,7 @@
       "microPending": false
     },
     {
-      "id": 320,
+      "id": 314,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -12492,7 +12258,7 @@
       "microPending": false
     },
     {
-      "id": 321,
+      "id": 315,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -12531,7 +12297,7 @@
       "microPending": false
     },
     {
-      "id": 322,
+      "id": 316,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -12570,7 +12336,7 @@
       "microPending": false
     },
     {
-      "id": 323,
+      "id": 317,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -12609,7 +12375,7 @@
       "microPending": false
     },
     {
-      "id": 324,
+      "id": 318,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -12648,7 +12414,7 @@
       "microPending": false
     },
     {
-      "id": 325,
+      "id": 319,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -12687,7 +12453,7 @@
       "microPending": false
     },
     {
-      "id": 326,
+      "id": 320,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -12726,7 +12492,7 @@
       "microPending": false
     },
     {
-      "id": 327,
+      "id": 321,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -12765,7 +12531,7 @@
       "microPending": false
     },
     {
-      "id": 328,
+      "id": 322,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -12804,7 +12570,7 @@
       "microPending": false
     },
     {
-      "id": 329,
+      "id": 323,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -12843,7 +12609,7 @@
       "microPending": false
     },
     {
-      "id": 330,
+      "id": 324,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -12882,7 +12648,7 @@
       "microPending": false
     },
     {
-      "id": 331,
+      "id": 325,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -12921,7 +12687,7 @@
       "microPending": false
     },
     {
-      "id": 332,
+      "id": 326,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -12960,7 +12726,7 @@
       "microPending": false
     },
     {
-      "id": 333,
+      "id": 327,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -12999,7 +12765,7 @@
       "microPending": false
     },
     {
-      "id": 334,
+      "id": 328,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -13038,7 +12804,7 @@
       "microPending": false
     },
     {
-      "id": 335,
+      "id": 329,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -13077,7 +12843,7 @@
       "microPending": false
     },
     {
-      "id": 336,
+      "id": 330,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -13116,7 +12882,7 @@
       "microPending": false
     },
     {
-      "id": 337,
+      "id": 331,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -13155,7 +12921,7 @@
       "microPending": false
     },
     {
-      "id": 338,
+      "id": 332,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -13194,7 +12960,7 @@
       "microPending": false
     },
     {
-      "id": 339,
+      "id": 333,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -13233,7 +12999,7 @@
       "microPending": false
     },
     {
-      "id": 340,
+      "id": 334,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -13272,7 +13038,7 @@
       "microPending": false
     },
     {
-      "id": 341,
+      "id": 335,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -13311,7 +13077,7 @@
       "microPending": false
     },
     {
-      "id": 342,
+      "id": 336,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -13350,7 +13116,7 @@
       "microPending": false
     },
     {
-      "id": 343,
+      "id": 337,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -13389,7 +13155,7 @@
       "microPending": false
     },
     {
-      "id": 344,
+      "id": 338,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -13428,7 +13194,7 @@
       "microPending": false
     },
     {
-      "id": 345,
+      "id": 339,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -13467,7 +13233,7 @@
       "microPending": false
     },
     {
-      "id": 346,
+      "id": 340,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -13506,7 +13272,7 @@
       "microPending": false
     },
     {
-      "id": 347,
+      "id": 341,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -13545,7 +13311,7 @@
       "microPending": false
     },
     {
-      "id": 348,
+      "id": 342,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -13584,7 +13350,7 @@
       "microPending": false
     },
     {
-      "id": 349,
+      "id": 343,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -13623,7 +13389,7 @@
       "microPending": false
     },
     {
-      "id": 350,
+      "id": 344,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -13662,7 +13428,7 @@
       "microPending": false
     },
     {
-      "id": 351,
+      "id": 345,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -13701,7 +13467,7 @@
       "microPending": false
     },
     {
-      "id": 352,
+      "id": 346,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -13740,7 +13506,7 @@
       "microPending": false
     },
     {
-      "id": 353,
+      "id": 347,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -13779,7 +13545,7 @@
       "microPending": false
     },
     {
-      "id": 354,
+      "id": 348,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -13818,7 +13584,7 @@
       "microPending": false
     },
     {
-      "id": 355,
+      "id": 349,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -13857,7 +13623,7 @@
       "microPending": false
     },
     {
-      "id": 356,
+      "id": 350,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -13896,7 +13662,7 @@
       "microPending": false
     },
     {
-      "id": 357,
+      "id": 351,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -13935,7 +13701,7 @@
       "microPending": false
     },
     {
-      "id": 358,
+      "id": 352,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -13974,7 +13740,7 @@
       "microPending": false
     },
     {
-      "id": 359,
+      "id": 353,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -14013,7 +13779,7 @@
       "microPending": false
     },
     {
-      "id": 360,
+      "id": 354,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -14052,7 +13818,7 @@
       "microPending": false
     },
     {
-      "id": 361,
+      "id": 355,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -14091,7 +13857,7 @@
       "microPending": false
     },
     {
-      "id": 362,
+      "id": 356,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -14130,7 +13896,7 @@
       "microPending": false
     },
     {
-      "id": 363,
+      "id": 357,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -14169,7 +13935,7 @@
       "microPending": false
     },
     {
-      "id": 364,
+      "id": 358,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -14208,7 +13974,7 @@
       "microPending": false
     },
     {
-      "id": 365,
+      "id": 359,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -14247,7 +14013,7 @@
       "microPending": false
     },
     {
-      "id": 366,
+      "id": 360,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -14286,7 +14052,7 @@
       "microPending": false
     },
     {
-      "id": 367,
+      "id": 361,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -14325,7 +14091,7 @@
       "microPending": false
     },
     {
-      "id": 368,
+      "id": 362,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -14364,7 +14130,7 @@
       "microPending": false
     },
     {
-      "id": 369,
+      "id": 363,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -14403,7 +14169,7 @@
       "microPending": false
     },
     {
-      "id": 370,
+      "id": 364,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -14442,7 +14208,7 @@
       "microPending": false
     },
     {
-      "id": 371,
+      "id": 365,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -14481,7 +14247,7 @@
       "microPending": false
     },
     {
-      "id": 372,
+      "id": 366,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -14520,7 +14286,7 @@
       "microPending": false
     },
     {
-      "id": 373,
+      "id": 367,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -14559,7 +14325,7 @@
       "microPending": false
     },
     {
-      "id": 374,
+      "id": 368,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -14598,7 +14364,7 @@
       "microPending": false
     },
     {
-      "id": 375,
+      "id": 369,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -14637,7 +14403,7 @@
       "microPending": false
     },
     {
-      "id": 376,
+      "id": 370,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -14676,7 +14442,7 @@
       "microPending": false
     },
     {
-      "id": 377,
+      "id": 371,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -14715,7 +14481,7 @@
       "microPending": false
     },
     {
-      "id": 378,
+      "id": 372,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -14754,7 +14520,7 @@
       "microPending": false
     },
     {
-      "id": 379,
+      "id": 373,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -14793,7 +14559,7 @@
       "microPending": false
     },
     {
-      "id": 380,
+      "id": 374,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -14832,7 +14598,7 @@
       "microPending": false
     },
     {
-      "id": 381,
+      "id": 375,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -14871,7 +14637,7 @@
       "microPending": false
     },
     {
-      "id": 382,
+      "id": 376,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -14910,7 +14676,7 @@
       "microPending": false
     },
     {
-      "id": 383,
+      "id": 377,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -14949,7 +14715,7 @@
       "microPending": false
     },
     {
-      "id": 384,
+      "id": 378,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -14988,7 +14754,7 @@
       "microPending": false
     },
     {
-      "id": 385,
+      "id": 379,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -15027,7 +14793,7 @@
       "microPending": false
     },
     {
-      "id": 386,
+      "id": 380,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -15066,7 +14832,7 @@
       "microPending": false
     },
     {
-      "id": 387,
+      "id": 381,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -15105,7 +14871,7 @@
       "microPending": false
     },
     {
-      "id": 388,
+      "id": 382,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -15144,7 +14910,7 @@
       "microPending": false
     },
     {
-      "id": 389,
+      "id": 383,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -15183,7 +14949,7 @@
       "microPending": false
     },
     {
-      "id": 390,
+      "id": 384,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -15222,7 +14988,7 @@
       "microPending": false
     },
     {
-      "id": 391,
+      "id": 385,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -15261,7 +15027,7 @@
       "microPending": false
     },
     {
-      "id": 392,
+      "id": 386,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -15300,7 +15066,7 @@
       "microPending": false
     },
     {
-      "id": 393,
+      "id": 387,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -15339,7 +15105,7 @@
       "microPending": false
     },
     {
-      "id": 394,
+      "id": 388,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -15378,7 +15144,7 @@
       "microPending": false
     },
     {
-      "id": 395,
+      "id": 389,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -15417,7 +15183,7 @@
       "microPending": false
     },
     {
-      "id": 396,
+      "id": 390,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -15456,7 +15222,7 @@
       "microPending": false
     },
     {
-      "id": 397,
+      "id": 391,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -15495,7 +15261,7 @@
       "microPending": false
     },
     {
-      "id": 398,
+      "id": 392,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -15534,7 +15300,7 @@
       "microPending": false
     },
     {
-      "id": 399,
+      "id": 393,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -15573,7 +15339,7 @@
       "microPending": false
     },
     {
-      "id": 400,
+      "id": 394,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -15612,7 +15378,7 @@
       "microPending": false
     },
     {
-      "id": 401,
+      "id": 395,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -15651,7 +15417,7 @@
       "microPending": false
     },
     {
-      "id": 402,
+      "id": 396,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -15690,7 +15456,7 @@
       "microPending": false
     },
     {
-      "id": 403,
+      "id": 397,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -15729,7 +15495,7 @@
       "microPending": false
     },
     {
-      "id": 404,
+      "id": 398,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -15768,7 +15534,7 @@
       "microPending": false
     },
     {
-      "id": 405,
+      "id": 399,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -15807,7 +15573,7 @@
       "microPending": false
     },
     {
-      "id": 406,
+      "id": 400,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -15846,7 +15612,7 @@
       "microPending": false
     },
     {
-      "id": 407,
+      "id": 401,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -15885,7 +15651,7 @@
       "microPending": false
     },
     {
-      "id": 408,
+      "id": 402,
       "direction": "LONG",
       "bias": "BULLISH",
       "smcDetail": "OB/CHoCH",
@@ -15924,7 +15690,7 @@
       "microPending": false
     },
     {
-      "id": 409,
+      "id": 403,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -15963,7 +15729,7 @@
       "microPending": false
     },
     {
-      "id": 410,
+      "id": 404,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -16002,7 +15768,7 @@
       "microPending": false
     },
     {
-      "id": 411,
+      "id": 405,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
@@ -16041,21 +15807,21 @@
       "microPending": false
     },
     {
-      "id": 412,
+      "id": 406,
       "direction": "SHORT",
       "bias": "BEARISH",
       "smcDetail": "OB/CHoCH",
       "score": 8,
       "entryTime": 1779150600,
       "entryPrice": 9.658,
-      "exitTime": 1779163200,
-      "exitPrice": 9.71,
+      "exitTime": 1779168600,
+      "exitPrice": 9.754579999999999,
       "tpPrice": 9.56142,
       "slPrice": 9.754579999999999,
       "liqPrice": 10.6199,
       "liqDistancePct": 9.96,
-      "result": "MAX_TIME",
-      "pnl": -1.08,
+      "result": "SL",
+      "pnl": -2,
       "win": false,
       "capitalUsed": 20,
       "hourUTC": 0,
@@ -16078,65 +15844,126 @@
       "claudeScore": 4,
       "microPass": true,
       "microPending": false
+    },
+    {
+      "id": 407,
+      "direction": "SHORT",
+      "bias": "BEARISH",
+      "smcDetail": "OB/CHoCH",
+      "score": 7,
+      "entryTime": 1779176700,
+      "entryPrice": 9.793,
+      "exitTime": 1779182100,
+      "exitPrice": 9.69507,
+      "tpPrice": 9.69507,
+      "slPrice": 9.890929999999999,
+      "liqPrice": 10.7684,
+      "liqDistancePct": 9.96,
+      "result": "TP",
+      "pnl": 2,
+      "win": true,
+      "capitalUsed": 20,
+      "hourUTC": 7,
+      "monthUTC": 5,
+      "volRatio": 1.06,
+      "mechaPct": 70.6,
+      "btcBias": "BEARISH",
+      "smc4hBias": "BEARISH",
+      "er4h": 0.178,
+      "erDir4h": "DOWN",
+      "virtualMinute": 8,
+      "priceImprovement": 0,
+      "price15mClose": 9.793,
+      "rsi15m": 65.7,
+      "rsi1h": 66.8,
+      "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=LINKUSDT dir=SHORT score=7/6 ts=2026-05-19 07:45 (min8)\nentry=9.7930 tp=9.6951 sl=9.8909\nrsi15m=65.7 rsi1h=66.8\nvol=1.06x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BEARISH er4h=0.18(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,vol_ok+1,ob_choch+1]",
+      "claudeResponse": "ESPERAR BAJA (score 2) — ✓ Vol 1.06x óptimo | ✓ BTC BEARISH acompaña SHORT | ✓ RSI 65.7 zona SHORT alta — ✗ Mecha 70.6% spike | ✗ 7h hora débil SHORT | Vol 1.06x Mecha 70.6% RSI 65.7 7h BEARISH",
+      "claudeDecision": "ESPERAR",
+      "claudeConviction": "BAJA",
+      "claudeScore": 2,
+      "microPass": true,
+      "microPending": false
+    },
+    {
+      "id": 408,
+      "direction": "SHORT",
+      "bias": "BEARISH",
+      "smcDetail": "OB/CHoCH",
+      "score": 8,
+      "entryTime": 1779247800,
+      "entryPrice": 9.481,
+      "exitTime": 1779253200,
+      "exitPrice": 9.57581,
+      "tpPrice": 9.38619,
+      "slPrice": 9.57581,
+      "liqPrice": 10.4253,
+      "liqDistancePct": 9.96,
+      "result": "SL",
+      "pnl": -2,
+      "win": false,
+      "capitalUsed": 20,
+      "hourUTC": 3,
+      "monthUTC": 5,
+      "volRatio": 0.32,
+      "mechaPct": 14.3,
+      "btcBias": "BEARISH",
+      "smc4hBias": "BEARISH",
+      "er4h": 0.184,
+      "erDir4h": "DOWN",
+      "virtualMinute": 0,
+      "priceImprovement": -0.0738,
+      "price15mClose": 9.488,
+      "rsi15m": 55.5,
+      "rsi1h": 46.4,
+      "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=LINKUSDT dir=SHORT score=8/6 ts=2026-05-20 03:30 (min0)\nentry=9.4810 tp=9.3862 sl=9.5758\nrsi15m=55.5 rsi1h=46.4\nvol=0.32x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BEARISH er4h=0.18(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
+      "claudeResponse": "ENTRAR MEDIA (score 5) — ✓ Mecha 14.3% premium (WR=92% shorts) | ✓ 3h Asia media (100% WR) | ✓ BTC BEARISH acompaña SHORT | ✓ RSI 55.5 zona SHORT alta — ✗ Vol 0.32x muy bajo | Vol 0.32x Mecha 14.3% RSI 55.5 3h BEARISH",
+      "claudeDecision": "ENTRAR",
+      "claudeConviction": "MEDIA",
+      "claudeScore": 5,
+      "microPass": true,
+      "microPending": false
+    },
+    {
+      "id": 409,
+      "direction": "SHORT",
+      "bias": "BEARISH",
+      "smcDetail": "OB/CHoCH",
+      "score": 8,
+      "entryTime": 1779254100,
+      "entryPrice": 9.554,
+      "exitTime": 1779292800,
+      "exitPrice": 9.64954,
+      "tpPrice": 9.45846,
+      "slPrice": 9.64954,
+      "liqPrice": 10.5056,
+      "liqDistancePct": 9.96,
+      "result": "SL",
+      "pnl": -2,
+      "win": false,
+      "capitalUsed": 20,
+      "hourUTC": 5,
+      "monthUTC": 5,
+      "volRatio": 0.52,
+      "mechaPct": 9.5,
+      "btcBias": "BEARISH",
+      "smc4hBias": "BEARISH",
+      "er4h": 0.096,
+      "erDir4h": "DOWN",
+      "virtualMinute": 0,
+      "priceImprovement": -0.0105,
+      "price15mClose": 9.555,
+      "rsi15m": 65,
+      "rsi1h": 54.9,
+      "detectorSnapshot": "ALERT:COLIBRI:ENTRY_SIGNAL\nsym=LINKUSDT dir=SHORT score=8/6 ts=2026-05-20 05:15 (min0)\nentry=9.5540 tp=9.4585 sl=9.6495\nrsi15m=65.0 rsi1h=54.9\nvol=0.52x fund=N/A (backtest)\nsmcBias=BEARISH btcBias=BEARISH smc4h=BEARISH er4h=0.10(DOWN) confluence=true\nreasons=[bb+2,smc+2,btc_bear+1,rsi1h_lat+1,vol_ok+1,ob_choch+1]",
+      "claudeResponse": "ENTRAR ALTA (score 6) — ✓ Mecha 9.5% premium (WR=92% shorts) | ✓ Vol 0.52x bajo | ✓ BTC BEARISH acompaña SHORT | ✓ RSI 65.0 zona SHORT alta — ✗ 5h hora neutral SHORT | Vol 0.52x Mecha 9.5% RSI 65.0 5h BEARISH",
+      "claudeDecision": "ENTRAR",
+      "claudeConviction": "ALTA",
+      "claudeScore": 6,
+      "microPass": true,
+      "microPending": false
     }
   ],
   "orderBlocks": [
-    {
-      "high": 16.289,
-      "low": 16.022,
-      "bias": "BULLISH",
-      "ts": 1746874800,
-      "invalidatedAt": 1747317600
-    },
-    {
-      "high": 16.59,
-      "low": 16.371,
-      "bias": "BULLISH",
-      "ts": 1746950400,
-      "invalidatedAt": 1747072800
-    },
-    {
-      "high": 16.76,
-      "low": 16.004,
-      "bias": "BULLISH",
-      "ts": 1747072800,
-      "invalidatedAt": 1747342800
-    },
-    {
-      "high": 16.829,
-      "low": 16.702,
-      "bias": "BEARISH",
-      "ts": 1747090800,
-      "invalidatedAt": 1747148400
-    },
-    {
-      "high": 17.159,
-      "low": 16.922,
-      "bias": "BULLISH",
-      "ts": 1747224000,
-      "invalidatedAt": 1747231200
-    },
-    {
-      "high": 17.263,
-      "low": 16.808,
-      "bias": "BEARISH",
-      "ts": 1747227600,
-      "invalidatedAt": 1752789600
-    },
-    {
-      "high": 17.026,
-      "low": 16.853,
-      "bias": "BULLISH",
-      "ts": 1747260000,
-      "invalidatedAt": 1747270800
-    },
-    {
-      "high": 17.2,
-      "low": 17,
-      "bias": "BEARISH",
-      "ts": 1747267200,
-      "invalidatedAt": 1752742800
-    },
     {
       "high": 16.263,
       "low": 15.979,
@@ -19817,33 +19644,57 @@
       "low": 9.72,
       "bias": "BEARISH",
       "ts": 1779051600,
+      "invalidatedAt": 1779170400
+    },
+    {
+      "high": 9.627,
+      "low": 9.58,
+      "bias": "BEARISH",
+      "ts": 1779271200,
+      "invalidatedAt": 1779296400
+    },
+    {
+      "high": 9.6,
+      "low": 9.476,
+      "bias": "BULLISH",
+      "ts": 1779282000,
+      "invalidatedAt": 1779476400
+    },
+    {
+      "high": 9.656,
+      "low": 9.612,
+      "bias": "BULLISH",
+      "ts": 1779310800,
+      "invalidatedAt": 1779357600
+    },
+    {
+      "high": 9.84,
+      "low": 9.793,
+      "bias": "BULLISH",
+      "ts": 1779444000,
+      "invalidatedAt": 1779458400
+    },
+    {
+      "high": 9.617,
+      "low": 9.568,
+      "bias": "BEARISH",
+      "ts": 1779584400,
       "invalidatedAt": null
+    },
+    {
+      "high": 9.56,
+      "low": 9.523,
+      "bias": "BULLISH",
+      "ts": 1779595200,
+      "invalidatedAt": 1779627600
     }
   ],
   "structureBreaks": [
     {
       "type": "BOS",
-      "direction": "BULLISH",
-      "price": 16.509,
-      "ts": 1746882000
-    },
-    {
-      "type": "BOS",
-      "direction": "BULLISH",
-      "price": 16.718,
-      "ts": 1746964800
-    },
-    {
-      "type": "BOS",
-      "direction": "BULLISH",
-      "price": 16.829,
-      "ts": 1747090800
-    },
-    {
-      "type": "CHoCH",
       "direction": "BEARISH",
-      "price": 16.281,
-      "ts": 1747098000
+      "price": 15.964,
+      "ts": 1747339200
     },
     {
       "type": "CHoCH",
@@ -22034,6 +21885,24 @@
       "direction": "BULLISH",
       "price": 10.313,
       "ts": 1778734800
+    },
+    {
+      "type": "CHoCH",
+      "direction": "BULLISH",
+      "price": 9.646,
+      "ts": 1779285600
+    },
+    {
+      "type": "BOS",
+      "direction": "BULLISH",
+      "price": 9.892,
+      "ts": 1779447600
+    },
+    {
+      "type": "CHoCH",
+      "direction": "BEARISH",
+      "price": 9.488,
+      "ts": 1779598800
     }
   ]
 }
