@@ -62,13 +62,13 @@
         "troughRsi": 64.82699148431583
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 43.7,
-        "rsi2": 45.6,
-        "rsi3": 48.4,
-        "volRatio": 1.61,
-        "bbPct5m": 0.08,
-        "btcRsi5m": 56.8
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -164,13 +164,13 @@
         "troughRsi": 55.67666550401106
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 59.7,
-        "rsi2": 63.6,
-        "rsi3": 63.9,
-        "volRatio": 0.68,
-        "bbPct5m": 0.67,
-        "btcRsi5m": 57.4
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -224,13 +224,13 @@
         "troughRsi": 37.73282374639493
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 47.9,
-        "rsi2": 46.2,
-        "rsi3": 44.1,
-        "volRatio": 0.58,
-        "bbPct5m": 0.39,
-        "btcRsi5m": 39.9
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -504,13 +504,13 @@
         "troughRsi": 39.67649304036933
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 46.2,
-        "rsi2": 44.5,
-        "rsi3": 43.3,
-        "volRatio": 0.99,
-        "bbPct5m": 0.38,
-        "btcRsi5m": 41.2
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -555,23 +555,15 @@
       "filterConviction": "ALTA",
       "filterScore": 6,
       "filterReason": "ENTRAR ALTA (score 6) — ✓ Vol 0.89x óptimo (WR 62%) | ✓ Mecha 12.2% baja | ✓ 1h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 30.5 oversold — neutro | Vol 0.89x Mecha 12.2% RSI 30.5 1h BULLISH",
-      "entry_trigger": "5M_B",
-      "entryMinute": 20,
+      "entry_trigger": "SKIP_STALE",
+      "entryMinute": 30,
       "rsiPatternResult": {
-        "signal": "confirms",
-        "currentRsi": 25.498979179027998,
-        "peakRsi": 27.123865459910704,
-        "troughRsi": 21.09268768932415
+        "signal": "stale_favorable",
+        "currentRsi": 38.24698369484134,
+        "peakRsi": 29.092512357874284,
+        "troughRsi": 22.429109530320346
       },
-      "decline5mResult": {
-        "path": "B",
-        "rsi1": 47.4,
-        "rsi2": 37.9,
-        "rsi3": 40.7,
-        "volRatio": 0.62,
-        "bbPct5m": 0.55,
-        "btcRsi5m": 63.2
-      }
+      "decline5mResult": null
     },
     {
       "id": 12,
@@ -616,21 +608,21 @@
       "filterScore": 11,
       "filterReason": "ENTRAR ALTA (score 11) — ✓ Vol 0.84x óptimo (WR 62%) | ✓ Mecha 75.0% extrema | ✓ 6h excelente LONG SOL (WR 70-71%) | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 43.8 zona óptima LONG | Vol 0.84x Mecha 75.0% RSI 43.8 6h BULLISH",
       "entry_trigger": "5M_A",
-      "entryMinute": 15,
+      "entryMinute": 30,
       "rsiPatternResult": {
         "signal": "confirms",
-        "currentRsi": 51.70239356629538,
-        "peakRsi": 58.25607953782071,
-        "troughRsi": 49.02861126709955
+        "currentRsi": 54.70115417999213,
+        "peakRsi": 53.856077981651566,
+        "troughRsi": 46.014839358652246
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 47.5,
-        "rsi2": 40.7,
-        "rsi3": 38.3,
-        "volRatio": 0.96,
-        "bbPct5m": 0.39,
-        "btcRsi5m": 43.4
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -675,22 +667,22 @@
       "filterConviction": "MEDIA",
       "filterScore": 5,
       "filterReason": "ENTRAR MEDIA (score 5) — ✓ Mecha 50.0% alta | ✓ 16h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 47.1 zona óptima LONG — ✗ Vol 0.46x muy bajo | Vol 0.46x Mecha 50.0% RSI 47.1 16h BULLISH",
-      "entry_trigger": "5M_B",
-      "entryMinute": 20,
+      "entry_trigger": "5M_A",
+      "entryMinute": 30,
       "rsiPatternResult": {
         "signal": "confirms",
-        "currentRsi": 40.38560426212135,
-        "peakRsi": 44.748299319727565,
-        "troughRsi": 38.1906780403311
+        "currentRsi": 45.6052683898846,
+        "peakRsi": 45.3828134631979,
+        "troughRsi": 39.87507171037628
       },
       "decline5mResult": {
-        "path": "B",
-        "rsi1": 49.9,
-        "rsi2": 46.7,
-        "rsi3": 47.5,
-        "volRatio": 0.64,
-        "bbPct5m": 0.34,
-        "btcRsi5m": 44.9
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -735,7 +727,7 @@
       "filterConviction": "ALTA",
       "filterScore": 8,
       "filterReason": "ENTRAR ALTA (score 8) — ✓ Vol 1.17x moderado | ✓ Mecha 25.3% óptima LONG (WR 59%) | ✓ 23h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 41.3 zona óptima LONG | Vol 1.17x Mecha 25.3% RSI 41.3 23h BULLISH",
-      "entry_trigger": "5M_B",
+      "entry_trigger": "5M_A",
       "entryMinute": 15,
       "rsiPatternResult": {
         "signal": "confirms",
@@ -744,13 +736,13 @@
         "troughRsi": 33.053873137650086
       },
       "decline5mResult": {
-        "path": "B",
-        "rsi1": 43.6,
-        "rsi2": 42.6,
-        "rsi3": 44.5,
-        "volRatio": 1.2,
-        "bbPct5m": 0.33,
-        "btcRsi5m": 33.8
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -795,23 +787,15 @@
       "filterConviction": "ALTA",
       "filterScore": 6,
       "filterReason": "ENTRAR ALTA (score 6) — ✓ Vol 1.78x moderado | ✓ Mecha 58.2% alta | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 41.4 zona óptima LONG — ✗ 14h débil LONG SOL (WR 40-50%) | Vol 1.78x Mecha 58.2% RSI 41.4 14h BULLISH",
-      "entry_trigger": "5M_A",
-      "entryMinute": 15,
+      "entry_trigger": "SKIP_STALE",
+      "entryMinute": 45,
       "rsiPatternResult": {
-        "signal": "confirms",
-        "currentRsi": 43.395539379555956,
-        "peakRsi": 52.917630560896804,
-        "troughRsi": 40.69140250087988
+        "signal": "stale_adverso",
+        "currentRsi": 33.93576193750914,
+        "peakRsi": 55.264404104183,
+        "troughRsi": 41.25363323427533
       },
-      "decline5mResult": {
-        "path": "A",
-        "rsi1": 38.4,
-        "rsi2": 36.5,
-        "rsi3": 28.3,
-        "volRatio": 1.94,
-        "bbPct5m": 0.21,
-        "btcRsi5m": 49.2
-      }
+      "decline5mResult": null
     },
     {
       "id": 16,
@@ -907,10 +891,10 @@
       "filterConviction": "ALTA",
       "filterScore": 7,
       "filterReason": "ENTRAR ALTA (score 7) — ✓ Vol 1.20x moderado | ✓ Mecha 55.2% alta | ✓ 16h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 41.9 zona óptima LONG | Vol 1.20x Mecha 55.2% RSI 41.9 16h BULLISH",
-      "entry_trigger": "SKIP_5M",
+      "entry_trigger": "SKIP_RSI",
       "entryMinute": 45,
       "rsiPatternResult": {
-        "signal": "confirms",
+        "signal": "neutral",
         "currentRsi": 39.92824877228009,
         "peakRsi": 47.66885080645153,
         "troughRsi": 37.042421138260366
@@ -1010,13 +994,13 @@
         "troughRsi": 60.581174984206925
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 42.6,
-        "rsi2": 46.4,
-        "rsi3": 56.5,
-        "volRatio": 1.07,
-        "bbPct5m": 0.35,
-        "btcRsi5m": 50.5
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -1061,15 +1045,23 @@
       "filterConviction": "MEDIA",
       "filterScore": 5,
       "filterReason": "ENTRAR MEDIA (score 5) — ✓ Vol 0.96x óptimo (WR 64%) | ✓ Mecha 27.7% moderada | ✓ 11h madrugada asiática | ✓ BTC BULLISH neutral | ✓ RSI 64.3 óptimo | Vol 0.96x Mecha 27.7% RSI 64.3 11h BULLISH",
-      "entry_trigger": "SKIP_RSI",
-      "entryMinute": 45,
+      "entry_trigger": "5M_A",
+      "entryMinute": 30,
       "rsiPatternResult": {
-        "signal": "contradicts",
-        "currentRsi": 67.19936404293995,
-        "peakRsi": 70.35922777550148,
-        "troughRsi": 61.0453917128227
+        "signal": "confirms",
+        "currentRsi": 65.97320468582407,
+        "peakRsi": 74.99590157215653,
+        "troughRsi": 67.39523121387256
       },
-      "decline5mResult": null
+      "decline5mResult": {
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
+      }
     },
     {
       "id": 21,
@@ -1113,7 +1105,7 @@
       "filterConviction": "ALTA",
       "filterScore": 8,
       "filterReason": "ENTRAR ALTA (score 8) — ✓ Vol 0.67x óptimo (WR 64%) | ✓ Mecha 17.5% limpio (WR 72%) | ✓ 16h europea/americana | ✓ BTC BULLISH neutral | ✓ RSI 57.0 óptimo | Vol 0.67x Mecha 17.5% RSI 57.0 16h BULLISH",
-      "entry_trigger": "SKIP_5M",
+      "entry_trigger": "5M_A",
       "entryMinute": 45,
       "rsiPatternResult": {
         "signal": "confirms",
@@ -1121,7 +1113,15 @@
         "peakRsi": 66.19472185248262,
         "troughRsi": 59.22303018330863
       },
-      "decline5mResult": null
+      "decline5mResult": {
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
+      }
     },
     {
       "id": 22,
@@ -1174,13 +1174,13 @@
         "troughRsi": 28.55393806295922
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 43.6,
-        "rsi2": 38.1,
-        "rsi3": 35.6,
-        "volRatio": 0.98,
-        "bbPct5m": 0.33,
-        "btcRsi5m": 45.9
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -1234,13 +1234,13 @@
         "troughRsi": 65.66743954951963
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 65.2,
-        "rsi2": 65.4,
-        "rsi3": 65.5,
-        "volRatio": 1.15,
-        "bbPct5m": 0.77,
-        "btcRsi5m": 49.7
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -1336,13 +1336,13 @@
         "troughRsi": 61.680833561831435
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 61.9,
-        "rsi2": 66.1,
-        "rsi3": 70.9,
-        "volRatio": 0.52,
-        "bbPct5m": 0.5,
-        "btcRsi5m": 61.7
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -1396,13 +1396,13 @@
         "troughRsi": 66.86415730129026
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 47.5,
-        "rsi2": 53.8,
-        "rsi3": 55.8,
-        "volRatio": 0.98,
-        "bbPct5m": 0.42,
-        "btcRsi5m": 36.8
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -1508,13 +1508,13 @@
         "troughRsi": 56.13779718583211
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 57.4,
-        "rsi2": 59.5,
-        "rsi3": 69.3,
-        "volRatio": 1.47,
-        "bbPct5m": 0.65,
-        "btcRsi5m": 51.9
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -1602,21 +1602,21 @@
       "filterScore": 6,
       "filterReason": "ENTRAR ALTA (score 6) — ✓ Vol 0.86x óptimo (WR 62%) | ✓ Mecha 63.3% extrema | ✓ 21h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 37.4 oversold — neutro | Vol 0.86x Mecha 63.3% RSI 37.4 21h BULLISH",
       "entry_trigger": "5M_A",
-      "entryMinute": 15,
+      "entryMinute": 30,
       "rsiPatternResult": {
         "signal": "confirms",
-        "currentRsi": 25.17348896502709,
-        "peakRsi": 21.797857475546678,
-        "troughRsi": 21.321797610242783
+        "currentRsi": 33.31174767284408,
+        "peakRsi": 25.20785043180223,
+        "troughRsi": 21.588247817755445
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 48,
-        "rsi2": 44.1,
-        "rsi3": 36.9,
-        "volRatio": 0.97,
-        "bbPct5m": 0.59,
-        "btcRsi5m": 40.5
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -1661,10 +1661,10 @@
       "filterConviction": "ALTA",
       "filterScore": 8,
       "filterReason": "ENTRAR ALTA (score 8) — ✓ Vol 1.97x moderado | ✓ Mecha 63.4% extrema | ✓ 10h excelente LONG SOL (WR 70-71%) | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 39.9 oversold — neutro | Vol 1.97x Mecha 63.4% RSI 39.9 10h BULLISH",
-      "entry_trigger": "SKIP_5M",
+      "entry_trigger": "SKIP_RSI",
       "entryMinute": 45,
       "rsiPatternResult": {
-        "signal": "confirms",
+        "signal": "neutral",
         "currentRsi": 45.95856985641411,
         "peakRsi": 51.819345401353324,
         "troughRsi": 42.71432993432658
@@ -1714,21 +1714,21 @@
       "filterScore": 4,
       "filterReason": "ENTRAR MEDIA (score 4) — ✓ Vol 2.07x moderado | ✓ Mecha 49.5% alta | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 34.3 oversold — neutro — ✗ 14h débil LONG SOL (WR 40-50%) | Vol 2.07x Mecha 49.5% RSI 34.3 14h BULLISH",
       "entry_trigger": "5M_A",
-      "entryMinute": 15,
+      "entryMinute": 45,
       "rsiPatternResult": {
         "signal": "confirms",
-        "currentRsi": 34.95005770721241,
-        "peakRsi": 67.31099047054114,
-        "troughRsi": 32.290364378438724
+        "currentRsi": 38.38031858245077,
+        "peakRsi": 46.46035875667542,
+        "troughRsi": 31.067270511836313
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 31.9,
-        "rsi2": 31.5,
-        "rsi3": 29.5,
-        "volRatio": 0.96,
-        "bbPct5m": 0.18,
-        "btcRsi5m": 24.6
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -1773,15 +1773,23 @@
       "filterConviction": "ALTA",
       "filterScore": 9,
       "filterReason": "ENTRAR ALTA (score 9) — ✓ Vol 0.81x óptimo (WR 64%) | ✓ Mecha 4.0% limpio (WR 72%) | ✓ 3h asiática tardía (WR 70%) | ✓ BTC BULLISH neutral | ✓ RSI 54.1 óptimo | Vol 0.81x Mecha 4.0% RSI 54.1 3h BULLISH",
-      "entry_trigger": "SKIP_RSI",
-      "entryMinute": 45,
+      "entry_trigger": "5M_A",
+      "entryMinute": 15,
       "rsiPatternResult": {
-        "signal": "contradicts",
-        "currentRsi": 69.17344375141485,
-        "peakRsi": 73.71212306787817,
-        "troughRsi": 65.12541807412036
+        "signal": "confirms",
+        "currentRsi": 68.07404970195124,
+        "peakRsi": 76.90717572819037,
+        "troughRsi": 68.13749390541192
       },
-      "decline5mResult": null
+      "decline5mResult": {
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
+      }
     },
     {
       "id": 34,
@@ -1868,21 +1876,21 @@
       "filterScore": 8,
       "filterReason": "ENTRAR ALTA (score 8) — ✓ Vol 0.76x óptimo (WR 64%) | ✓ Mecha 8.2% limpio (WR 72%) | ✓ 13h europea/americana | ✓ BTC BEARISH acompaña SHORT | Vol 0.76x Mecha 8.2% RSI 73.1 13h BEARISH",
       "entry_trigger": "5M_A",
-      "entryMinute": 45,
+      "entryMinute": 15,
       "rsiPatternResult": {
         "signal": "confirms",
-        "currentRsi": 64.10574991274461,
-        "peakRsi": 79.94158282720544,
-        "troughRsi": 73.33872526598098
+        "currentRsi": 74.82595765519,
+        "peakRsi": 81.88284942241589,
+        "troughRsi": 75.90501013611332
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 53.8,
-        "rsi2": 63.1,
-        "rsi3": 70,
-        "volRatio": 1.4,
-        "bbPct5m": 0.27,
-        "btcRsi5m": 52.3
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -2020,13 +2028,13 @@
         "troughRsi": 13.875092157774162
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 44.8,
-        "rsi2": 42.9,
-        "rsi3": 39.4,
-        "volRatio": 0.81,
-        "bbPct5m": 0.46,
-        "btcRsi5m": 47.6
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -2080,13 +2088,13 @@
         "troughRsi": 41.13376762775464
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 45.7,
-        "rsi2": 39.7,
-        "rsi3": 28.1,
-        "volRatio": 1.43,
-        "bbPct5m": 0.58,
-        "btcRsi5m": 47.8
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -2131,23 +2139,15 @@
       "filterConviction": "ALTA",
       "filterScore": 9,
       "filterReason": "ENTRAR ALTA (score 9) — ✓ Vol 0.53x óptimo (WR 62%) | ✓ Mecha 69.0% extrema | ✓ 1h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 52.9 momentum alcista (WR 80%) | Vol 0.53x Mecha 69.0% RSI 52.9 1h BULLISH",
-      "entry_trigger": "5M_B",
-      "entryMinute": 30,
+      "entry_trigger": "SKIP_STALE",
+      "entryMinute": 45,
       "rsiPatternResult": {
-        "signal": "confirms",
-        "currentRsi": 47.807587806568755,
-        "peakRsi": 50.932308735450356,
-        "troughRsi": 45.58516632643112
+        "signal": "stale_favorable",
+        "currentRsi": 59.920856317974625,
+        "peakRsi": 52.34796900680921,
+        "troughRsi": 49.130405302324064
       },
-      "decline5mResult": {
-        "path": "B",
-        "rsi1": 48.3,
-        "rsi2": 46.8,
-        "rsi3": 48.5,
-        "volRatio": 2.79,
-        "bbPct5m": 0.44,
-        "btcRsi5m": 40.9
-      }
+      "decline5mResult": null
     },
     {
       "id": 41,
@@ -2191,23 +2191,15 @@
       "filterConviction": "ALTA",
       "filterScore": 7,
       "filterReason": "ENTRAR ALTA (score 7) — ✓ Vol 0.70x óptimo (WR 62%) | ✓ Mecha 43.8% alta | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 41.9 zona óptima LONG — ✗ 11h débil LONG SOL (WR 40-50%) | Vol 0.70x Mecha 43.8% RSI 41.9 11h BULLISH",
-      "entry_trigger": "5M_A",
-      "entryMinute": 15,
+      "entry_trigger": "SKIP_RSI",
+      "entryMinute": 45,
       "rsiPatternResult": {
-        "signal": "confirms",
-        "currentRsi": 36.4035639226492,
-        "peakRsi": 38.748483833122606,
-        "troughRsi": 32.406939531749586
+        "signal": "contradicts",
+        "currentRsi": 23.67194720098594,
+        "peakRsi": 26.80073126142578,
+        "troughRsi": 23.106767865369918
       },
-      "decline5mResult": {
-        "path": "A",
-        "rsi1": 40.1,
-        "rsi2": 39.6,
-        "rsi3": 31.3,
-        "volRatio": 0.98,
-        "bbPct5m": 0.38,
-        "btcRsi5m": 50.4
-      }
+      "decline5mResult": null
     },
     {
       "id": 42,
@@ -2251,7 +2243,7 @@
       "filterConviction": "MEDIA",
       "filterScore": 5,
       "filterReason": "ENTRAR MEDIA (score 5) — ✓ Vol 1.13x moderado | ✓ Mecha 1.1% limpio (WR 72%) | ✓ 8h madrugada asiática | ✓ BTC BULLISH neutral | ✓ RSI 55.5 óptimo | Vol 1.13x Mecha 1.1% RSI 55.5 8h BULLISH",
-      "entry_trigger": "SKIP_5M",
+      "entry_trigger": "5M_A",
       "entryMinute": 45,
       "rsiPatternResult": {
         "signal": "confirms",
@@ -2259,7 +2251,15 @@
         "peakRsi": 69.90041094368928,
         "troughRsi": 55.81550290231038
       },
-      "decline5mResult": null
+      "decline5mResult": {
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
+      }
     },
     {
       "id": 43,
@@ -2364,13 +2364,13 @@
         "troughRsi": 61.26647333469537
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 62,
-        "rsi2": 62.1,
-        "rsi3": 64.8,
-        "volRatio": 1.14,
-        "bbPct5m": 0.72,
-        "btcRsi5m": 73.3
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -2500,7 +2500,7 @@
       "filterScore": 6,
       "filterReason": "ENTRAR ALTA (score 6) — ✓ Mecha 13.9% limpio (WR 72%) | ✓ 13h europea/americana | ✓ BTC BEARISH acompaña SHORT | ✓ RSI 63.5 óptimo — ✗ Vol 2.12x alto | Vol 2.12x Mecha 13.9% RSI 63.5 13h BEARISH",
       "entry_trigger": "5M_A",
-      "entryMinute": 20,
+      "entryMinute": 15,
       "rsiPatternResult": {
         "signal": "confirms",
         "currentRsi": 64.51578755768469,
@@ -2508,13 +2508,13 @@
         "troughRsi": 62.63126982262419
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 56.7,
-        "rsi2": 61,
-        "rsi3": 67.1,
-        "volRatio": 1.52,
-        "bbPct5m": 0.59,
-        "btcRsi5m": 66.3
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -2559,15 +2559,23 @@
       "filterConviction": "MEDIA",
       "filterScore": 5,
       "filterReason": "ENTRAR MEDIA (score 5) — ✓ Mecha 5.7% limpio (WR 72%) | ✓ 9h madrugada asiática | ✓ BTC BEARISH acompaña SHORT | ✓ RSI 59.0 óptimo — ✗ Vol 2.96x alto | Vol 2.96x Mecha 5.7% RSI 59.0 9h BEARISH",
-      "entry_trigger": "SKIP_RSI",
-      "entryMinute": 45,
+      "entry_trigger": "5M_A",
+      "entryMinute": 15,
       "rsiPatternResult": {
-        "signal": "contradicts",
-        "currentRsi": 69.1077430345167,
-        "peakRsi": 71.8046158124017,
-        "troughRsi": 62.974944087442424
+        "signal": "confirms",
+        "currentRsi": 59.87788540847153,
+        "peakRsi": 68.49507448859188,
+        "troughRsi": 51.04104699583592
       },
-      "decline5mResult": null
+      "decline5mResult": {
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
+      }
     },
     {
       "id": 49,
@@ -2696,7 +2704,7 @@
       "filterScore": 5,
       "filterReason": "ENTRAR MEDIA (score 5) — ✓ Mecha 4.3% limpio (WR 72%) | ✓ 7h madrugada asiática | ✓ BTC BEARISH acompaña SHORT | ✓ RSI 64.8 óptimo — ✗ Vol 1.78x alto | Vol 1.78x Mecha 4.3% RSI 64.8 7h BEARISH",
       "entry_trigger": "5M_A",
-      "entryMinute": 40,
+      "entryMinute": 30,
       "rsiPatternResult": {
         "signal": "confirms",
         "currentRsi": 59.96301728387202,
@@ -2704,13 +2712,13 @@
         "troughRsi": 52.11924719278836
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 54.5,
-        "rsi2": 57.7,
-        "rsi3": 65,
-        "volRatio": 0.54,
-        "bbPct5m": 0.46,
-        "btcRsi5m": 57.1
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -2881,7 +2889,7 @@
       "filterConviction": "MEDIA",
       "filterScore": 5,
       "filterReason": "ENTRAR MEDIA (score 5) — ✓ Vol 0.63x óptimo (WR 64%) | ✓ 16h europea/americana | ✓ BTC BULLISH neutral | ✓ RSI 63.2 óptimo — ✗ Mecha 58.8% spike | Vol 0.63x Mecha 58.8% RSI 63.2 16h BULLISH",
-      "entry_trigger": "SKIP_5M",
+      "entry_trigger": "5M_A",
       "entryMinute": 45,
       "rsiPatternResult": {
         "signal": "confirms",
@@ -2889,7 +2897,15 @@
         "peakRsi": 66.6266378459157,
         "troughRsi": 54.68468864280864
       },
-      "decline5mResult": null
+      "decline5mResult": {
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
+      }
     },
     {
       "id": 56,
@@ -2933,15 +2949,23 @@
       "filterConviction": "ALTA",
       "filterScore": 9,
       "filterReason": "ENTRAR ALTA (score 9) — ✓ Vol 0.89x óptimo (WR 62%) | ✓ Mecha 30.8% óptima LONG (WR 59%) | ✓ 4h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 44.7 zona óptima LONG | Vol 0.89x Mecha 30.8% RSI 44.7 4h BULLISH",
-      "entry_trigger": "SKIP_5M",
-      "entryMinute": 45,
+      "entry_trigger": "5M_A",
+      "entryMinute": 15,
       "rsiPatternResult": {
         "signal": "confirms",
-        "currentRsi": 39.053715244653525,
-        "peakRsi": 38.18689936407478,
-        "troughRsi": 32.93939300188781
+        "currentRsi": 38.36911579468061,
+        "peakRsi": 40.23894035148503,
+        "troughRsi": 32.82807703459754
       },
-      "decline5mResult": null
+      "decline5mResult": {
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
+      }
     },
     {
       "id": 57,
@@ -2994,13 +3018,13 @@
         "troughRsi": 33.16692981261177
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 46.6,
-        "rsi2": 42.6,
-        "rsi3": 29.9,
-        "volRatio": 1.64,
-        "bbPct5m": 0.45,
-        "btcRsi5m": 23.6
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -3106,13 +3130,13 @@
         "troughRsi": 33.482936367605404
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 40.2,
-        "rsi2": 36.3,
-        "rsi3": 26,
-        "volRatio": 1.93,
-        "bbPct5m": 0.31,
-        "btcRsi5m": 32.2
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -3209,7 +3233,7 @@
       "filterConviction": "ALTA",
       "filterScore": 11,
       "filterReason": "ENTRAR ALTA (score 11) — ✓ Vol 0.85x óptimo (WR 62%) | ✓ Mecha 55.9% alta | ✓ 10h excelente LONG SOL (WR 70-71%) | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 48.3 zona óptima LONG | Vol 0.85x Mecha 55.9% RSI 48.3 10h BULLISH",
-      "entry_trigger": "5M_B",
+      "entry_trigger": "5M_A",
       "entryMinute": 30,
       "rsiPatternResult": {
         "signal": "confirms",
@@ -3218,13 +3242,13 @@
         "troughRsi": 46.099006553366706
       },
       "decline5mResult": {
-        "path": "B",
-        "rsi1": 51,
-        "rsi2": 48.6,
-        "rsi3": 48.8,
-        "volRatio": 0.79,
-        "bbPct5m": 0.61,
-        "btcRsi5m": 53.6
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -3424,13 +3448,13 @@
         "troughRsi": 32.68889583655067
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 41.4,
-        "rsi2": 37.2,
-        "rsi3": 33,
-        "volRatio": 0.91,
-        "bbPct5m": 0.34,
-        "btcRsi5m": 33.6
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -3578,13 +3602,13 @@
         "troughRsi": 20.116353408082233
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 43.5,
-        "rsi2": 42.4,
-        "rsi3": 31,
-        "volRatio": 1.56,
-        "bbPct5m": 0.37,
-        "btcRsi5m": 47.7
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -3840,21 +3864,21 @@
       "filterScore": 5,
       "filterReason": "ENTRAR MEDIA (score 5) — ✓ Vol 2.27x moderado | ✓ Mecha 71.9% extrema | ✓ 20h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 34.1 oversold — neutro | Vol 2.27x Mecha 71.9% RSI 34.1 20h BULLISH",
       "entry_trigger": "5M_A",
-      "entryMinute": 15,
+      "entryMinute": 30,
       "rsiPatternResult": {
         "signal": "confirms",
-        "currentRsi": 38.305301119270815,
-        "peakRsi": 49.357900614181965,
-        "troughRsi": 35.94345204441022
+        "currentRsi": 44.57714600564286,
+        "peakRsi": 51.558073654390896,
+        "troughRsi": 37.952195936995736
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 36.1,
-        "rsi2": 27.5,
-        "rsi3": 21.2,
-        "volRatio": 2.13,
-        "bbPct5m": 0.22,
-        "btcRsi5m": 40.9
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -4004,21 +4028,21 @@
       "filterScore": 7,
       "filterReason": "ENTRAR ALTA (score 7) — ✓ Vol 3.47x alto | ✓ Mecha 73.4% extrema | ✓ 22h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 41.3 zona óptima LONG | Vol 3.47x Mecha 73.4% RSI 41.3 22h BULLISH",
       "entry_trigger": "5M_A",
-      "entryMinute": 15,
+      "entryMinute": 30,
       "rsiPatternResult": {
         "signal": "confirms",
-        "currentRsi": 43.222415395255716,
-        "peakRsi": 58.44070731948406,
-        "troughRsi": 39.918375364797065
+        "currentRsi": 49.7577164948173,
+        "peakRsi": 61.21444162164106,
+        "troughRsi": 41.90708410669028
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 40.3,
-        "rsi2": 35,
-        "rsi3": 28.5,
-        "volRatio": 3.21,
-        "bbPct5m": 0.19,
-        "btcRsi5m": 33.9
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -4345,15 +4369,23 @@
       "filterConviction": "ALTA",
       "filterScore": 8,
       "filterReason": "ENTRAR ALTA (score 8) — ✓ Vol 0.76x óptimo (WR 64%) | ✓ Mecha 10.2% limpio (WR 72%) | ✓ 8h madrugada asiática | ✓ BTC BEARISH acompaña SHORT | ✓ RSI 64.9 óptimo | Vol 0.76x Mecha 10.2% RSI 64.9 8h BEARISH",
-      "entry_trigger": "SKIP_RSI",
-      "entryMinute": 45,
+      "entry_trigger": "5M_A",
+      "entryMinute": 15,
       "rsiPatternResult": {
-        "signal": "contradicts",
-        "currentRsi": 67.23249238534493,
-        "peakRsi": 74.79450197447596,
-        "troughRsi": 65.4315299173476
+        "signal": "confirms",
+        "currentRsi": 66.80053579574697,
+        "peakRsi": 75.43478023153939,
+        "troughRsi": 66.37638216376433
       },
-      "decline5mResult": null
+      "decline5mResult": {
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
+      }
     },
     {
       "id": 85,
@@ -4490,13 +4522,13 @@
         "troughRsi": 64.58499600957708
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 60.1,
-        "rsi2": 67.1,
-        "rsi3": 71.5,
-        "volRatio": 1.92,
-        "bbPct5m": 0.74,
-        "btcRsi5m": 64.4
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -4593,8 +4625,8 @@
       "filterConviction": "ALTA",
       "filterScore": 8,
       "filterReason": "ENTRAR ALTA (score 8) — ✓ Vol 0.77x óptimo (WR 62%) | ✓ Mecha 9.5% baja | ✓ 15h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 43.1 zona óptima LONG | Vol 0.77x Mecha 9.5% RSI 43.1 15h BULLISH",
-      "entry_trigger": "5M_B",
-      "entryMinute": 20,
+      "entry_trigger": "5M_A",
+      "entryMinute": 15,
       "rsiPatternResult": {
         "signal": "confirms",
         "currentRsi": 29.96251302841104,
@@ -4602,13 +4634,13 @@
         "troughRsi": 22.424781523649713
       },
       "decline5mResult": {
-        "path": "B",
-        "rsi1": 42.6,
-        "rsi2": 39.4,
-        "rsi3": 43.3,
-        "volRatio": 0.89,
-        "bbPct5m": 0.52,
-        "btcRsi5m": 49.4
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -4662,13 +4694,13 @@
         "troughRsi": 38.26001186121906
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 48.2,
-        "rsi2": 43.5,
-        "rsi3": 35.9,
-        "volRatio": 2.8,
-        "bbPct5m": 0.38,
-        "btcRsi5m": 46.9
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -4764,13 +4796,13 @@
         "troughRsi": 37.10005790911761
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 47.6,
-        "rsi2": 45.3,
-        "rsi3": 38,
-        "volRatio": 1.8,
-        "bbPct5m": 0.5,
-        "btcRsi5m": 49.5
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -4857,8 +4889,8 @@
       "filterConviction": "MEDIA",
       "filterScore": 3,
       "filterReason": "ENTRAR MEDIA (score 3) — ✓ Vol 2.82x alto | ✓ Mecha 15.7% baja | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) — ✗ 11h débil LONG SOL (WR 40-50%) | ✗ RSI 27.8 extremo | Vol 2.82x Mecha 15.7% RSI 27.8 11h BULLISH",
-      "entry_trigger": "5M_B",
-      "entryMinute": 25,
+      "entry_trigger": "5M_A",
+      "entryMinute": 15,
       "rsiPatternResult": {
         "signal": "confirms",
         "currentRsi": 23.94489994547341,
@@ -4866,13 +4898,13 @@
         "troughRsi": 14.189003069074502
       },
       "decline5mResult": {
-        "path": "B",
-        "rsi1": 27.2,
-        "rsi2": 22.5,
-        "rsi3": 27.2,
-        "volRatio": 0.81,
-        "bbPct5m": 0.18,
-        "btcRsi5m": 29.3
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -5053,23 +5085,15 @@
       "filterConviction": "ALTA",
       "filterScore": 10,
       "filterReason": "ENTRAR ALTA (score 10) — ✓ Vol 1.38x moderado | ✓ Mecha 46.3% alta | ✓ 10h excelente LONG SOL (WR 70-71%) | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 40.8 zona óptima LONG | Vol 1.38x Mecha 46.3% RSI 40.8 10h BULLISH",
-      "entry_trigger": "5M_B",
+      "entry_trigger": "SKIP_RSI",
       "entryMinute": 45,
       "rsiPatternResult": {
-        "signal": "confirms",
+        "signal": "neutral",
         "currentRsi": 34.151096694538026,
         "peakRsi": 35.99731813610455,
         "troughRsi": 31.14838963044282
       },
-      "decline5mResult": {
-        "path": "B",
-        "rsi1": 48.8,
-        "rsi2": 47.1,
-        "rsi3": 50.1,
-        "volRatio": 0.8,
-        "bbPct5m": 0.35,
-        "btcRsi5m": 25.9
-      }
+      "decline5mResult": null
     },
     {
       "id": 99,
@@ -5113,23 +5137,15 @@
       "filterConviction": "ALTA",
       "filterScore": 6,
       "filterReason": "ENTRAR ALTA (score 6) — ✓ Vol 5.45x alto | ✓ Mecha 87.3% extrema | ✓ 13h buena LONG SOL (WR 68-69%) | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) — ✗ RSI 28.4 extremo | Vol 5.45x Mecha 87.3% RSI 28.4 13h BULLISH",
-      "entry_trigger": "5M_A",
-      "entryMinute": 15,
+      "entry_trigger": "SKIP_STALE",
+      "entryMinute": 30,
       "rsiPatternResult": {
-        "signal": "confirms",
-        "currentRsi": 29.498865805217264,
-        "peakRsi": 55.23850415655764,
-        "troughRsi": 25.184207602623715
+        "signal": "stale_adverso",
+        "currentRsi": 27.601754215893834,
+        "peakRsi": 61.66539343009942,
+        "troughRsi": 27.299860035405402
       },
-      "decline5mResult": {
-        "path": "A",
-        "rsi1": 42.7,
-        "rsi2": 37.5,
-        "rsi3": 22.2,
-        "volRatio": 2.02,
-        "bbPct5m": 0.33,
-        "btcRsi5m": 40.5
-      }
+      "decline5mResult": null
     },
     {
       "id": 100,
@@ -5425,23 +5441,15 @@
       "filterConviction": "MEDIA",
       "filterScore": 5,
       "filterReason": "ENTRAR MEDIA (score 5) — ✓ Vol 2.16x moderado | ✓ Mecha 62.5% extrema | ✓ 16h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 36.0 oversold — neutro | Vol 2.16x Mecha 62.5% RSI 36.0 16h BULLISH",
-      "entry_trigger": "5M_A",
-      "entryMinute": 15,
+      "entry_trigger": "SKIP_RSI",
+      "entryMinute": 45,
       "rsiPatternResult": {
-        "signal": "confirms",
-        "currentRsi": 39.337270544284976,
-        "peakRsi": 53.41721808597828,
-        "troughRsi": 36.94485618612344
+        "signal": "neutral",
+        "currentRsi": 40.808568617274645,
+        "peakRsi": 51.71467764060353,
+        "troughRsi": 38.72591289649892
       },
-      "decline5mResult": {
-        "path": "A",
-        "rsi1": 37.6,
-        "rsi2": 29.4,
-        "rsi3": 24.1,
-        "volRatio": 2.32,
-        "bbPct5m": 0.2,
-        "btcRsi5m": 51.6
-      }
+      "decline5mResult": null
     },
     {
       "id": 107,
@@ -5527,23 +5535,15 @@
       "filterConviction": "ALTA",
       "filterScore": 8,
       "filterReason": "ENTRAR ALTA (score 8) — ✓ Vol 0.87x óptimo (WR 62%) | ✓ Mecha 51.2% alta | ✓ 18h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 44.0 zona óptima LONG | Vol 0.87x Mecha 51.2% RSI 44.0 18h BULLISH",
-      "entry_trigger": "5M_A",
-      "entryMinute": 15,
+      "entry_trigger": "SKIP_RSI",
+      "entryMinute": 45,
       "rsiPatternResult": {
-        "signal": "confirms",
-        "currentRsi": 44.330240522836746,
-        "peakRsi": 53.89476138660033,
-        "troughRsi": 41.0992667622208
+        "signal": "contradicts",
+        "currentRsi": 32.92459753246976,
+        "peakRsi": 33.19504846358166,
+        "troughRsi": 28.923673429205465
       },
-      "decline5mResult": {
-        "path": "A",
-        "rsi1": 43.2,
-        "rsi2": 38.3,
-        "rsi3": 31.5,
-        "volRatio": 1.88,
-        "bbPct5m": 0.26,
-        "btcRsi5m": 40.7
-      }
+      "decline5mResult": null
     },
     {
       "id": 109,
@@ -5690,13 +5690,13 @@
         "troughRsi": 31.703667784489994
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 57.6,
-        "rsi2": 54.6,
-        "rsi3": 41.3,
-        "volRatio": 0.87,
-        "bbPct5m": 0.63,
-        "btcRsi5m": 61.6
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -5741,15 +5741,23 @@
       "filterConviction": "MEDIA",
       "filterScore": 5,
       "filterReason": "ENTRAR MEDIA (score 5) — ✓ Vol 1.82x moderado | ✓ Mecha 41.8% alta | ✓ 18h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 35.6 oversold — neutro | Vol 1.82x Mecha 41.8% RSI 35.6 18h BULLISH",
-      "entry_trigger": "SKIP_5M",
-      "entryMinute": 45,
+      "entry_trigger": "5M_A",
+      "entryMinute": 15,
       "rsiPatternResult": {
         "signal": "confirms",
-        "currentRsi": 33.473239317469066,
-        "peakRsi": 32.276018165583764,
-        "troughRsi": 27.24341751746374
+        "currentRsi": 35.29981249623741,
+        "peakRsi": 36.87479671384655,
+        "troughRsi": 30.138528525576845
       },
-      "decline5mResult": null
+      "decline5mResult": {
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
+      }
     },
     {
       "id": 113,
@@ -5794,21 +5802,21 @@
       "filterScore": 7,
       "filterReason": "ENTRAR ALTA (score 7) — ✓ Mecha 32.7% óptima LONG (WR 59%) | ✓ 17h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 50.1 momentum alcista (WR 80%) — ✗ Vol 0.49x muy bajo | Vol 0.49x Mecha 32.7% RSI 50.1 17h BULLISH",
       "entry_trigger": "5M_A",
-      "entryMinute": 15,
+      "entryMinute": 30,
       "rsiPatternResult": {
         "signal": "confirms",
-        "currentRsi": 46.06660119122502,
-        "peakRsi": 52.31216961148498,
-        "troughRsi": 41.285435073301564
+        "currentRsi": 42.823264390636595,
+        "peakRsi": 47.144814984010914,
+        "troughRsi": 36.909605665195215
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 46.5,
-        "rsi2": 39.2,
-        "rsi3": 36.8,
-        "volRatio": 1.14,
-        "bbPct5m": 0.35,
-        "btcRsi5m": 45.9
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -5862,13 +5870,13 @@
         "troughRsi": 42.58668464163724
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 50.5,
-        "rsi2": 44.6,
-        "rsi3": 33.7,
-        "volRatio": 1,
-        "bbPct5m": 0.55,
-        "btcRsi5m": 61.6
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -5922,13 +5930,13 @@
         "troughRsi": 39.63606503201708
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 40,
-        "rsi2": 37.2,
-        "rsi3": 29.9,
-        "volRatio": 1.15,
-        "bbPct5m": 0.27,
-        "btcRsi5m": 44
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -5973,23 +5981,15 @@
       "filterConviction": "ALTA",
       "filterScore": 7,
       "filterReason": "ENTRAR ALTA (score 7) — ✓ Vol 0.97x óptimo (WR 62%) | ✓ Mecha 27.0% óptima LONG (WR 59%) | ✓ 15h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 37.8 oversold — neutro | Vol 0.97x Mecha 27.0% RSI 37.8 15h BULLISH",
-      "entry_trigger": "5M_A",
-      "entryMinute": 15,
+      "entry_trigger": "SKIP_RSI",
+      "entryMinute": 45,
       "rsiPatternResult": {
-        "signal": "confirms",
-        "currentRsi": 39.98562505689936,
-        "peakRsi": 45.19256426220757,
-        "troughRsi": 36.64398678657979
+        "signal": "contradicts",
+        "currentRsi": 31.78238102986988,
+        "peakRsi": 36.07349180793642,
+        "troughRsi": 31.13826301855707
       },
-      "decline5mResult": {
-        "path": "A",
-        "rsi1": 39,
-        "rsi2": 34.3,
-        "rsi3": 33.4,
-        "volRatio": 1.06,
-        "bbPct5m": 0.34,
-        "btcRsi5m": 44.3
-      }
+      "decline5mResult": null
     },
     {
       "id": 117,
@@ -6033,15 +6033,23 @@
       "filterConviction": "ALTA",
       "filterScore": 6,
       "filterReason": "ENTRAR ALTA (score 6) — ✓ Vol 0.95x óptimo (WR 62%) | ✓ Mecha 8.3% baja | ✓ 17h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 32.0 oversold — neutro | Vol 0.95x Mecha 8.3% RSI 32.0 17h BULLISH",
-      "entry_trigger": "SKIP_RSI",
-      "entryMinute": 45,
+      "entry_trigger": "5M_A",
+      "entryMinute": 15,
       "rsiPatternResult": {
-        "signal": "contradicts",
-        "currentRsi": 33.366225206525385,
-        "peakRsi": 33.43627807462747,
-        "troughRsi": 22.06222007993408
+        "signal": "confirms",
+        "currentRsi": 29.795567644205278,
+        "peakRsi": 30.835225839010818,
+        "troughRsi": 22.61801984174575
       },
-      "decline5mResult": null
+      "decline5mResult": {
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
+      }
     },
     {
       "id": 118,
@@ -6127,15 +6135,23 @@
       "filterConviction": "ALTA",
       "filterScore": 6,
       "filterReason": "ENTRAR ALTA (score 6) — ✓ Vol 1.52x moderado | ✓ Mecha 6.2% baja | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 40.9 zona óptima LONG — ✗ 14h débil LONG SOL (WR 40-50%) | Vol 1.52x Mecha 6.2% RSI 40.9 14h BULLISH",
-      "entry_trigger": "SKIP_STALE",
-      "entryMinute": 45,
+      "entry_trigger": "5M_A",
+      "entryMinute": 15,
       "rsiPatternResult": {
-        "signal": "stale_adverso",
-        "currentRsi": 27.053734700777284,
-        "peakRsi": 36.16917841516761,
-        "troughRsi": 28.717851268134197
+        "signal": "confirms",
+        "currentRsi": 38.49439496050514,
+        "peakRsi": 41.4150097309702,
+        "troughRsi": 32.60067063099902
       },
-      "decline5mResult": null
+      "decline5mResult": {
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
+      }
     },
     {
       "id": 120,
@@ -6179,23 +6195,15 @@
       "filterConviction": "ALTA",
       "filterScore": 6,
       "filterReason": "ENTRAR ALTA (score 6) — ✓ Vol 0.56x óptimo (WR 62%) | ✓ Mecha 45.8% alta | ✓ 20h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 37.7 oversold — neutro | Vol 0.56x Mecha 45.8% RSI 37.7 20h BULLISH",
-      "entry_trigger": "5M_A",
-      "entryMinute": 15,
+      "entry_trigger": "SKIP_RSI",
+      "entryMinute": 45,
       "rsiPatternResult": {
-        "signal": "confirms",
-        "currentRsi": 41.60100590343973,
-        "peakRsi": 43.831309851289575,
-        "troughRsi": 39.03364309664493
+        "signal": "neutral",
+        "currentRsi": 36.06935341040493,
+        "peakRsi": 36.13269575612681,
+        "troughRsi": 32.62260565566018
       },
-      "decline5mResult": {
-        "path": "A",
-        "rsi1": 36,
-        "rsi2": 32.9,
-        "rsi3": 27.1,
-        "volRatio": 0.63,
-        "bbPct5m": 0.39,
-        "btcRsi5m": 72.5
-      }
+      "decline5mResult": null
     },
     {
       "id": 121,
@@ -6281,7 +6289,7 @@
       "filterConviction": "MEDIA",
       "filterScore": 5,
       "filterReason": "ENTRAR MEDIA (score 5) — ✓ Vol 2.17x moderado | ✓ Mecha 22.9% óptima LONG (WR 59%) | ✓ 9h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) — ✗ RSI 25.9 extremo | Vol 2.17x Mecha 22.9% RSI 25.9 9h BULLISH",
-      "entry_trigger": "5M_B",
+      "entry_trigger": "5M_A",
       "entryMinute": 15,
       "rsiPatternResult": {
         "signal": "confirms",
@@ -6290,13 +6298,13 @@
         "troughRsi": 14.894388522473506
       },
       "decline5mResult": {
-        "path": "B",
-        "rsi1": 30.4,
-        "rsi2": 28.7,
-        "rsi3": 28.9,
-        "volRatio": 1.05,
-        "bbPct5m": 0.21,
-        "btcRsi5m": 27.8
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -6436,21 +6444,21 @@
       "filterScore": 7,
       "filterReason": "ENTRAR ALTA (score 7) — ✓ Vol 1.71x moderado | ✓ Mecha 66.4% extrema | ✓ 16h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 40.4 zona óptima LONG | Vol 1.71x Mecha 66.4% RSI 40.4 16h BULLISH",
       "entry_trigger": "5M_A",
-      "entryMinute": 15,
+      "entryMinute": 30,
       "rsiPatternResult": {
         "signal": "confirms",
-        "currentRsi": 44.55139503600979,
-        "peakRsi": 50.013331501935085,
-        "troughRsi": 41.63014960246802
+        "currentRsi": 50.553052484762276,
+        "peakRsi": 49.33043004899289,
+        "troughRsi": 41.32149747048911
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 40,
-        "rsi2": 29.4,
-        "rsi3": 23.9,
-        "volRatio": 1.39,
-        "bbPct5m": 0.3,
-        "btcRsi5m": 52.6
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -6589,15 +6597,23 @@
       "filterConviction": "MEDIA",
       "filterScore": 5,
       "filterReason": "ENTRAR MEDIA (score 5) — ✓ Vol 1.90x moderado | ✓ Mecha 27.8% óptima LONG (WR 59%) | ✓ 15h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) — ✗ RSI 29.3 extremo | Vol 1.90x Mecha 27.8% RSI 29.3 15h BULLISH",
-      "entry_trigger": "SKIP_RSI",
-      "entryMinute": 45,
+      "entry_trigger": "5M_A",
+      "entryMinute": 15,
       "rsiPatternResult": {
-        "signal": "contradicts",
-        "currentRsi": 32.762524254358325,
-        "peakRsi": 37.41515069237041,
-        "troughRsi": 27.31445009733018
+        "signal": "confirms",
+        "currentRsi": 29.40780819835534,
+        "peakRsi": 46.15899955337211,
+        "troughRsi": 23.571578728270225
       },
-      "decline5mResult": null
+      "decline5mResult": {
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
+      }
     },
     {
       "id": 129,
@@ -6692,13 +6708,13 @@
         "troughRsi": 26.99292977177889
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 39.2,
-        "rsi2": 33.1,
-        "rsi3": 26.7,
-        "volRatio": 1.29,
-        "bbPct5m": 0.3,
-        "btcRsi5m": 37.4
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -6827,15 +6843,23 @@
       "filterConviction": "ALTA",
       "filterScore": 8,
       "filterReason": "ENTRAR ALTA (score 8) — ✓ Vol 0.93x óptimo (WR 64%) | ✓ Mecha 5.5% limpio (WR 72%) | ✓ 17h europea/americana | ✓ BTC BULLISH neutral | ✓ RSI 66.4 óptimo | Vol 0.93x Mecha 5.5% RSI 66.4 17h BULLISH",
-      "entry_trigger": "SKIP_RSI",
-      "entryMinute": 45,
+      "entry_trigger": "5M_A",
+      "entryMinute": 15,
       "rsiPatternResult": {
-        "signal": "contradicts",
-        "currentRsi": 71.86300899463052,
-        "peakRsi": 75.00635975975187,
-        "troughRsi": 69.32778583517947
+        "signal": "confirms",
+        "currentRsi": 62.984949567232704,
+        "peakRsi": 68.17057320587672,
+        "troughRsi": 59.98289867464714
       },
-      "decline5mResult": null
+      "decline5mResult": {
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
+      }
     },
     {
       "id": 134,
@@ -7392,13 +7416,13 @@
         "troughRsi": 37.48637014478417
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 50.8,
-        "rsi2": 35.1,
-        "rsi3": 34.5,
-        "volRatio": 2.55,
-        "bbPct5m": 0.4,
-        "btcRsi5m": 51.3
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -7443,8 +7467,8 @@
       "filterConviction": "ALTA",
       "filterScore": 6,
       "filterReason": "ENTRAR ALTA (score 6) — ✓ Mecha 9.6% limpio (WR 72%) | ✓ 13h europea/americana | ✓ BTC BEARISH acompaña SHORT | ✓ RSI 65.0 óptimo — ✗ Vol 3.24x alto | Vol 3.24x Mecha 9.6% RSI 65.0 13h BEARISH",
-      "entry_trigger": "5M_B",
-      "entryMinute": 25,
+      "entry_trigger": "5M_A",
+      "entryMinute": 15,
       "rsiPatternResult": {
         "signal": "confirms",
         "currentRsi": 69.9145816193903,
@@ -7452,13 +7476,13 @@
         "troughRsi": 66.2933817594834
       },
       "decline5mResult": {
-        "path": "B",
-        "rsi1": 62.1,
-        "rsi2": 65,
-        "rsi3": 59.6,
-        "volRatio": 1.46,
-        "bbPct5m": 0.86,
-        "btcRsi5m": 54.5
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -7512,13 +7536,13 @@
         "troughRsi": 60.824199290296356
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 50.6,
-        "rsi2": 52.3,
-        "rsi3": 59,
-        "volRatio": 0.68,
-        "bbPct5m": 0.36,
-        "btcRsi5m": 59.1
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -7656,13 +7680,13 @@
         "troughRsi": 62.195577395577274
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 55.1,
-        "rsi2": 63.4,
-        "rsi3": 70.6,
-        "volRatio": 2.15,
-        "bbPct5m": 0.55,
-        "btcRsi5m": 53.9
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -7843,7 +7867,7 @@
       "filterConviction": "MEDIA",
       "filterScore": 5,
       "filterReason": "ENTRAR MEDIA (score 5) — ✓ Mecha 10.4% limpio (WR 72%) | ✓ 7h madrugada asiática | ✓ BTC BEARISH acompaña SHORT | ✓ RSI 68.8 óptimo — ✗ Vol 1.81x alto | Vol 1.81x Mecha 10.4% RSI 68.8 7h BEARISH",
-      "entry_trigger": "5M_B",
+      "entry_trigger": "5M_A",
       "entryMinute": 30,
       "rsiPatternResult": {
         "signal": "confirms",
@@ -7852,13 +7876,13 @@
         "troughRsi": 64.65552384834918
       },
       "decline5mResult": {
-        "path": "B",
-        "rsi1": 66.8,
-        "rsi2": 68.2,
-        "rsi3": 68.1,
-        "volRatio": 0.68,
-        "bbPct5m": 0.7,
-        "btcRsi5m": 60.4
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -7912,13 +7936,13 @@
         "troughRsi": 64.41303794244942
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 52.3,
-        "rsi2": 57.9,
-        "rsi3": 63.7,
-        "volRatio": 1.06,
-        "bbPct5m": 0.52,
-        "btcRsi5m": 52.5
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -7972,13 +7996,13 @@
         "troughRsi": 45.050685493976985
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 59.6,
-        "rsi2": 33,
-        "rsi3": 31,
-        "volRatio": 8.6,
-        "bbPct5m": 1,
-        "btcRsi5m": 52.3
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -8524,13 +8548,13 @@
         "troughRsi": 55.0691244239633
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 56.3,
-        "rsi2": 62.7,
-        "rsi3": 73.6,
-        "volRatio": 1.88,
-        "bbPct5m": 0.68,
-        "btcRsi5m": 52
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -8782,13 +8806,13 @@
         "troughRsi": 64.28656009473059
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 53.8,
-        "rsi2": 59.2,
-        "rsi3": 60.5,
-        "volRatio": 1.07,
-        "bbPct5m": 0.62,
-        "btcRsi5m": 41.1
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -9554,13 +9578,13 @@
         "troughRsi": 28.424896462659362
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 55,
-        "rsi2": 41.8,
-        "rsi3": 37.5,
-        "volRatio": 0.69,
-        "bbPct5m": 1,
-        "btcRsi5m": 50.9
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -9689,8 +9713,8 @@
       "filterConviction": "ALTA",
       "filterScore": 9,
       "filterReason": "ENTRAR ALTA (score 9) — ✓ Vol 4.57x alto | ✓ Mecha 46.8% alta | ✓ 12h buena LONG SOL (WR 68-69%) | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 41.2 zona óptima LONG | Vol 4.57x Mecha 46.8% RSI 41.2 12h BULLISH",
-      "entry_trigger": "5M_B",
-      "entryMinute": 20,
+      "entry_trigger": "5M_A",
+      "entryMinute": 15,
       "rsiPatternResult": {
         "signal": "confirms",
         "currentRsi": 43.2423758052493,
@@ -9698,13 +9722,13 @@
         "troughRsi": 33.320157441950414
       },
       "decline5mResult": {
-        "path": "B",
-        "rsi1": 58.9,
-        "rsi2": 46.4,
-        "rsi3": 48.1,
-        "volRatio": 1.2,
-        "bbPct5m": 0.79,
-        "btcRsi5m": 46.1
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -9800,13 +9824,13 @@
         "troughRsi": 60.80753776583085
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 56.4,
-        "rsi2": 57.1,
-        "rsi3": 61.4,
-        "volRatio": 1.03,
-        "bbPct5m": 0.65,
-        "btcRsi5m": 42.9
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -9902,13 +9926,13 @@
         "troughRsi": 29.264688906721076
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 45.8,
-        "rsi2": 38.8,
-        "rsi3": 37.8,
-        "volRatio": 0.62,
-        "bbPct5m": 0.38,
-        "btcRsi5m": 47.4
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -10118,13 +10142,13 @@
         "troughRsi": 67.66027915779469
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 47.8,
-        "rsi2": 60.1,
-        "rsi3": 65.4,
-        "volRatio": 0.81,
-        "bbPct5m": 0.38,
-        "btcRsi5m": 53.4
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -10253,22 +10277,22 @@
       "filterConviction": "ALTA",
       "filterScore": 6,
       "filterReason": "ENTRAR ALTA (score 6) — ✓ Vol 0.70x óptimo (WR 62%) | ✓ Mecha 1.4% baja | ✓ 23h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 38.6 oversold — neutro | Vol 0.70x Mecha 1.4% RSI 38.6 23h BULLISH",
-      "entry_trigger": "5M_B",
-      "entryMinute": 40,
+      "entry_trigger": "5M_A",
+      "entryMinute": 15,
       "rsiPatternResult": {
         "signal": "confirms",
-        "currentRsi": 43.28973757044731,
-        "peakRsi": 44.04081632653062,
-        "troughRsi": 33.86830159803276
+        "currentRsi": 45.65982962183689,
+        "peakRsi": 50.65254397578983,
+        "troughRsi": 37.970339518209755
       },
       "decline5mResult": {
-        "path": "B",
-        "rsi1": 38.7,
-        "rsi2": 38.4,
-        "rsi3": 42.4,
-        "volRatio": 0.99,
-        "bbPct5m": 0.29,
-        "btcRsi5m": 37.1
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -10313,7 +10337,7 @@
       "filterConviction": "ALTA",
       "filterScore": 10,
       "filterReason": "ENTRAR ALTA (score 10) — ✓ Vol 0.65x óptimo (WR 62%) | ✓ Mecha 28.8% óptima LONG (WR 59%) | ✓ 6h excelente LONG SOL (WR 70-71%) | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 38.5 oversold — neutro | Vol 0.65x Mecha 28.8% RSI 38.5 6h BULLISH",
-      "entry_trigger": "SKIP_5M",
+      "entry_trigger": "5M_A",
       "entryMinute": 45,
       "rsiPatternResult": {
         "signal": "confirms",
@@ -10321,7 +10345,15 @@
         "peakRsi": 47.232472324723034,
         "troughRsi": 39.78697967612216
       },
-      "decline5mResult": null
+      "decline5mResult": {
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
+      }
     },
     {
       "id": 207,
@@ -10365,23 +10397,15 @@
       "filterConviction": "ALTA",
       "filterScore": 9,
       "filterReason": "ENTRAR ALTA (score 9) — ✓ Vol 2.48x moderado | ✓ Mecha 59.1% alta | ✓ 13h buena LONG SOL (WR 68-69%) | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 42.4 zona óptima LONG | Vol 2.48x Mecha 59.1% RSI 42.4 13h BULLISH",
-      "entry_trigger": "5M_B",
-      "entryMinute": 15,
+      "entry_trigger": "SKIP_RSI",
+      "entryMinute": 45,
       "rsiPatternResult": {
-        "signal": "confirms",
-        "currentRsi": 42.504344255194546,
-        "peakRsi": 56.573341448569735,
-        "troughRsi": 39.40024425496542
+        "signal": "contradicts",
+        "currentRsi": 43.334364312729114,
+        "peakRsi": 63.13880646224869,
+        "troughRsi": 45.335348642397946
       },
-      "decline5mResult": {
-        "path": "B",
-        "rsi1": 39,
-        "rsi2": 34.6,
-        "rsi3": 35.2,
-        "volRatio": 1.72,
-        "bbPct5m": 0.12,
-        "btcRsi5m": 44.3
-      }
+      "decline5mResult": null
     },
     {
       "id": 208,
@@ -10434,13 +10458,13 @@
         "troughRsi": 30.930005798362032
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 45,
-        "rsi2": 41.7,
-        "rsi3": 39.1,
-        "volRatio": 1.01,
-        "bbPct5m": 0.62,
-        "btcRsi5m": 30.2
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -10485,22 +10509,22 @@
       "filterConviction": "ALTA",
       "filterScore": 7,
       "filterReason": "ENTRAR ALTA (score 7) — ✓ Vol 0.98x óptimo (WR 62%) | ✓ Mecha 32.8% óptima LONG (WR 59%) | ✓ 15h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 34.6 oversold — neutro | Vol 0.98x Mecha 32.8% RSI 34.6 15h BULLISH",
-      "entry_trigger": "5M_B",
-      "entryMinute": 30,
+      "entry_trigger": "5M_A",
+      "entryMinute": 45,
       "rsiPatternResult": {
         "signal": "confirms",
-        "currentRsi": 43.59019850979143,
-        "peakRsi": 51.23015180596749,
-        "troughRsi": 38.717460327368826
+        "currentRsi": 53.0089909202741,
+        "peakRsi": 54.33772989039567,
+        "troughRsi": 43.49541882570949
       },
       "decline5mResult": {
-        "path": "B",
-        "rsi1": 42.8,
-        "rsi2": 39.7,
-        "rsi3": 44.3,
-        "volRatio": 1.03,
-        "bbPct5m": 0.34,
-        "btcRsi5m": 64.7
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -10672,21 +10696,21 @@
       "filterScore": 5,
       "filterReason": "ENTRAR MEDIA (score 5) — ✓ Mecha 5.8% limpio (WR 72%) | ✓ 15h europea/americana | ✓ BTC BULLISH neutral | ✓ RSI 49.1 óptimo — ✗ Vol 2.00x alto | Vol 2.00x Mecha 5.8% RSI 49.1 15h BULLISH",
       "entry_trigger": "5M_A",
-      "entryMinute": 45,
+      "entryMinute": 15,
       "rsiPatternResult": {
         "signal": "confirms",
-        "currentRsi": 43.65807952466198,
-        "peakRsi": 65.37167204928491,
-        "troughRsi": 51.3886905904808
+        "currentRsi": 52.0313138773314,
+        "peakRsi": 67.01951779008353,
+        "troughRsi": 46.4836291278918
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 39.4,
-        "rsi2": 41.3,
-        "rsi3": 48.5,
-        "volRatio": 0.63,
-        "bbPct5m": 0.2,
-        "btcRsi5m": 35.2
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -10784,7 +10808,7 @@
       "filterScore": 8,
       "filterReason": "ENTRAR ALTA (score 8) — ✓ Vol 3.40x alto | ✓ Mecha 4.8% baja | ✓ 10h excelente LONG SOL (WR 70-71%) | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 30.3 oversold — neutro | Vol 3.40x Mecha 4.8% RSI 30.3 10h BULLISH",
       "entry_trigger": "5M_A",
-      "entryMinute": 25,
+      "entryMinute": 15,
       "rsiPatternResult": {
         "signal": "confirms",
         "currentRsi": 34.3491933471294,
@@ -10792,13 +10816,13 @@
         "troughRsi": 29.16509636850961
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 37.1,
-        "rsi2": 36.4,
-        "rsi3": 33.6,
-        "volRatio": 0.62,
-        "bbPct5m": 0.2,
-        "btcRsi5m": 39
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -10843,23 +10867,15 @@
       "filterConviction": "MEDIA",
       "filterScore": 5,
       "filterReason": "ENTRAR MEDIA (score 5) — ✓ Vol 0.75x óptimo (WR 62%) | ✓ Mecha 55.2% alta | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 39.3 oversold — neutro — ✗ 14h débil LONG SOL (WR 40-50%) | Vol 0.75x Mecha 55.2% RSI 39.3 14h BULLISH",
-      "entry_trigger": "5M_A",
-      "entryMinute": 15,
+      "entry_trigger": "SKIP_RSI",
+      "entryMinute": 45,
       "rsiPatternResult": {
-        "signal": "confirms",
-        "currentRsi": 44.58826752346491,
-        "peakRsi": 53.300510576221484,
-        "troughRsi": 42.15202482131798
+        "signal": "contradicts",
+        "currentRsi": 36.92428226184847,
+        "peakRsi": 45.16739171552862,
+        "troughRsi": 37.47329285515979
       },
-      "decline5mResult": {
-        "path": "A",
-        "rsi1": 38.8,
-        "rsi2": 37.7,
-        "rsi3": 35.4,
-        "volRatio": 1.22,
-        "bbPct5m": 0.27,
-        "btcRsi5m": 47.4
-      }
+      "decline5mResult": null
     },
     {
       "id": 217,
@@ -11270,7 +11286,7 @@
       "filterScore": 6,
       "filterReason": "ENTRAR ALTA (score 6) — ✓ Vol 0.79x óptimo (WR 64%) | ✓ Mecha 28.6% moderada | ✓ 10h madrugada asiática | ✓ BTC BEARISH acompaña SHORT | ✓ RSI 60.6 óptimo | Vol 0.79x Mecha 28.6% RSI 60.6 10h BEARISH",
       "entry_trigger": "5M_A",
-      "entryMinute": 35,
+      "entryMinute": 30,
       "rsiPatternResult": {
         "signal": "confirms",
         "currentRsi": 57.55505741823679,
@@ -11278,13 +11294,13 @@
         "troughRsi": 64.7119767923744
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 47,
-        "rsi2": 49.5,
-        "rsi3": 52.8,
-        "volRatio": 1.87,
-        "bbPct5m": 0.02,
-        "btcRsi5m": 31.9
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -11590,13 +11606,13 @@
         "troughRsi": 54.134727246649355
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 36.1,
-        "rsi2": 44.2,
-        "rsi3": 52,
-        "volRatio": 1.44,
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
         "bbPct5m": 0,
-        "btcRsi5m": 52.6
+        "btcRsi5m": 0
       }
     },
     {
@@ -11736,21 +11752,21 @@
       "filterScore": 5,
       "filterReason": "ENTRAR MEDIA (score 5) — ✓ Vol 2.04x moderado | ✓ Mecha 37.3% óptima LONG (WR 59%) | ✓ 15h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) — ✗ RSI 29.6 extremo | Vol 2.04x Mecha 37.3% RSI 29.6 15h BULLISH",
       "entry_trigger": "5M_A",
-      "entryMinute": 15,
+      "entryMinute": 30,
       "rsiPatternResult": {
         "signal": "confirms",
-        "currentRsi": 30.21669797034363,
-        "peakRsi": 35.32338308457716,
-        "troughRsi": 27.237818513386514
+        "currentRsi": 34.86400539338538,
+        "peakRsi": 28.74560859681752,
+        "troughRsi": 25.430028720866716
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 34.6,
-        "rsi2": 34.3,
-        "rsi3": 34,
-        "volRatio": 1.21,
-        "bbPct5m": 0.23,
-        "btcRsi5m": 34.4
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -11940,13 +11956,13 @@
         "troughRsi": 41.49563983165902
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 50,
-        "rsi2": 43.1,
-        "rsi3": 36.5,
-        "volRatio": 1.59,
-        "bbPct5m": 0.74,
-        "btcRsi5m": 49.1
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -12052,13 +12068,13 @@
         "troughRsi": 51.22736745243416
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 50.2,
-        "rsi2": 52.6,
-        "rsi3": 53.7,
-        "volRatio": 1.02,
-        "bbPct5m": 0.62,
-        "btcRsi5m": 58.3
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -12197,22 +12213,22 @@
       "filterConviction": "ALTA",
       "filterScore": 6,
       "filterReason": "ENTRAR ALTA (score 6) — ✓ Vol 0.90x óptimo (WR 62%) | ✓ Mecha 69.4% extrema | ✓ 19h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 33.3 oversold — neutro | Vol 0.90x Mecha 69.4% RSI 33.3 19h BULLISH",
-      "entry_trigger": "5M_B",
-      "entryMinute": 15,
+      "entry_trigger": "5M_A",
+      "entryMinute": 30,
       "rsiPatternResult": {
         "signal": "confirms",
-        "currentRsi": 30.453238217143635,
-        "peakRsi": 31.988496051869433,
-        "troughRsi": 28.167953793993775
+        "currentRsi": 33.4737092124939,
+        "peakRsi": 25.60693641618485,
+        "troughRsi": 22.506373103099875
       },
       "decline5mResult": {
-        "path": "B",
-        "rsi1": 43.1,
-        "rsi2": 38,
-        "rsi3": 40,
-        "volRatio": 0.71,
-        "bbPct5m": 0.21,
-        "btcRsi5m": 41.4
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -12350,13 +12366,13 @@
         "troughRsi": 62.669843117506126
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 44.8,
-        "rsi2": 45.6,
-        "rsi3": 49.4,
-        "volRatio": 0.96,
-        "bbPct5m": 0.26,
-        "btcRsi5m": 43.8
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -12611,7 +12627,7 @@
       "filterConviction": "ALTA",
       "filterScore": 6,
       "filterReason": "ENTRAR ALTA (score 6) — ✓ Vol 0.51x óptimo (WR 62%) | ✓ Mecha 12.8% baja | ✓ 2h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 36.3 oversold — neutro | Vol 0.51x Mecha 12.8% RSI 36.3 2h BULLISH",
-      "entry_trigger": "SKIP_5M",
+      "entry_trigger": "5M_A",
       "entryMinute": 45,
       "rsiPatternResult": {
         "signal": "confirms",
@@ -12619,7 +12635,15 @@
         "peakRsi": 39.21818568090059,
         "troughRsi": 33.05172380549352
       },
-      "decline5mResult": null
+      "decline5mResult": {
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
+      }
     },
     {
       "id": 254,
@@ -12809,22 +12833,22 @@
       "filterConviction": "ALTA",
       "filterScore": 8,
       "filterReason": "ENTRAR ALTA (score 8) — ✓ Vol 0.52x óptimo (WR 62%) | ✓ Mecha 42.9% alta | ✓ 2h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 48.8 zona óptima LONG | Vol 0.52x Mecha 42.9% RSI 48.8 2h BULLISH",
-      "entry_trigger": "5M_B",
-      "entryMinute": 35,
+      "entry_trigger": "5M_A",
+      "entryMinute": 45,
       "rsiPatternResult": {
         "signal": "confirms",
-        "currentRsi": 38.97005190454796,
-        "peakRsi": 41.46253602305439,
-        "troughRsi": 34.297991339059564
+        "currentRsi": 45.256877020093285,
+        "peakRsi": 43.49809885931558,
+        "troughRsi": 36.75547427215598
       },
       "decline5mResult": {
-        "path": "B",
-        "rsi1": 50.3,
-        "rsi2": 47.8,
-        "rsi3": 51.7,
-        "volRatio": 1.2,
-        "bbPct5m": 0.47,
-        "btcRsi5m": 38.7
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -12870,7 +12894,7 @@
       "filterScore": 4,
       "filterReason": "ENTRAR MEDIA (score 4) — ✓ Vol 2.36x moderado | ✓ Mecha 60.7% extrema | ✓ 1h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) — ✗ RSI 25.0 extremo | Vol 2.36x Mecha 60.7% RSI 25.0 1h BULLISH",
       "entry_trigger": "5M_A",
-      "entryMinute": 25,
+      "entryMinute": 15,
       "rsiPatternResult": {
         "signal": "confirms",
         "currentRsi": 20.254864454721726,
@@ -12878,13 +12902,13 @@
         "troughRsi": 14.806829855024972
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 32.8,
-        "rsi2": 30.4,
-        "rsi3": 27.6,
-        "volRatio": 0.47,
-        "bbPct5m": 0.26,
-        "btcRsi5m": 42.9
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -13107,7 +13131,7 @@
       "filterConviction": "ALTA",
       "filterScore": 7,
       "filterReason": "ENTRAR ALTA (score 7) — ✓ Vol 0.71x óptimo (WR 64%) | ✓ Mecha 27.6% moderada | ✓ 12h europea/americana | ✓ BTC BEARISH acompaña SHORT | ✓ RSI 54.6 óptimo | Vol 0.71x Mecha 27.6% RSI 54.6 12h BEARISH",
-      "entry_trigger": "SKIP_5M",
+      "entry_trigger": "5M_A",
       "entryMinute": 45,
       "rsiPatternResult": {
         "signal": "confirms",
@@ -13115,7 +13139,15 @@
         "peakRsi": 71.95602572080529,
         "troughRsi": 62.6167266031456
       },
-      "decline5mResult": null
+      "decline5mResult": {
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
+      }
     },
     {
       "id": 264,
@@ -13346,13 +13378,13 @@
         "troughRsi": 59.82339955849885
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 60.8,
-        "rsi2": 65.8,
-        "rsi3": 70.4,
-        "volRatio": 1.27,
-        "bbPct5m": 0.75,
-        "btcRsi5m": 61.4
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -13448,13 +13480,13 @@
         "troughRsi": 44.17590405233502
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 66.3,
-        "rsi2": 78.1,
-        "rsi3": 80.1,
-        "volRatio": 1.11,
-        "bbPct5m": 0.73,
-        "btcRsi5m": 62.5
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -13593,15 +13625,23 @@
       "filterConviction": "MEDIA",
       "filterScore": 5,
       "filterReason": "ENTRAR MEDIA (score 5) — ✓ Mecha 16.2% limpio (WR 72%) | ✓ 14h europea/americana | ✓ BTC BULLISH neutral | ✓ RSI 52.5 óptimo — ✗ Vol 2.06x alto | Vol 2.06x Mecha 16.2% RSI 52.5 14h BULLISH",
-      "entry_trigger": "SKIP_STALE",
-      "entryMinute": 45,
+      "entry_trigger": "5M_A",
+      "entryMinute": 15,
       "rsiPatternResult": {
-        "signal": "stale_favorable",
-        "currentRsi": 42.9236003591605,
-        "peakRsi": 68.48953655469737,
-        "troughRsi": 54.84331173896449
+        "signal": "confirms",
+        "currentRsi": 56.22083911460592,
+        "peakRsi": 70.89269450832538,
+        "troughRsi": 56.04444444444437
       },
-      "decline5mResult": null
+      "decline5mResult": {
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
+      }
     },
     {
       "id": 274,
@@ -13697,23 +13737,15 @@
       "filterConviction": "ALTA",
       "filterScore": 6,
       "filterReason": "ENTRAR ALTA (score 6) — ✓ Vol 1.15x moderado | ✓ Mecha 53.3% alta | ✓ 13h buena LONG SOL (WR 68-69%) | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) — ✗ RSI 29.4 extremo | Vol 1.15x Mecha 53.3% RSI 29.4 13h BULLISH",
-      "entry_trigger": "5M_A",
-      "entryMinute": 20,
+      "entry_trigger": "SKIP_STALE",
+      "entryMinute": 45,
       "rsiPatternResult": {
-        "signal": "confirms",
-        "currentRsi": 34.10019176948856,
-        "peakRsi": 42.44707570864736,
-        "troughRsi": 31.15857388842859
+        "signal": "stale_adverso",
+        "currentRsi": 12.649733812341893,
+        "peakRsi": 29.023746701846918,
+        "troughRsi": 22.47065258916571
       },
-      "decline5mResult": {
-        "path": "A",
-        "rsi1": 33.3,
-        "rsi2": 27.4,
-        "rsi3": 17.8,
-        "volRatio": 0.54,
-        "bbPct5m": 0.37,
-        "btcRsi5m": 49.1
-      }
+      "decline5mResult": null
     },
     {
       "id": 276,
@@ -14340,13 +14372,13 @@
         "troughRsi": 63.60236833904643
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 56,
-        "rsi2": 58.7,
-        "rsi3": 64.6,
-        "volRatio": 0.58,
-        "bbPct5m": 0.53,
-        "btcRsi5m": 46.2
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -14527,8 +14559,8 @@
       "filterConviction": "ALTA",
       "filterScore": 6,
       "filterReason": "ENTRAR ALTA (score 6) — ✓ Mecha 12.0% limpio (WR 72%) | ✓ 14h europea/americana | ✓ BTC BEARISH acompaña SHORT | ✓ RSI 55.9 óptimo — ✗ Vol 2.32x alto | Vol 2.32x Mecha 12.0% RSI 55.9 14h BEARISH",
-      "entry_trigger": "5M_B",
-      "entryMinute": 20,
+      "entry_trigger": "5M_A",
+      "entryMinute": 15,
       "rsiPatternResult": {
         "signal": "confirms",
         "currentRsi": 57.84704929255566,
@@ -14536,13 +14568,13 @@
         "troughRsi": 47.524467472653924
       },
       "decline5mResult": {
-        "path": "B",
-        "rsi1": 47.3,
-        "rsi2": 54.8,
-        "rsi3": 54.6,
-        "volRatio": 0.82,
-        "bbPct5m": 0.44,
-        "btcRsi5m": 54.4
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -14596,13 +14628,13 @@
         "troughRsi": 61.6871704745169
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 60.1,
-        "rsi2": 65.3,
-        "rsi3": 72.7,
-        "volRatio": 1.34,
-        "bbPct5m": 0.54,
-        "btcRsi5m": 67.3
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -14708,13 +14740,13 @@
         "troughRsi": 71.97844495765992
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 61.1,
-        "rsi2": 63.9,
-        "rsi3": 67.2,
-        "volRatio": 1.29,
-        "bbPct5m": 0.67,
-        "btcRsi5m": 50.3
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -14885,15 +14917,23 @@
       "filterConviction": "ALTA",
       "filterScore": 6,
       "filterReason": "ENTRAR ALTA (score 6) — ✓ Vol 2.96x alto | ✓ Mecha 64.4% extrema | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 46.3 zona óptima LONG — ✗ 11h débil LONG SOL (WR 40-50%) | Vol 2.96x Mecha 64.4% RSI 46.3 11h BULLISH",
-      "entry_trigger": "SKIP_5M",
-      "entryMinute": 45,
+      "entry_trigger": "5M_A",
+      "entryMinute": 15,
       "rsiPatternResult": {
         "signal": "confirms",
-        "currentRsi": 53.70620015798738,
-        "peakRsi": 60.403143149983165,
-        "troughRsi": 43.733231852345114
+        "currentRsi": 51.175976661216176,
+        "peakRsi": 63.54279779047285,
+        "troughRsi": 45.16036741065946
       },
-      "decline5mResult": null
+      "decline5mResult": {
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
+      }
     },
     {
       "id": 300,
@@ -14938,21 +14978,21 @@
       "filterScore": 7,
       "filterReason": "ENTRAR ALTA (score 7) — ✓ Vol 0.66x óptimo (WR 62%) | ✓ Mecha 30.0% óptima LONG (WR 59%) | ✓ 15h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 32.0 oversold — neutro | Vol 0.66x Mecha 30.0% RSI 32.0 15h BULLISH",
       "entry_trigger": "5M_A",
-      "entryMinute": 25,
+      "entryMinute": 30,
       "rsiPatternResult": {
         "signal": "confirms",
-        "currentRsi": 35.054079804036334,
-        "peakRsi": 40.43666816210563,
-        "troughRsi": 32.01344883353332
+        "currentRsi": 39.899339656380256,
+        "peakRsi": 36.04922885184613,
+        "troughRsi": 29.243848798176103
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 49.5,
-        "rsi2": 42.2,
-        "rsi3": 39.2,
-        "volRatio": 0.79,
-        "bbPct5m": 0.54,
-        "btcRsi5m": 36.2
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -15040,21 +15080,21 @@
       "filterScore": 5,
       "filterReason": "ENTRAR MEDIA (score 5) — ✓ Vol 0.61x óptimo (WR 64%) | ✓ Mecha 36.1% moderada | ✓ 1h madrugada asiática | ✓ BTC BULLISH neutral | ✓ RSI 69.1 óptimo | Vol 0.61x Mecha 36.1% RSI 69.1 1h BULLISH",
       "entry_trigger": "5M_A",
-      "entryMinute": 45,
+      "entryMinute": 15,
       "rsiPatternResult": {
         "signal": "confirms",
-        "currentRsi": 55.11099859518641,
-        "peakRsi": 78.41437825015963,
-        "troughRsi": 71.527337673561
+        "currentRsi": 74.57943905955845,
+        "peakRsi": 81.65666188304166,
+        "troughRsi": 78.13157104235499
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 41,
-        "rsi2": 42.8,
-        "rsi3": 50.7,
-        "volRatio": 1.49,
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
         "bbPct5m": 0,
-        "btcRsi5m": 40.7
+        "btcRsi5m": 0
       }
     },
     {
@@ -15235,7 +15275,7 @@
       "filterConviction": "MEDIA",
       "filterScore": 5,
       "filterReason": "ENTRAR MEDIA (score 5) — ✓ Vol 1.30x moderado | ✓ Mecha 4.4% limpio (WR 72%) | ✓ 0h madrugada asiática | ✓ BTC BULLISH neutral | ✓ RSI 66.3 óptimo | Vol 1.30x Mecha 4.4% RSI 66.3 0h BULLISH",
-      "entry_trigger": "5M_B",
+      "entry_trigger": "5M_A",
       "entryMinute": 15,
       "rsiPatternResult": {
         "signal": "confirms",
@@ -15244,13 +15284,13 @@
         "troughRsi": 60.78075351792972
       },
       "decline5mResult": {
-        "path": "B",
-        "rsi1": 63.9,
-        "rsi2": 69,
-        "rsi3": 67.9,
-        "volRatio": 0.6,
-        "bbPct5m": 0.77,
-        "btcRsi5m": 67.7
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -15356,13 +15396,13 @@
         "troughRsi": 66.00341219757865
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 55.2,
-        "rsi2": 60.2,
-        "rsi3": 64.5,
-        "volRatio": 0.89,
-        "bbPct5m": 0.46,
-        "btcRsi5m": 51
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -15868,21 +15908,21 @@
       "filterScore": 5,
       "filterReason": "ENTRAR MEDIA (score 5) — ✓ Vol 1.10x moderado | ✓ Mecha 40.3% alta | ✓ 16h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 33.8 oversold — neutro | Vol 1.10x Mecha 40.3% RSI 33.8 16h BULLISH",
       "entry_trigger": "5M_A",
-      "entryMinute": 15,
+      "entryMinute": 30,
       "rsiPatternResult": {
         "signal": "confirms",
-        "currentRsi": 30.829147120116417,
-        "peakRsi": 35.99772747690464,
-        "troughRsi": 28.615043683253532
+        "currentRsi": 34.34804272393434,
+        "peakRsi": 34.57804776368289,
+        "troughRsi": 27.710653170765724
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 36.6,
-        "rsi2": 36.4,
-        "rsi3": 31.5,
-        "volRatio": 0.66,
-        "bbPct5m": 0.22,
-        "btcRsi5m": 31
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -15936,13 +15976,13 @@
         "troughRsi": 67.25173808193617
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 40.7,
-        "rsi2": 41.2,
-        "rsi3": 43.4,
-        "volRatio": 1.27,
-        "bbPct5m": 0.18,
-        "btcRsi5m": 48.6
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -16030,7 +16070,7 @@
       "filterScore": 5,
       "filterReason": "ENTRAR MEDIA (score 5) — ✓ Vol 1.12x moderado | ✓ Mecha 15.0% limpio (WR 72%) | ✓ 10h madrugada asiática | ✓ BTC BULLISH neutral | ✓ RSI 67.3 óptimo | Vol 1.12x Mecha 15.0% RSI 67.3 10h BULLISH",
       "entry_trigger": "5M_A",
-      "entryMinute": 35,
+      "entryMinute": 30,
       "rsiPatternResult": {
         "signal": "confirms",
         "currentRsi": 72.66696760626851,
@@ -16038,13 +16078,13 @@
         "troughRsi": 73.88286334056406
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 49.5,
-        "rsi2": 63.5,
-        "rsi3": 68.4,
-        "volRatio": 0.53,
-        "bbPct5m": 0.4,
-        "btcRsi5m": 41.8
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -16090,21 +16130,21 @@
       "filterScore": 4,
       "filterReason": "ENTRAR MEDIA (score 4) — ✓ Mecha 22.7% moderada | ✓ 3h asiática tardía (WR 70%) | ✓ BTC BULLISH neutral | ✓ RSI 61.0 óptimo — ✗ Vol 2.01x alto | Vol 2.01x Mecha 22.7% RSI 61.0 3h BULLISH",
       "entry_trigger": "5M_A",
-      "entryMinute": 30,
+      "entryMinute": 15,
       "rsiPatternResult": {
         "signal": "confirms",
-        "currentRsi": 57.0473533607649,
-        "peakRsi": 70.32600161199298,
-        "troughRsi": 57.664327560677414
+        "currentRsi": 63.29802523275189,
+        "peakRsi": 71.83065139780823,
+        "troughRsi": 51.13757176270472
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 51.2,
-        "rsi2": 52.2,
-        "rsi3": 59,
-        "volRatio": 0.5,
-        "bbPct5m": 0.56,
-        "btcRsi5m": 63.4
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -16524,13 +16564,13 @@
         "troughRsi": 29.282566881169046
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 44.3,
-        "rsi2": 42.4,
-        "rsi3": 39.5,
-        "volRatio": 2.01,
-        "bbPct5m": 0.41,
-        "btcRsi5m": 45.1
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -16575,23 +16615,15 @@
       "filterConviction": "ALTA",
       "filterScore": 6,
       "filterReason": "ENTRAR ALTA (score 6) — ✓ Vol 0.72x óptimo (WR 62%) | ✓ Mecha 54.2% alta | ✓ 21h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 37.9 oversold — neutro | Vol 0.72x Mecha 54.2% RSI 37.9 21h BULLISH",
-      "entry_trigger": "5M_B",
-      "entryMinute": 15,
+      "entry_trigger": "SKIP_RSI",
+      "entryMinute": 45,
       "rsiPatternResult": {
-        "signal": "confirms",
-        "currentRsi": 33.42631072454233,
-        "peakRsi": 37.61552749302105,
-        "troughRsi": 30.53405214227388
+        "signal": "contradicts",
+        "currentRsi": 25.10113768150036,
+        "peakRsi": 38.75802997858696,
+        "troughRsi": 28.945749784721627
       },
-      "decline5mResult": {
-        "path": "B",
-        "rsi1": 43.7,
-        "rsi2": 36.1,
-        "rsi3": 39.3,
-        "volRatio": 1.06,
-        "bbPct5m": 0.18,
-        "btcRsi5m": 41.1
-      }
+      "decline5mResult": null
     },
     {
       "id": 334,
@@ -16636,21 +16668,21 @@
       "filterScore": 7,
       "filterReason": "ENTRAR ALTA (score 7) — ✓ Vol 1.34x moderado | ✓ Mecha 18.2% baja | ✓ 6h excelente LONG SOL (WR 70-71%) | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) — ✗ RSI 29.2 extremo | Vol 1.34x Mecha 18.2% RSI 29.2 6h BULLISH",
       "entry_trigger": "5M_A",
-      "entryMinute": 25,
+      "entryMinute": 30,
       "rsiPatternResult": {
         "signal": "confirms",
-        "currentRsi": 31.903946159637343,
-        "peakRsi": 46.790176647996496,
-        "troughRsi": 27.658436207790217
+        "currentRsi": 35.60722249911001,
+        "peakRsi": 46.77069787602954,
+        "troughRsi": 29.05385489244489
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 31.8,
-        "rsi2": 27.1,
-        "rsi3": 26.1,
-        "volRatio": 0.5,
-        "bbPct5m": 0.31,
-        "btcRsi5m": 37.9
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -16695,7 +16727,7 @@
       "filterConviction": "MEDIA",
       "filterScore": 5,
       "filterReason": "ENTRAR MEDIA (score 5) — ✓ Vol 0.96x óptimo (WR 64%) | ✓ Mecha 36.0% moderada | ✓ 9h madrugada asiática | ✓ BTC BULLISH neutral | ✓ RSI 61.4 óptimo | Vol 0.96x Mecha 36.0% RSI 61.4 9h BULLISH",
-      "entry_trigger": "5M_B",
+      "entry_trigger": "5M_A",
       "entryMinute": 15,
       "rsiPatternResult": {
         "signal": "confirms",
@@ -16704,13 +16736,13 @@
         "troughRsi": 53.44015080113097
       },
       "decline5mResult": {
-        "path": "B",
-        "rsi1": 54.9,
-        "rsi2": 64.2,
-        "rsi3": 63.8,
-        "volRatio": 0.67,
-        "bbPct5m": 0.68,
-        "btcRsi5m": 68.4
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -16797,23 +16829,15 @@
       "filterConviction": "MEDIA",
       "filterScore": 5,
       "filterReason": "ENTRAR MEDIA (score 5) — ✓ Vol 1.33x moderado | ✓ Mecha 75.6% extrema | ✓ 3h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 35.5 oversold — neutro | Vol 1.33x Mecha 75.6% RSI 35.5 3h BULLISH",
-      "entry_trigger": "5M_A",
-      "entryMinute": 30,
+      "entry_trigger": "SKIP_RSI",
+      "entryMinute": 45,
       "rsiPatternResult": {
-        "signal": "confirms",
-        "currentRsi": 33.45411105460482,
-        "peakRsi": 37.37209680038985,
-        "troughRsi": 31.26496942799605
+        "signal": "contradicts",
+        "currentRsi": 26.676097266585998,
+        "peakRsi": 31.555555555555742,
+        "troughRsi": 27.207999818598367
       },
-      "decline5mResult": {
-        "path": "A",
-        "rsi1": 35.3,
-        "rsi2": 32.7,
-        "rsi3": 31.6,
-        "volRatio": 0.74,
-        "bbPct5m": 0.33,
-        "btcRsi5m": 33.6
-      }
+      "decline5mResult": null
     },
     {
       "id": 338,
@@ -16866,13 +16890,13 @@
         "troughRsi": 33.769750969520445
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 58.3,
-        "rsi2": 53.3,
-        "rsi3": 51.3,
-        "volRatio": 0.87,
-        "bbPct5m": 0.6,
-        "btcRsi5m": 40.6
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -16917,7 +16941,7 @@
       "filterConviction": "ALTA",
       "filterScore": 7,
       "filterReason": "ENTRAR ALTA (score 7) — ✓ Vol 1.14x moderado | ✓ Mecha 80.6% extrema | ✓ 0h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 42.2 zona óptima LONG | Vol 1.14x Mecha 80.6% RSI 42.2 0h BULLISH",
-      "entry_trigger": "SKIP_5M",
+      "entry_trigger": "5M_A",
       "entryMinute": 45,
       "rsiPatternResult": {
         "signal": "confirms",
@@ -16925,7 +16949,15 @@
         "peakRsi": 45.983379501385066,
         "troughRsi": 40.86347282711614
       },
-      "decline5mResult": null
+      "decline5mResult": {
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
+      }
     },
     {
       "id": 340,
@@ -16969,8 +17001,8 @@
       "filterConviction": "MEDIA",
       "filterScore": 4,
       "filterReason": "ENTRAR MEDIA (score 4) — ✓ Mecha 20.0% moderada | ✓ 3h asiática tardía (WR 70%) | ✓ BTC BULLISH neutral | ✓ RSI 61.2 óptimo — ✗ Vol 3.26x alto | Vol 3.26x Mecha 20.0% RSI 61.2 3h BULLISH",
-      "entry_trigger": "5M_B",
-      "entryMinute": 25,
+      "entry_trigger": "5M_A",
+      "entryMinute": 15,
       "rsiPatternResult": {
         "signal": "confirms",
         "currentRsi": 63.254207479419485,
@@ -16978,13 +17010,13 @@
         "troughRsi": 47.705380787475114
       },
       "decline5mResult": {
-        "path": "B",
-        "rsi1": 62.9,
-        "rsi2": 66.9,
-        "rsi3": 64.2,
-        "volRatio": 0.89,
-        "bbPct5m": 0.74,
-        "btcRsi5m": 54.2
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -17258,13 +17290,13 @@
         "troughRsi": 39.363822716694635
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 45.5,
-        "rsi2": 38.7,
-        "rsi3": 34.3,
-        "volRatio": 0.7,
-        "bbPct5m": 0.42,
-        "btcRsi5m": 56.5
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -17370,13 +17402,13 @@
         "troughRsi": 28.530677576655634
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 49.4,
-        "rsi2": 48.2,
-        "rsi3": 41.5,
-        "volRatio": 2.5,
-        "bbPct5m": 0.43,
-        "btcRsi5m": 32.3
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -17430,13 +17462,13 @@
         "troughRsi": 25.824484660792038
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 34.1,
-        "rsi2": 30.9,
-        "rsi3": 24.2,
-        "volRatio": 1.4,
-        "bbPct5m": 0.38,
-        "btcRsi5m": 57.7
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -17490,13 +17522,13 @@
         "troughRsi": 37.111419272314336
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 33.3,
-        "rsi2": 32.8,
-        "rsi3": 31.3,
-        "volRatio": 0.76,
-        "bbPct5m": 0.25,
-        "btcRsi5m": 36.1
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -17592,13 +17624,13 @@
         "troughRsi": 35.97915541291971
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 48.7,
-        "rsi2": 48.2,
-        "rsi3": 48.2,
-        "volRatio": 1.25,
-        "bbPct5m": 0.43,
-        "btcRsi5m": 40
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -17685,10 +17717,10 @@
       "filterConviction": "MEDIA",
       "filterScore": 5,
       "filterReason": "ENTRAR MEDIA (score 5) — ✓ Mecha 66.7% extrema | ✓ 19h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 45.9 zona óptima LONG — ✗ Vol 0.44x muy bajo | Vol 0.44x Mecha 66.7% RSI 45.9 19h BULLISH",
-      "entry_trigger": "SKIP_5M",
+      "entry_trigger": "SKIP_RSI",
       "entryMinute": 45,
       "rsiPatternResult": {
-        "signal": "confirms",
+        "signal": "neutral",
         "currentRsi": 47.39050910263029,
         "peakRsi": 48.42406876790839,
         "troughRsi": 42.63535804385809
@@ -18081,23 +18113,15 @@
       "filterConviction": "ALTA",
       "filterScore": 7,
       "filterReason": "ENTRAR ALTA (score 7) — ✓ Vol 1.90x moderado | ✓ Mecha 83.3% extrema | ✓ 22h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 47.3 zona óptima LONG | Vol 1.90x Mecha 83.3% RSI 47.3 22h BULLISH",
-      "entry_trigger": "5M_A",
-      "entryMinute": 30,
+      "entry_trigger": "SKIP_RSI",
+      "entryMinute": 45,
       "rsiPatternResult": {
-        "signal": "confirms",
-        "currentRsi": 49.261095914687104,
-        "peakRsi": 50.875811848061474,
-        "troughRsi": 44.57925303717287
+        "signal": "neutral",
+        "currentRsi": 53.75136964323462,
+        "peakRsi": 53.59653866955102,
+        "troughRsi": 47.071504256640424
       },
-      "decline5mResult": {
-        "path": "A",
-        "rsi1": 51.2,
-        "rsi2": 49.8,
-        "rsi3": 44.8,
-        "volRatio": 0.52,
-        "bbPct5m": 0.44,
-        "btcRsi5m": 45.5
-      }
+      "decline5mResult": null
     },
     {
       "id": 363,
@@ -18150,13 +18174,13 @@
         "troughRsi": 43.21969238979573
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 48.2,
-        "rsi2": 44.5,
-        "rsi3": 40.5,
-        "volRatio": 0.45,
-        "bbPct5m": 0.72,
-        "btcRsi5m": 32.8
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -18210,13 +18234,13 @@
         "troughRsi": 19.070399102304037
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 29.8,
-        "rsi2": 24.8,
-        "rsi3": 15.9,
-        "volRatio": 1.25,
-        "bbPct5m": 0.15,
-        "btcRsi5m": 28.3
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -18270,13 +18294,13 @@
         "troughRsi": 31.55916819584236
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 48,
-        "rsi2": 47.1,
-        "rsi3": 34.9,
-        "volRatio": 0.73,
-        "bbPct5m": 0.42,
-        "btcRsi5m": 57.5
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -18330,13 +18354,13 @@
         "troughRsi": 33.9365416173615
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 48,
-        "rsi2": 41.7,
-        "rsi3": 37.3,
-        "volRatio": 1.17,
-        "bbPct5m": 0.39,
-        "btcRsi5m": 29
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -18390,13 +18414,13 @@
         "troughRsi": 24.89350384244858
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 44.2,
-        "rsi2": 35,
-        "rsi3": 33.5,
-        "volRatio": 0.43,
-        "bbPct5m": 0.53,
-        "btcRsi5m": 54.6
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -18450,13 +18474,13 @@
         "troughRsi": 41.754313482323404
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 49,
-        "rsi2": 40.5,
-        "rsi3": 32,
-        "volRatio": 2.61,
-        "bbPct5m": 0.37,
-        "btcRsi5m": 64.7
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -18502,21 +18526,21 @@
       "filterScore": 3,
       "filterReason": "ENTRAR MEDIA (score 3) — ✓ Vol 2.38x moderado | ✓ Mecha 80.9% extrema | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) — ✗ 14h débil LONG SOL (WR 40-50%) | ✗ RSI 26.5 extremo | Vol 2.38x Mecha 80.9% RSI 26.5 14h BULLISH",
       "entry_trigger": "5M_A",
-      "entryMinute": 35,
+      "entryMinute": 45,
       "rsiPatternResult": {
         "signal": "confirms",
-        "currentRsi": 27.832295572626208,
-        "peakRsi": 34.26748057713655,
-        "troughRsi": 23.921489971346688
+        "currentRsi": 32.23264116277565,
+        "peakRsi": 30.62236548475083,
+        "troughRsi": 25.243313784374436
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 43.3,
-        "rsi2": 38.8,
-        "rsi3": 33.5,
-        "volRatio": 0.48,
-        "bbPct5m": 0.44,
-        "btcRsi5m": 43
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -18655,23 +18679,15 @@
       "filterConviction": "MEDIA",
       "filterScore": 5,
       "filterReason": "ENTRAR MEDIA (score 5) — ✓ Vol 0.98x óptimo (WR 62%) | ✓ Mecha 63.2% extrema | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 35.3 oversold — neutro — ✗ 5h débil LONG SOL (WR 40-50%) | Vol 0.98x Mecha 63.2% RSI 35.3 5h BULLISH",
-      "entry_trigger": "5M_A",
-      "entryMinute": 15,
+      "entry_trigger": "SKIP_RSI",
+      "entryMinute": 45,
       "rsiPatternResult": {
-        "signal": "confirms",
-        "currentRsi": 35.109233144571576,
-        "peakRsi": 37.84858620096242,
-        "troughRsi": 31.27839959131724
+        "signal": "contradicts",
+        "currentRsi": 32.11619587665696,
+        "peakRsi": 40.78291814946606,
+        "troughRsi": 33.87602892355264
       },
-      "decline5mResult": {
-        "path": "A",
-        "rsi1": 35.5,
-        "rsi2": 29.7,
-        "rsi3": 26.5,
-        "volRatio": 1.06,
-        "bbPct5m": 0.3,
-        "btcRsi5m": 45.3
-      }
+      "decline5mResult": null
     },
     {
       "id": 373,
@@ -18724,13 +18740,13 @@
         "troughRsi": 32.76042013278398
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 53.3,
-        "rsi2": 46.9,
-        "rsi3": 34.8,
-        "volRatio": 1.18,
-        "bbPct5m": 0.61,
-        "btcRsi5m": 45
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -18869,23 +18885,15 @@
       "filterConviction": "ALTA",
       "filterScore": 9,
       "filterReason": "ENTRAR ALTA (score 9) — ✓ Vol 0.77x óptimo (WR 62%) | ✓ Mecha 34.0% óptima LONG (WR 59%) | ✓ 17h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 41.1 zona óptima LONG | Vol 0.77x Mecha 34.0% RSI 41.1 17h BULLISH",
-      "entry_trigger": "5M_A",
-      "entryMinute": 15,
+      "entry_trigger": "SKIP_RSI",
+      "entryMinute": 45,
       "rsiPatternResult": {
-        "signal": "confirms",
-        "currentRsi": 46.04124274605793,
-        "peakRsi": 51.396648044692846,
-        "troughRsi": 43.111176811949946
+        "signal": "neutral",
+        "currentRsi": 43.13558794311928,
+        "peakRsi": 45.910780669144934,
+        "troughRsi": 41.44377593772958
       },
-      "decline5mResult": {
-        "path": "A",
-        "rsi1": 41.1,
-        "rsi2": 37.1,
-        "rsi3": 31.9,
-        "volRatio": 0.87,
-        "bbPct5m": 0.29,
-        "btcRsi5m": 41.7
-      }
+      "decline5mResult": null
     },
     {
       "id": 377,
@@ -18929,23 +18937,15 @@
       "filterConviction": "ALTA",
       "filterScore": 6,
       "filterReason": "ENTRAR ALTA (score 6) — ✓ Vol 0.77x óptimo (WR 62%) | ✓ Mecha 50.0% alta | ✓ 2h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 37.3 oversold — neutro | Vol 0.77x Mecha 50.0% RSI 37.3 2h BULLISH",
-      "entry_trigger": "5M_A",
-      "entryMinute": 15,
+      "entry_trigger": "SKIP_RSI",
+      "entryMinute": 45,
       "rsiPatternResult": {
-        "signal": "confirms",
-        "currentRsi": 41.299084972620776,
-        "peakRsi": 54.09695409695383,
-        "troughRsi": 37.368284820549334
+        "signal": "neutral",
+        "currentRsi": 50.64749257130243,
+        "peakRsi": 57.92374827744609,
+        "troughRsi": 46.36422773425352
       },
-      "decline5mResult": {
-        "path": "A",
-        "rsi1": 41.9,
-        "rsi2": 35.5,
-        "rsi3": 29.4,
-        "volRatio": 0.59,
-        "bbPct5m": 0.28,
-        "btcRsi5m": 39.2
-      }
+      "decline5mResult": null
     },
     {
       "id": 378,
@@ -18989,8 +18989,8 @@
       "filterConviction": "ALTA",
       "filterScore": 8,
       "filterReason": "ENTRAR ALTA (score 8) — ✓ Vol 0.77x óptimo (WR 62%) | ✓ Mecha 58.1% alta | ✓ 21h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 47.2 zona óptima LONG | Vol 0.77x Mecha 58.1% RSI 47.2 21h BULLISH",
-      "entry_trigger": "5M_B",
-      "entryMinute": 35,
+      "entry_trigger": "5M_A",
+      "entryMinute": 30,
       "rsiPatternResult": {
         "signal": "confirms",
         "currentRsi": 51.571335655617624,
@@ -18998,13 +18998,13 @@
         "troughRsi": 46.13309978872637
       },
       "decline5mResult": {
-        "path": "B",
-        "rsi1": 48.8,
-        "rsi2": 46.5,
-        "rsi3": 47.5,
-        "volRatio": 0.74,
-        "bbPct5m": 0.58,
-        "btcRsi5m": 54.6
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -19058,13 +19058,13 @@
         "troughRsi": 35.68833858445454
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 48.3,
-        "rsi2": 46.9,
-        "rsi3": 28.4,
-        "volRatio": 2.77,
-        "bbPct5m": 0.36,
-        "btcRsi5m": 38.8
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -19161,15 +19161,23 @@
       "filterConviction": "MEDIA",
       "filterScore": 5,
       "filterReason": "ENTRAR MEDIA (score 5) — ✓ Mecha 15.9% baja | ✓ 18h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 44.5 zona óptima LONG — ✗ Vol 0.40x muy bajo | Vol 0.40x Mecha 15.9% RSI 44.5 18h BULLISH",
-      "entry_trigger": "SKIP_RSI",
-      "entryMinute": 45,
+      "entry_trigger": "5M_A",
+      "entryMinute": 30,
       "rsiPatternResult": {
-        "signal": "neutral",
-        "currentRsi": 43.129825363133094,
-        "peakRsi": 49.58871915393667,
-        "troughRsi": 38.74348507747293
+        "signal": "confirms",
+        "currentRsi": 42.79178901436786,
+        "peakRsi": 45.197483624100165,
+        "troughRsi": 35.57832399338679
       },
-      "decline5mResult": null
+      "decline5mResult": {
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
+      }
     },
     {
       "id": 382,
@@ -19255,8 +19263,8 @@
       "filterConviction": "MEDIA",
       "filterScore": 5,
       "filterReason": "ENTRAR MEDIA (score 5) — ✓ Mecha 12.9% limpio (WR 72%) | ✓ 14h europea/americana | ✓ BTC BULLISH neutral | ✓ RSI 68.2 óptimo — ✗ Vol 1.73x alto | Vol 1.73x Mecha 12.9% RSI 68.2 14h BULLISH",
-      "entry_trigger": "5M_B",
-      "entryMinute": 25,
+      "entry_trigger": "5M_A",
+      "entryMinute": 15,
       "rsiPatternResult": {
         "signal": "confirms",
         "currentRsi": 77.37721484473016,
@@ -19264,13 +19272,13 @@
         "troughRsi": 79.48231816886458
       },
       "decline5mResult": {
-        "path": "B",
-        "rsi1": 58.5,
-        "rsi2": 65.8,
-        "rsi3": 64,
-        "volRatio": 1.2,
-        "bbPct5m": 0.62,
-        "btcRsi5m": 47.4
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -19324,13 +19332,13 @@
         "troughRsi": 56.20849767836646
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 57.4,
-        "rsi2": 58.3,
-        "rsi3": 65.1,
-        "volRatio": 1.4,
-        "bbPct5m": 0.66,
-        "btcRsi5m": 62
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -19521,23 +19529,15 @@
       "filterConviction": "ALTA",
       "filterScore": 6,
       "filterReason": "ENTRAR ALTA (score 6) — ✓ Vol 0.91x óptimo (WR 62%) | ✓ Mecha 9.1% baja | ✓ 19h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 39.0 oversold — neutro | Vol 0.91x Mecha 9.1% RSI 39.0 19h BULLISH",
-      "entry_trigger": "5M_B",
-      "entryMinute": 20,
+      "entry_trigger": "SKIP_STALE",
+      "entryMinute": 30,
       "rsiPatternResult": {
-        "signal": "confirms",
-        "currentRsi": 33.62642275282485,
-        "peakRsi": 42.21523453690869,
-        "troughRsi": 30.24974168280106
+        "signal": "stale_favorable",
+        "currentRsi": 48.6128572609799,
+        "peakRsi": 47.79691105982608,
+        "troughRsi": 33.49057416185536
       },
-      "decline5mResult": {
-        "path": "B",
-        "rsi1": 40.2,
-        "rsi2": 36.8,
-        "rsi3": 36.8,
-        "volRatio": 1.49,
-        "bbPct5m": 0.25,
-        "btcRsi5m": 43.4
-      }
+      "decline5mResult": null
     },
     {
       "id": 389,
@@ -19665,7 +19665,7 @@
       "filterConviction": "ALTA",
       "filterScore": 7,
       "filterReason": "ENTRAR ALTA (score 7) — ✓ Vol 5.66x alto | ✓ Mecha 45.1% alta | ✓ 0h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 40.2 zona óptima LONG | Vol 5.66x Mecha 45.1% RSI 40.2 0h BULLISH",
-      "entry_trigger": "5M_B",
+      "entry_trigger": "5M_A",
       "entryMinute": 15,
       "rsiPatternResult": {
         "signal": "confirms",
@@ -19674,13 +19674,13 @@
         "troughRsi": 27.856283177023414
       },
       "decline5mResult": {
-        "path": "B",
-        "rsi1": 46.3,
-        "rsi2": 39.3,
-        "rsi3": 46.9,
-        "volRatio": 1.92,
-        "bbPct5m": 0.45,
-        "btcRsi5m": 50.1
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -19726,7 +19726,7 @@
       "filterScore": 6,
       "filterReason": "ENTRAR ALTA (score 6) — ✓ Vol 0.89x óptimo (WR 62%) | ✓ Mecha 47.1% alta | ✓ 9h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 38.0 oversold — neutro | Vol 0.89x Mecha 47.1% RSI 38.0 9h BULLISH",
       "entry_trigger": "5M_A",
-      "entryMinute": 40,
+      "entryMinute": 30,
       "rsiPatternResult": {
         "signal": "confirms",
         "currentRsi": 50.86054798358917,
@@ -19734,13 +19734,13 @@
         "troughRsi": 42.31409537629414
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 51.7,
-        "rsi2": 51.2,
-        "rsi3": 50.6,
-        "volRatio": 0.58,
-        "bbPct5m": 0.54,
-        "btcRsi5m": 41
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -19785,23 +19785,15 @@
       "filterConviction": "ALTA",
       "filterScore": 7,
       "filterReason": "ENTRAR ALTA (score 7) — ✓ Vol 1.58x moderado | ✓ Mecha 50.0% alta | ✓ 16h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 40.0 zona óptima LONG | Vol 1.58x Mecha 50.0% RSI 40.0 16h BULLISH",
-      "entry_trigger": "5M_A",
-      "entryMinute": 15,
+      "entry_trigger": "SKIP_RSI",
+      "entryMinute": 45,
       "rsiPatternResult": {
-        "signal": "confirms",
-        "currentRsi": 43.10291127049416,
-        "peakRsi": 63.082012233179704,
-        "troughRsi": 40.85105253314451
+        "signal": "contradicts",
+        "currentRsi": 32.65784692102231,
+        "peakRsi": 58.34645669291334,
+        "troughRsi": 40.35620921736095
       },
-      "decline5mResult": {
-        "path": "A",
-        "rsi1": 34.4,
-        "rsi2": 32.4,
-        "rsi3": 28.4,
-        "volRatio": 1.44,
-        "bbPct5m": 0.21,
-        "btcRsi5m": 31.1
-      }
+      "decline5mResult": null
     },
     {
       "id": 394,
@@ -19854,13 +19846,13 @@
         "troughRsi": 46.58520862578722
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 54.1,
-        "rsi2": 45.1,
-        "rsi3": 30.7,
-        "volRatio": 1.87,
-        "bbPct5m": 0.61,
-        "btcRsi5m": 58.7
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -19905,7 +19897,7 @@
       "filterConviction": "ALTA",
       "filterScore": 6,
       "filterReason": "ENTRAR ALTA (score 6) — ✓ Vol 1.33x moderado | ✓ Mecha 17.0% limpio (WR 72%) | ✓ 14h europea/americana | ✓ BTC BULLISH neutral | ✓ RSI 44.8 óptimo | Vol 1.33x Mecha 17.0% RSI 44.8 14h BULLISH",
-      "entry_trigger": "5M_B",
+      "entry_trigger": "5M_A",
       "entryMinute": 30,
       "rsiPatternResult": {
         "signal": "confirms",
@@ -19914,13 +19906,13 @@
         "troughRsi": 47.374179431072875
       },
       "decline5mResult": {
-        "path": "B",
-        "rsi1": 38.7,
-        "rsi2": 39.7,
-        "rsi3": 34.3,
-        "volRatio": 3.92,
-        "bbPct5m": 0.27,
-        "btcRsi5m": 35.8
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -20176,21 +20168,21 @@
       "filterScore": 9,
       "filterReason": "ENTRAR ALTA (score 9) — ✓ Vol 0.78x óptimo (WR 62%) | ✓ Mecha 12.5% baja | ✓ 0h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 52.8 momentum alcista (WR 80%) | Vol 0.78x Mecha 12.5% RSI 52.8 0h BULLISH",
       "entry_trigger": "5M_A",
-      "entryMinute": 45,
+      "entryMinute": 15,
       "rsiPatternResult": {
         "signal": "confirms",
-        "currentRsi": 50.69532280323199,
-        "peakRsi": 46.30197859174576,
-        "troughRsi": 40.07264211809112
+        "currentRsi": 48.89949702126426,
+        "peakRsi": 47.12262729737855,
+        "troughRsi": 42.99860280669231
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 56.9,
-        "rsi2": 56,
-        "rsi3": 55.7,
-        "volRatio": 0.79,
-        "bbPct5m": 0.79,
-        "btcRsi5m": 64.2
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -20236,21 +20228,21 @@
       "filterScore": 4,
       "filterReason": "ENTRAR MEDIA (score 4) — ✓ Vol 1.10x moderado | ✓ Mecha 17.1% baja | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 35.5 oversold — neutro — ✗ 14h débil LONG SOL (WR 40-50%) | Vol 1.10x Mecha 17.1% RSI 35.5 14h BULLISH",
       "entry_trigger": "5M_A",
-      "entryMinute": 25,
+      "entryMinute": 30,
       "rsiPatternResult": {
         "signal": "confirms",
-        "currentRsi": 38.21454516923969,
-        "peakRsi": 46.36331238255682,
-        "troughRsi": 35.582033156890105
+        "currentRsi": 45.332760391592444,
+        "peakRsi": 51.63507109004722,
+        "troughRsi": 39.21852834802309
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 40.4,
-        "rsi2": 33,
-        "rsi3": 28.7,
-        "volRatio": 0.51,
-        "bbPct5m": 0.53,
-        "btcRsi5m": 38
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -20295,23 +20287,15 @@
       "filterConviction": "ALTA",
       "filterScore": 10,
       "filterReason": "ENTRAR ALTA (score 10) — ✓ Vol 2.61x alto | ✓ Mecha 66.7% extrema | ✓ 6h excelente LONG SOL (WR 70-71%) | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 46.6 zona óptima LONG | Vol 2.61x Mecha 66.7% RSI 46.6 6h BULLISH",
-      "entry_trigger": "5M_B",
-      "entryMinute": 15,
+      "entry_trigger": "SKIP_RSI",
+      "entryMinute": 45,
       "rsiPatternResult": {
-        "signal": "confirms",
-        "currentRsi": 46.425776831358974,
-        "peakRsi": 55.95767701399415,
-        "troughRsi": 43.85712535512516
+        "signal": "contradicts",
+        "currentRsi": 45.81907045712937,
+        "peakRsi": 57.60869565217421,
+        "troughRsi": 45.96676370693834
       },
-      "decline5mResult": {
-        "path": "B",
-        "rsi1": 45.4,
-        "rsi2": 32,
-        "rsi3": 35.8,
-        "volRatio": 2.04,
-        "bbPct5m": 0.32,
-        "btcRsi5m": 48.5
-      }
+      "decline5mResult": null
     },
     {
       "id": 404,
@@ -20355,22 +20339,22 @@
       "filterConviction": "ALTA",
       "filterScore": 9,
       "filterReason": "ENTRAR ALTA (score 9) — ✓ Vol 1.78x moderado | ✓ Mecha 82.1% extrema | ✓ 13h buena LONG SOL (WR 68-69%) | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 44.6 zona óptima LONG | Vol 1.78x Mecha 82.1% RSI 44.6 13h BULLISH",
-      "entry_trigger": "5M_B",
-      "entryMinute": 15,
+      "entry_trigger": "5M_A",
+      "entryMinute": 30,
       "rsiPatternResult": {
         "signal": "confirms",
-        "currentRsi": 38.61189094856304,
-        "peakRsi": 42.18928164196138,
-        "troughRsi": 36.435634469362945
+        "currentRsi": 50.38304204125353,
+        "peakRsi": 48.261964735516315,
+        "troughRsi": 41.26942047641522
       },
       "decline5mResult": {
-        "path": "B",
-        "rsi1": 44,
-        "rsi2": 33.4,
-        "rsi3": 36.4,
-        "volRatio": 0.9,
-        "bbPct5m": 0.32,
-        "btcRsi5m": 52
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -20415,15 +20399,23 @@
       "filterConviction": "ALTA",
       "filterScore": 9,
       "filterReason": "ENTRAR ALTA (score 9) — ✓ Vol 1.82x moderado | ✓ Mecha 14.1% baja | ✓ 12h buena LONG SOL (WR 68-69%) | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 49.8 zona óptima LONG | Vol 1.82x Mecha 14.1% RSI 49.8 12h BULLISH",
-      "entry_trigger": "SKIP_RSI",
-      "entryMinute": 45,
+      "entry_trigger": "5M_A",
+      "entryMinute": 15,
       "rsiPatternResult": {
-        "signal": "neutral",
-        "currentRsi": 45.31158479585253,
-        "peakRsi": 53.706416642249984,
-        "troughRsi": 43.67405289492484
+        "signal": "confirms",
+        "currentRsi": 49.63247845658114,
+        "peakRsi": 51.267159450897665,
+        "troughRsi": 40.366573026798115
       },
-      "decline5mResult": null
+      "decline5mResult": {
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
+      }
     },
     {
       "id": 406,
@@ -20468,21 +20460,21 @@
       "filterScore": 6,
       "filterReason": "ENTRAR ALTA (score 6) — ✓ Vol 1.91x moderado | ✓ Mecha 29.2% óptima LONG (WR 59%) | ✓ 1h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 34.1 oversold — neutro | Vol 1.91x Mecha 29.2% RSI 34.1 1h BULLISH",
       "entry_trigger": "5M_A",
-      "entryMinute": 25,
+      "entryMinute": 30,
       "rsiPatternResult": {
         "signal": "confirms",
-        "currentRsi": 28.246580504454187,
-        "peakRsi": 46.67224780242801,
-        "troughRsi": 23.901897092427504
+        "currentRsi": 38.070170628567574,
+        "peakRsi": 37.86840301576437,
+        "troughRsi": 25.106005974515767
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 43.4,
-        "rsi2": 40.4,
-        "rsi3": 29.8,
-        "volRatio": 0.41,
-        "bbPct5m": 0.41,
-        "btcRsi5m": 40.4
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -20527,15 +20519,23 @@
       "filterConviction": "ALTA",
       "filterScore": 9,
       "filterReason": "ENTRAR ALTA (score 9) — ✓ Vol 3.94x alto | ✓ Mecha 42.5% alta | ✓ 12h buena LONG SOL (WR 68-69%) | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 45.7 zona óptima LONG | Vol 3.94x Mecha 42.5% RSI 45.7 12h BULLISH",
-      "entry_trigger": "SKIP_RSI",
-      "entryMinute": 45,
+      "entry_trigger": "5M_A",
+      "entryMinute": 15,
       "rsiPatternResult": {
-        "signal": "neutral",
-        "currentRsi": 41.65219562678364,
-        "peakRsi": 46.89019864104401,
-        "troughRsi": 37.022982885085504
+        "signal": "confirms",
+        "currentRsi": 43.808796960328614,
+        "peakRsi": 36.556039173014064,
+        "troughRsi": 31.700507614213194
       },
-      "decline5mResult": null
+      "decline5mResult": {
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
+      }
     },
     {
       "id": 408,
@@ -20580,21 +20580,21 @@
       "filterScore": 5,
       "filterReason": "ENTRAR MEDIA (score 5) — ✓ Vol 1.09x moderado | ✓ Mecha 9.1% baja | ✓ 15h neutral | ✓ BTC BULLISH acompaña LONG (WR 61%, +$51) | ✓ RSI 36.4 oversold — neutro | Vol 1.09x Mecha 9.1% RSI 36.4 15h BULLISH",
       "entry_trigger": "5M_A",
-      "entryMinute": 45,
+      "entryMinute": 15,
       "rsiPatternResult": {
         "signal": "confirms",
-        "currentRsi": 42.95396610942184,
-        "peakRsi": 47.711946050096245,
-        "troughRsi": 37.39255430363575
+        "currentRsi": 39.61844330531704,
+        "peakRsi": 49.37227773507562,
+        "troughRsi": 34.03069858214265
       },
       "decline5mResult": {
-        "path": "A",
-        "rsi1": 43.6,
-        "rsi2": 43.2,
-        "rsi3": 41.1,
-        "volRatio": 0.56,
-        "bbPct5m": 0.37,
-        "btcRsi5m": 37
+        "path": null,
+        "rsi1": 0,
+        "rsi2": 0,
+        "rsi3": 0,
+        "volRatio": 0,
+        "bbPct5m": 0,
+        "btcRsi5m": 0
       }
     },
     {
@@ -26824,5 +26824,5 @@
       "ts": 1779058800
     }
   ],
-  "simGeneratedAt": "2026-05-24T05:34:18.450Z"
+  "simGeneratedAt": "2026-05-24T05:50:53.245Z"
 }
