@@ -78,6 +78,24 @@
         🦗B Funding
       </button>
     </div>
+    <!-- Toggle fuente: Backtest / Producción (solo Colibrí) -->
+    <div id="colibri-source-toggle" class="rounded-lg overflow-hidden border border-gray-700 text-xs font-semibold" style="display:none">
+      <button id="btn-source-backtest"
+        class="source-btn px-3 py-1.5 transition-all bg-indigo-900 text-indigo-200 border-r border-gray-700"
+        data-source="backtest">
+        📂 Backtest
+      </button>
+      <button id="btn-source-live"
+        class="source-btn px-3 py-1.5 transition-all bg-gray-800 text-gray-500 border-r border-gray-700"
+        data-source="live">
+        🟢 Producción
+      </button>
+      <button id="btn-source-sim"
+        class="source-btn px-3 py-1.5 transition-all bg-gray-800 text-gray-500"
+        data-source="sim">
+        🔬 Sim
+      </button>
+    </div>
     <!-- Colibrí: modo único SMC+BB (sin sub-botones) -->
     <div class="flex items-center gap-2 text-xs text-gray-600 ml-1 self-center" id="strategy-label">
       <span>1h · SHORT + LONG · Detector v2 + Claude en el loop</span>

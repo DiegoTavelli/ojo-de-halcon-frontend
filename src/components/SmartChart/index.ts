@@ -235,6 +235,8 @@ let lastData: SmartFile | null = null;
 let currentStrategy: 'halcon' | 'colibri' | 'mantis' =
   (sessionStorage.getItem('smart-strategy') as 'halcon' | 'colibri' | 'mantis') ?? 'halcon';
 const currentColibriMode = 'smcbb';
+let currentColibriSource: 'backtest' | 'live' | 'sim' =
+  (sessionStorage.getItem('colibri-source') as 'backtest' | 'live' | 'sim') ?? 'backtest';
 let currentMantisType: 'A' | 'B' =
   (sessionStorage.getItem('smart-mantis-type') as 'A' | 'B') ?? 'A';
 
@@ -729,10 +731,205 @@ function buildChart(candles: Candle[], data: SmartFile) {
   ro.observe(container);
 }
 
+// ─── Live data (Producción) ───────────────────────────────────────────────────
+
+const MOTOR_URL = 'http://localhost:7331';
+const BINANCE_FAPI = 'https://fapi.binance.com';
+
+interface AnalyticsTrade {
+  id: string; symbol: string; direction: 'LONG' | 'SHORT';
+  entryTime: number; exitTime: number; entryPrice: number; exitPrice: number;
+  tp: number; sl: number;
+  result: 'TP' | 'SL' | 'TS' | 'PRESSURE' | 'MAX_TIME';
+  pnl: number; pnlNet: number; fees: number; win: boolean; capitalUsed: number;
+  score: number; conviction: string; rsi_entry: number; rsi_1h_entry: number;
+  vol_entry: number; mecha_entry: number; btc_bias: string; hour_utc: number;
+  funding_entry: number; bb_pct_entry: number;
+  trade_id?: string; entry_trigger?: string; exit_source?: string; exit_class?: string;
+}
+
+interface AnalyticsResponse {
+  source: 'live'; generatedAt: number;
+  params: { capital: number; leverage: number; tp: number; sl: number };
+  dateRange: { from: string; to: string };
+  trades: AnalyticsTrade[];
+  summary: {
+    total: number; wins: number; losses: number; winRate: number;
+    totalPnl: number; totalPnlNet: number;
+    bySymbol: Record<string, { total: number; wins: number; pnl: number }>;
+    byOutcome: Record<string, number>;
+    byEntryTrigger: Record<string, { total: number; wins: number }>;
+  };
+}
+
+async function fetchBinanceKlines(symbol: string, fromTs: number, toTs: number): Promise<Candle[]> {
+  // Pide velas 15m entre los timestamps de los trades + margen
+  const startTime = (fromTs - 3600) * 1000;
+  const endTime   = (toTs   + 3600) * 1000;
+  const candles: Candle[] = [];
+  let cursor = startTime;
+  while (cursor < endTime) {
+    const url = `${BINANCE_FAPI}/fapi/v1/klines?symbol=${symbol}&interval=15m&startTime=${cursor}&endTime=${endTime}&limit=1000`;
+    const res = await fetch(url);
+    if (!res.ok) break;
+    const rows = await res.json() as [number,string,string,string,string,string,...unknown[]][];
+    if (!rows.length) break;
+    for (const r of rows) {
+      candles.push({
+        timestamp: Math.floor(r[0] / 1000),
+        open: +r[1], high: +r[2], low: +r[3], close: +r[4], volume: +r[5],
+        bb4_upper: null, bb4_lower: null, bb20_upper: null, bb20_lower: null, vwap: null,
+      });
+    }
+    const last = rows[rows.length - 1][0] as number;
+    if (last <= cursor || rows.length < 1000) break;
+    cursor = last + 1;
+    await new Promise(r => setTimeout(r, 80));
+  }
+  return candles;
+}
+
+function n(v: number | null | undefined, dec = 2): string {
+  return (v != null && isFinite(v)) ? v.toFixed(dec) : '—';
+}
+
+function mapResult(t: AnalyticsTrade): SmartTrade['result'] {
+  if (t.result === 'TP')       return 'TP';
+  if (t.result === 'SL')       return 'SL';
+  if (t.result === 'TS')       return 'TS';
+  if (t.result === 'PRESSURE') return (t.pnl ?? 0) > 0 ? 'TS' : 'SL';
+  return 'MAX_TIME';
+}
+
+function analyticsToSmartTrade(t: AnalyticsTrade, idx: number): SmartTrade {
+  const smcDetail = [
+    `score=${t.score ?? '?'}  ${t.conviction ?? ''}`,
+    `rsi15m=${n(t.rsi_entry, 1)}  rsi1h=${n(t.rsi_1h_entry, 1)}`,
+    `btc_bias=${t.btc_bias ?? '?'}  bb_pct=${n(t.bb_pct_entry)}`,
+    `vol=${t.vol_entry ?? '?'}x  mecha=${t.mecha_entry ?? '?'}%  fund=${n(t.funding_entry, 4)}%`,
+    t.entry_trigger ? `trigger=${t.entry_trigger}` : '',
+    t.exit_source   ? `exit=${t.exit_source}` + (t.exit_class ? `/${t.exit_class}` : '') + (t.result === 'PRESSURE' ? ((t.pnl ?? 0) > 0 ? ' ✅' : ' ❌') : '') : '',
+    t.trade_id      ? `id=${t.trade_id}` : '',
+  ].filter(Boolean).join('\n');
+
+  const pnl    = t.pnl    ?? 0;
+  const pnlNet = t.pnlNet ?? (pnl - (t.fees ?? 0));
+  const fees   = t.fees   ?? 0;
+
+  return {
+    id: idx,
+    direction: t.direction,
+    smcDetail,
+    entryTime:  t.entryTime,
+    exitTime:   t.exitTime,
+    entryPrice: t.entryPrice,
+    exitPrice:  t.exitPrice,
+    tpPrice:    t.tp,
+    slPrice:    t.sl,
+    result: mapResult(t),
+    pnl,
+    win:        t.win ?? pnl > 0,
+    capitalUsed: t.capitalUsed ?? 0,
+    detectorSnapshot: smcDetail,
+    claudeResponse: `PnL bruto: $${n(pnl)}\nPnL neto:  $${n(pnlNet)}\nFees:      $${n(fees, 4)}`,
+    claudeDecision: undefined,
+  };
+}
+
+async function loadLiveData(symbol: string) {
+  const detectorLabel = document.getElementById('detector-label')!;
+  const detectorDot   = document.getElementById('detector-dot')!;
+  detectorLabel.textContent = 'Cargando producción...';
+  detectorDot.className = 'w-2 h-2 rounded-full bg-yellow-400 animate-pulse';
+
+  try {
+    const fromInput = (document.getElementById('date-from') as HTMLInputElement).value;
+    const toInput   = (document.getElementById('date-to')   as HTMLInputElement).value;
+    let url = `${MOTOR_URL}/colibri/analytics?symbol=${symbol}`;
+    if (fromInput) url += `&from=${fromInput}`;
+    if (toInput)   url += `&to=${toInput}`;
+
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`Motor respondió ${res.status}`);
+    const data = (await res.json()) as AnalyticsResponse;
+
+    const smartTrades = data.trades.map((t, i) => analyticsToSmartTrade(t, i + 1));
+
+    // Klines: todas las velas del rango (1 fetch por símbolo)
+    let candles: Candle[] = [];
+    if (smartTrades.length) {
+      const minTs = Math.min(...smartTrades.map(t => t.entryTime));
+      const maxTs = Math.max(...smartTrades.map(t => t.exitTime));
+      try { candles = await fetchBinanceKlines(symbol, minTs, maxTs); }
+      catch { /* continúa sin velas */ }
+    }
+
+    const { summary } = data;
+    const totalPnl    = summary.totalPnl    ?? 0;
+    const totalPnlNet = summary.totalPnlNet ?? 0;
+    const pnlSign = totalPnl >= 0 ? '+' : '';
+    detectorLabel.textContent =
+      `🟢 PRODUCCIÓN · ${summary.total} trades · WR ${summary.winRate}% · PnL ${pnlSign}$${totalPnl.toFixed(2)} · neto ${pnlSign}$${totalPnlNet.toFixed(2)}`;
+    detectorDot.className = 'w-2 h-2 rounded-full ' + (summary.totalPnl >= 0 ? 'bg-emerald-400' : 'bg-yellow-400');
+
+    // Panel resumen
+    const claudeEl = document.getElementById('console-claude');
+    if (claudeEl) {
+      const byTrigger = summary.byEntryTrigger;
+      const triggerLines = Object.entries(byTrigger).map(([k, v]) =>
+        `  ${k.padEnd(8)}: ${v.total} trades · ${v.total ? (v.wins/v.total*100).toFixed(0) : 0}% WR`
+      ).join('\n');
+      const byOutcome = summary.byOutcome;
+      const outLines = Object.entries(byOutcome).map(([k,v]) => `  ${k}: ${v}`).join('  ');
+      claudeEl.textContent = [
+        `🟢 PRODUCCIÓN — ${symbol}`,
+        ``,
+        `Total : ${summary.total} trades  WR ${summary.winRate}%`,
+        `PnL   : $${summary.totalPnl.toFixed(2)} bruto · $${summary.totalPnlNet.toFixed(2)} neto`,
+        `Rango : ${data.dateRange.from} → ${data.dateRange.to}`,
+        ``,
+        `Por outcome:  ${outLines}`,
+        ``,
+        `Por entry_trigger:`,
+        triggerLines || '  (sin datos — trades anteriores a instrumentación)',
+        ``,
+        `Por símbolo:`,
+        ...Object.entries(summary.bySymbol).map(([s,v]) =>
+          `  ${s}: ${v.total} · ${v.total ? (v.wins/v.total*100).toFixed(0) : 0}% WR · $${v.pnl.toFixed(2)}`
+        ),
+      ].join('\n');
+    }
+
+    baseLeverage   = data.params.leverage;
+    baseCapital    = data.params.capital;
+    const savedLev = parseFloat(localStorage.getItem('colibri_leverage') ?? '');
+    activeLeverage = savedLev > 0 ? savedLev : baseLeverage;
+
+    const liveFile: SmartFile = {
+      symbol,
+      generatedAt: data.generatedAt,
+      params: { tp: data.params.tp, sl: data.params.sl, leverage: data.params.leverage, capital: data.params.capital },
+      trades: smartTrades,
+      orderBlocks: [],
+      structureBreaks: [],
+    };
+
+    lastCandles = candles;
+    lastData    = liveFile;
+    buildChart(candles, liveFile);
+
+  } catch (err) {
+    detectorLabel.textContent = '❌ Motor no disponible — ¿está corriendo en :7331?';
+    detectorDot.className = 'w-2 h-2 rounded-full bg-red-500';
+    console.error(err);
+  }
+}
+
 // ─── Carga de datos ───────────────────────────────────────────────────────────
 
 async function loadData(symbol: string, strategy = currentStrategy, colibriMode = currentColibriMode) {
   if (strategy === 'mantis') { return loadMantis(symbol); }
+  if (strategy === 'colibri' && currentColibriSource === 'live') { return loadLiveData(symbol); }
   const detectorLabel = document.getElementById('detector-label')!;
   const detectorDot   = document.getElementById('detector-dot')!;
   detectorLabel.textContent = 'Cargando...';
@@ -746,7 +943,9 @@ async function loadData(symbol: string, strategy = currentStrategy, colibriMode 
     : strategy === 'colibri'
     ? `/pilar2/smcbb-${symbol}-15m-candles.csv`
     : `/pilar2/smcbb-${symbol}-1h-candles.csv`;
-  const tradesFile = isColibriSmcBB
+  const tradesFile = isColibriSmcBB && currentColibriSource === 'sim'
+    ? `/pilar2/colibri-smcbb-${symbol}-trades-sim.json`
+    : isColibriSmcBB
     ? `/pilar2/colibri-smcbb-${symbol}-trades.json`
     : isColibriV2
     ? `/pilar2/colibri-v2-${symbol}-trades.json`
@@ -786,10 +985,17 @@ async function loadData(symbol: string, strategy = currentStrategy, colibriMode 
       b.classList.toggle('text-gray-500', !match);
     });
 
+    // En modo sim: solo trades con entry_trigger de entrada real
+    const simEntries = new Set(['15M', '5M_A', '5M_B']);
+    const rawTrades: any[] = (rawData.trades ?? rawData) as any[];
+    const filteredRaw = currentColibriSource === 'sim'
+      ? rawTrades.filter((t: any) => simEntries.has(t.entry_trigger))
+      : rawTrades;
+
     // Normalizar: agregar campos opcionales si no existen (compatibilidad con export V1)
     const tradesData: SmartFile = {
       ...rawData,
-      trades: (rawData.trades as any[]).map((t: any) => ({
+      trades: filteredRaw.map((t: any) => ({
         ...t,
         capitalUsed:      t.capitalUsed      ?? rawData.params?.capital ?? 200,
         detectorSnapshot: t.detectorSnapshot ?? '',
@@ -1282,6 +1488,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     const colibriPanel = document.getElementById('colibri-modes');
     if (colibriPanel) colibriPanel.style.display = 'none'; // sin sub-modos
+    const sourceToggle = document.getElementById('colibri-source-toggle');
+    if (sourceToggle) sourceToggle.style.display = strategy === 'colibri' ? 'flex' : 'none';
     const mantisTypePanel = document.getElementById('mantis-types');
     if (mantisTypePanel) mantisTypePanel.style.display = strategy === 'mantis' ? 'flex' : 'none';
     // Colibrí: defaults 5x leverage, $20/trade, $100 total
@@ -1334,6 +1542,34 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+
+  // Colibrí source toggle (Backtest / Producción)
+  function syncSourceUI(source: 'backtest' | 'live' | 'sim') {
+    document.querySelectorAll<HTMLButtonElement>('.source-btn').forEach(b => {
+      const active = b.dataset.source === source;
+      b.classList.toggle('bg-indigo-900',  active && source === 'backtest');
+      b.classList.toggle('text-indigo-200', active && source === 'backtest');
+      b.classList.toggle('bg-emerald-900',  active && source === 'live');
+      b.classList.toggle('text-emerald-200', active && source === 'live');
+      b.classList.toggle('bg-violet-900',   active && source === 'sim');
+      b.classList.toggle('text-violet-200', active && source === 'sim');
+      b.classList.toggle('bg-gray-800',   !active);
+      b.classList.toggle('text-gray-500', !active);
+    });
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('.source-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const source = btn.dataset.source as 'backtest' | 'live' | 'sim';
+      if (source === currentColibriSource) return;
+      currentColibriSource = source;
+      sessionStorage.setItem('colibri-source', source);
+      syncSourceUI(source);
+      const symbol = (document.getElementById('symbol-select') as HTMLSelectElement).value;
+      loadData(symbol, 'colibri');
+    });
+  });
+  syncSourceUI(currentColibriSource);
 
   // Colibrí mode sub-buttons — vacío, sin sub-modos activos
   document.querySelectorAll<HTMLButtonElement>('.colibri-mode-btn').forEach(btn => {
@@ -1412,6 +1648,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   syncStrategyUI(currentStrategy);
   syncMantisTypeUI(currentMantisType);
+  syncSourceUI(currentColibriSource);
 
   updateButtons();
   if (currentStrategy === 'mantis') {
