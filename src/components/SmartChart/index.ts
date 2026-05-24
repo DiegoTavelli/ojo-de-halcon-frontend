@@ -985,11 +985,11 @@ async function loadData(symbol: string, strategy = currentStrategy, colibriMode 
       b.classList.toggle('text-gray-500', !match);
     });
 
-    // En modo sim: solo trades con entry_trigger de entrada real
+    // En modo sim con datos live: filtrar por entry_trigger. Con datos de backtest (sin ese campo): pasar todos.
     const simEntries = new Set(['15M', '5M_A', '5M_B']);
     const rawTrades: any[] = (rawData.trades ?? rawData) as any[];
     const filteredRaw = currentColibriSource === 'sim'
-      ? rawTrades.filter((t: any) => simEntries.has(t.entry_trigger))
+      ? rawTrades.filter((t: any) => t.entry_trigger == null || simEntries.has(t.entry_trigger))
       : rawTrades;
 
     // Normalizar: agregar campos opcionales si no existen (compatibilidad con export V1)
