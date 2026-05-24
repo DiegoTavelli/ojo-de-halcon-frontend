@@ -3,10 +3,10 @@
   "mode": "colibri-smcbb",
   "generatedAt": 1779643983414,
   "params": {
-    "tp": 0,
+    "tp": 1,
     "sl": 1,
     "leverage": 10,
-    "capital": 20,
+    "capital": 200,
     "maxCandles": 96,
     "threshold": 3
   },
