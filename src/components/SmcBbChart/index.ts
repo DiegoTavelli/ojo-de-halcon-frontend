@@ -350,9 +350,15 @@ async function loadData(symbol: string) {
   const status = document.getElementById('status-msg')!;
   status.textContent = 'Cargando...';
   try {
+    // Intentar formato Colibrí (15m) primero, fallback al genérico (1h)
+    const colibriCheck = await fetch(`/pilar2/colibri-smcbb-${symbol}-15m-candles.csv`, { method: 'HEAD' });
+    const prefix = colibriCheck.ok ? `colibri-smcbb-${symbol}-15m` : `smcbb-${symbol}-1h`;
+    const tradesFile = colibriCheck.ok
+      ? `/pilar2/colibri-smcbb-${symbol}-trades-sim.json`
+      : `/pilar2/smcbb-${symbol}-trades.json`;
     const [candleRes, tradesRes] = await Promise.all([
-      fetch(`/pilar2/smcbb-${symbol}-1h-candles.csv`),
-      fetch(`/pilar2/smcbb-${symbol}-trades.json`),
+      fetch(`/pilar2/${prefix}-candles.csv`),
+      fetch(tradesFile),
     ]);
     if (!candleRes.ok || !tradesRes.ok) {
       status.textContent = '⚠️ Datos no encontrados. Ejecutá el backtest con --export primero.';
@@ -375,10 +381,33 @@ async function loadData(symbol: string) {
 
 // ─── Init ─────────────────────────────────────────────────────────────────────
 
+const LS_SYMBOL_KEY = 'smcbb_symbol';
+let activeSymbol = localStorage.getItem(LS_SYMBOL_KEY) ?? 'SOLUSDT';
+console.log('[SmcBbChart] activeSymbol al init:', activeSymbol, '| localStorage raw:', localStorage.getItem(LS_SYMBOL_KEY));
+
+function updateSymbolButtons() {
+  document.querySelectorAll<HTMLButtonElement>('.symbol-btn').forEach(btn => {
+    const active = btn.dataset.symbol === activeSymbol;
+    btn.classList.toggle('bg-teal-600',   active);
+    btn.classList.toggle('text-white',     active);
+    btn.classList.toggle('border-teal-500', active);
+    btn.classList.toggle('bg-gray-800',   !active);
+    btn.classList.toggle('text-gray-400', !active);
+    btn.classList.toggle('border-gray-600', !active);
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   // Symbol
   document.querySelectorAll<HTMLButtonElement>('.symbol-btn').forEach(btn => {
-    btn.addEventListener('click', () => { if (btn.dataset.symbol) loadData(btn.dataset.symbol); });
+    btn.addEventListener('click', () => {
+      if (btn.dataset.symbol && btn.dataset.symbol !== activeSymbol) {
+        activeSymbol = btn.dataset.symbol;
+        localStorage.setItem(LS_SYMBOL_KEY, activeSymbol);
+        updateSymbolButtons();
+        loadData(activeSymbol);
+      }
+    });
   });
 
   // Nivel 1: dirección SHORT / LONG
@@ -413,5 +442,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   updateAllButtons();
-  loadData('SOLUSDT');
+  updateSymbolButtons();
+  loadData(activeSymbol);
 });
