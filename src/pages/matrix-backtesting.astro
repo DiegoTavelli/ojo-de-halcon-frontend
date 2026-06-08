@@ -1,0 +1,31 @@
+---
+import MatrixBacktestChart from '../components/MatrixBacktest/index.astro';
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>IC Matrix — Backtesting</title>
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #0a0a0f; color: #e2e8f0; font-family: system-ui, -apple-system, sans-serif; }
+    </style>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" />
+  </head>
+  <body>
+    <div class="p-4">
+      <!-- Header -->
+      <div class="flex items-center gap-3 mb-6">
+        <a href="/" class="text-[#4b5563] hover:text-white text-sm transition-colors">← Inicio</a>
+        <span class="text-[#1e1e2e]">/</span>
+        <span class="text-white text-sm font-semibold">IC Matrix Backtesting</span>
+        <span class="ml-auto text-xs font-mono text-indigo-400 border border-indigo-500/30 rounded-full px-2.5 py-0.5">Lupa v3 + boost+2</span>
+      </div>
+      <MatrixBacktestChart />
+    </div>
+  </body>
+</html>

@@ -3,16 +3,16 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout>
-  <div class="min-h-screen bg-background flex flex-col items-center justify-center px-6">
+  <div class="min-h-screen bg-[#0a0a0f] flex flex-col items-center justify-center px-6">
 
     <!-- Header -->
     <div class="text-center mb-16">
       <div class="inline-flex items-center gap-3 mb-4">
         <div class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></div>
-        <span class="text-xs font-mono text-muted-foreground tracking-widest uppercase">Sistema activo</span>
+        <span class="text-xs font-mono text-[#6b7280] tracking-widest uppercase">Sistema activo</span>
       </div>
-      <h1 class="text-4xl font-bold text-foreground tracking-tight">IC Matrix</h1>
-      <p class="mt-3 text-muted-foreground text-lg">Panel de control del sistema de trading</p>
+      <h1 class="text-4xl font-bold text-white tracking-tight">IC Matrix</h1>
+      <p class="mt-3 text-[#6b7280] text-lg">Panel de control del sistema de trading</p>
     </div>
 
     <!-- Cards -->
@@ -21,7 +21,7 @@ import Layout from '../layouts/Layout.astro';
       <!-- Card 1: Live Operations -->
       <a
         href="/matrix"
-        class="group relative flex flex-col bg-card border border-border rounded-2xl p-8 transition-all duration-300 hover:border-green-500/60 hover:shadow-xl hover:shadow-green-500/10 cursor-pointer"
+        class="group relative flex flex-col bg-[#111118] border border-[#1e1e2e] rounded-2xl p-8 transition-all duration-300 hover:border-green-500/60 hover:shadow-xl hover:shadow-green-500/10 cursor-pointer"
       >
         <div class="flex items-start justify-between mb-6">
           <div class="p-3 rounded-xl bg-green-500/10 border border-green-500/20">
@@ -46,23 +46,30 @@ import Layout from '../layouts/Layout.astro';
         </div>
       </a>
 
-      <!-- Card 2: Backtesting (deshabilitado) -->
-      <div class="relative flex flex-col bg-card border border-border/50 rounded-2xl p-8 opacity-50 cursor-not-allowed select-none">
-        <div class="absolute inset-0 rounded-2xl bg-background/20"></div>
-        <div class="relative flex items-start justify-between mb-6">
-          <div class="p-3 rounded-xl bg-primary/10 border border-primary/20">
-            <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+      <!-- Card 2: Backtesting -->
+      <a
+        href="/matrix-backtesting"
+        class="group relative flex flex-col bg-[#111118] border border-[#1e1e2e] rounded-2xl p-8 transition-all duration-300 hover:border-indigo-500/60 hover:shadow-xl hover:shadow-indigo-500/10 cursor-pointer"
+      >
+        <div class="flex items-start justify-between mb-6">
+          <div class="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/20">
+            <svg class="w-6 h-6 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" />
             </svg>
           </div>
-          <span class="text-xs text-muted-foreground font-mono border border-border rounded-full px-2.5 py-0.5">Próximamente</span>
+          <span class="text-xs text-indigo-400 font-mono border border-indigo-500/30 rounded-full px-2.5 py-0.5">OOS</span>
         </div>
-        <h2 class="relative text-xl font-bold text-card-foreground mb-2">IC Matrix Backtesting</h2>
-        <p class="relative text-sm text-muted-foreground leading-relaxed flex-1">
-          Visualización interactiva de los resultados del framework de backtesting. Métricas OOS, breakdown de Lupa y análisis por símbolo.
+        <h2 class="text-xl font-bold text-white mb-2">IC Matrix Backtesting</h2>
+        <p class="text-sm text-[#6b7280] leading-relaxed flex-1">
+          Visualización interactiva trade por trade. Señal → Lupa → Failure Swing → resultado. Chart con marcadores y consola de pasos.
         </p>
-        <div class="relative mt-6 text-sm text-muted-foreground">En desarrollo</div>
-      </div>
+        <div class="mt-6 flex items-center gap-2 text-sm font-semibold text-indigo-400 group-hover:gap-3 transition-all">
+          <span>Abrir</span>
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </div>
+      </a>
 
     </div>
 
