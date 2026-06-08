@@ -4,6 +4,7 @@ import { MOCK_SYMBOLS, MOCK_CAPITAL, MOTOR_BASE_URL } from './mockData';
 import Sidebar from './Sidebar';
 import SymbolCard from './SymbolCard';
 import SlideCard from './SlideCard';
+import HistoryPanel from './HistoryPanel';
 
 // ─── Map motor API response → SymbolState ────────────────────────────────────
 
@@ -199,87 +200,99 @@ export default function MatrixApp() {
       {/* Main */}
       <main style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
 
-        {/* Topbar */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px 24px', borderBottom: '1px solid rgba(30,41,59,0.7)' }}>
-          <div>
-            <div style={{ fontSize: 13, fontWeight: 600, color: '#e2e8f0' }}>Live Operations</div>
-            <div style={{ fontSize: 11, color: '#334155', fontFamily: 'monospace', marginTop: 2 }}>
-              {symbols.length} símbolos · {activeCount} activos
-            </div>
+        {/* History panel — full area */}
+        {nav === 'history' && (
+          <div style={{ flex: 1, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+            <HistoryPanel />
           </div>
+        )}
 
-          {/* Filtros */}
-          <div style={{ display: 'flex', gap: 2, background: '#0f1117', border: '1px solid #1e293b', borderRadius: 8, padding: 4 }}>
-            {(['all', 'active', 'waiting'] as Filter[]).map(f => (
+        {/* Live Operations */}
+        {nav !== 'history' && (
+          <>
+            {/* Topbar */}
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px 24px', borderBottom: '1px solid rgba(30,41,59,0.7)' }}>
+              <div>
+                <div style={{ fontSize: 13, fontWeight: 600, color: '#e2e8f0' }}>Live Operations</div>
+                <div style={{ fontSize: 11, color: '#334155', fontFamily: 'monospace', marginTop: 2 }}>
+                  {symbols.length} símbolos · {activeCount} activos
+                </div>
+              </div>
+
+              {/* Filtros */}
+              <div style={{ display: 'flex', gap: 2, background: '#0f1117', border: '1px solid #1e293b', borderRadius: 8, padding: 4 }}>
+                {(['all', 'active', 'waiting'] as Filter[]).map(f => (
+                  <button
+                    key={f}
+                    onClick={() => setFilter(f)}
+                    style={{
+                      padding: '4px 12px',
+                      borderRadius: 6,
+                      border: 'none',
+                      cursor: 'pointer',
+                      fontSize: 11,
+                      fontFamily: 'monospace',
+                      background: filter === f ? '#1e293b' : 'transparent',
+                      color: filter === f ? '#e2e8f0' : '#475569',
+                      transition: 'all 0.15s',
+                    }}
+                  >
+                    {f === 'all' ? 'Todos' : f === 'active' ? `Activos (${activeCount})` : 'Esperando'}
+                  </button>
+                ))}
+              </div>
+
+              {/* Demo toggle */}
               <button
-                key={f}
-                onClick={() => setFilter(f)}
+                onClick={() => {
+                  const next = !useMock;
+                  setUseMock(next);
+                  localStorage.setItem('matrix_mode', next ? 'DEMO' : 'LIVE');
+                  if (next) showMock(); else void fetchLive();
+                }}
                 style={{
-                  padding: '4px 12px',
-                  borderRadius: 6,
-                  border: 'none',
-                  cursor: 'pointer',
-                  fontSize: 11,
-                  fontFamily: 'monospace',
-                  background: filter === f ? '#1e293b' : 'transparent',
-                  color: filter === f ? '#e2e8f0' : '#475569',
-                  transition: 'all 0.15s',
+                  display: 'flex', alignItems: 'center', gap: 6,
+                  padding: '4px 10px', borderRadius: 8, cursor: 'pointer', border: 'none',
+                  background: useMock ? 'rgba(251,191,36,0.08)' : 'rgba(30,41,59,0.5)',
+                  color: useMock ? '#fbbf24' : '#475569',
+                  fontFamily: 'monospace', fontSize: 10,
+                  outline: useMock ? '1px solid rgba(251,191,36,0.25)' : '1px solid #1e293b',
                 }}
               >
-                {f === 'all' ? 'Todos' : f === 'active' ? `Activos (${activeCount})` : 'Esperando'}
+                {useMock ? '⬡ DEMO' : '⬡ LIVE'}
               </button>
-            ))}
-          </div>
-
-          {/* Demo toggle */}
-          <button
-            onClick={() => {
-              const next = !useMock;
-              setUseMock(next);
-              localStorage.setItem('matrix_mode', next ? 'DEMO' : 'LIVE');
-              if (next) showMock(); else void fetchLive();
-            }}
-            style={{
-              display: 'flex', alignItems: 'center', gap: 6,
-              padding: '4px 10px', borderRadius: 8, cursor: 'pointer', border: 'none',
-              background: useMock ? 'rgba(251,191,36,0.08)' : 'rgba(30,41,59,0.5)',
-              color: useMock ? '#fbbf24' : '#475569',
-              fontFamily: 'monospace', fontSize: 10,
-              outline: useMock ? '1px solid rgba(251,191,36,0.25)' : '1px solid #1e293b',
-            }}
-          >
-            {useMock ? '⬡ DEMO' : '⬡ LIVE'}
-          </button>
-        </div>
-
-        {/* Symbol grid */}
-        <div style={{ flex: 1, overflowY: 'auto', padding: '20px 24px' }}>
-          {filtered.length === 0 ? (
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 120, color: '#334155', fontSize: 13, fontFamily: 'monospace' }}>
-              Sin símbolos en este filtro
             </div>
-          ) : (
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))',
-              gap: 12,
-            }}>
-              {filtered.map(s =>
-                s.slides && s.slides.length > 0
-                  ? <SlideCard key={s.symbol} state={s} />
-                  : <SymbolCard key={s.symbol} state={s} />
+
+            {/* Symbol grid */}
+            <div style={{ flex: 1, overflowY: 'auto', padding: '20px 24px' }}>
+              {filtered.length === 0 ? (
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 120, color: '#334155', fontSize: 13, fontFamily: 'monospace' }}>
+                  Sin símbolos en este filtro
+                </div>
+              ) : (
+                <div style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))',
+                  gap: 12,
+                }}>
+                  {filtered.map(s =>
+                    s.slides && s.slides.length > 0
+                      ? <SlideCard key={s.symbol} state={s} />
+                      : <SymbolCard key={s.symbol} state={s} />
+                  )}
+                </div>
               )}
             </div>
-          )}
-        </div>
 
-        {/* Status bar */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 24px', borderTop: '1px solid rgba(30,41,59,0.5)' }}>
-          <div style={{ fontSize: 10, color: '#1e293b', fontFamily: 'monospace' }}>
-            Polling 5s · {artTime} ART
-          </div>
-          <div style={{ fontSize: 10, color: '#1e293b', fontFamily: 'monospace' }}>{MOTOR_BASE_URL}</div>
-        </div>
+            {/* Status bar */}
+            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 24px', borderTop: '1px solid rgba(30,41,59,0.5)' }}>
+              <div suppressHydrationWarning style={{ fontSize: 10, color: '#1e293b', fontFamily: 'monospace' }}>
+                Polling 5s · {artTime} ART
+              </div>
+              <div style={{ fontSize: 10, color: '#1e293b', fontFamily: 'monospace' }}>{MOTOR_BASE_URL}</div>
+            </div>
+          </>
+        )}
       </main>
     </div>
   );

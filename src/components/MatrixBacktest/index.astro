@@ -1,0 +1,146 @@
+---
+---
+
+<div class="w-full">
+
+  <!-- Header: simbolos -->
+  <div class="flex items-center gap-2 mb-3 flex-wrap">
+    <select id="symbol-select"
+      class="px-3 py-2 rounded-lg font-semibold text-sm bg-gray-800 border border-gray-600 text-indigo-300 cursor-pointer focus:outline-none focus:border-indigo-500">
+      <option value="SOLUSDT">SOL / USDT</option>
+      <option value="ETHUSDT">ETH / USDT</option>
+      <option value="BTCUSDT">BTC / USDT</option>
+      <option value="XRPUSDT">XRP / USDT</option>
+      <option value="ADAUSDT">ADA / USDT</option>
+      <option value="AVAXUSDT">AVAX / USDT</option>
+      <option value="LINKUSDT">LINK / USDT</option>
+      <option value="NEARUSDT">NEAR / USDT</option>
+      <option value="DOTUSDT">DOT / USDT</option>
+      <option value="INJUSDT">INJ / USDT</option>
+      <option value="ARBUSDT">ARB / USDT</option>
+      <option value="BNBUSDT">BNB / USDT</option>
+      <option value="OPUSDT">OP / USDT</option>
+      <option value="APTUSDT">APT / USDT</option>
+      <option value="LDOUSDT">LDO / USDT</option>
+    </select>
+    <span class="text-xs text-gray-600">IC Matrix · Lupa v3 + boost+2 · Failure Swing 15m</span>
+    <div id="load-status" class="ml-auto flex items-center gap-2 text-xs text-gray-500">
+      <span class="w-2 h-2 rounded-full bg-gray-600" id="status-dot"></span>
+      <span id="status-label">Seleccioná un símbolo</span>
+    </div>
+  </div>
+
+  <!-- Layer buttons -->
+  <div class="flex flex-wrap gap-2 mb-3">
+    <button data-layer="entries-short"
+      class="layer-btn px-3 py-1 rounded text-xs font-semibold border transition-all
+             bg-cyan-700 border-cyan-400 text-cyan-100">
+      ● Entrada SHORT
+    </button>
+    <button data-layer="entries-long"
+      class="layer-btn px-3 py-1 rounded text-xs font-semibold border transition-all
+             bg-emerald-700 border-emerald-400 text-emerald-100">
+      ● Entrada LONG
+    </button>
+    <button data-layer="tp"
+      class="layer-btn px-3 py-1 rounded text-xs font-semibold border transition-all
+             bg-emerald-900 border-emerald-500 text-emerald-200">
+      ● Take Profit
+    </button>
+    <button data-layer="sl"
+      class="layer-btn px-3 py-1 rounded text-xs font-semibold border transition-all
+             bg-red-900 border-red-600 text-red-300">
+      ● Stop Loss
+    </button>
+    <div class="w-px h-6 bg-gray-700 self-center mx-1"></div>
+    <button data-filter="ALL"  class="filter-btn px-3 py-1 rounded text-xs font-semibold border border-gray-600 bg-gray-700 text-gray-200 transition-all" data-active="1">Todos</button>
+    <button data-filter="IS"   class="filter-btn px-3 py-1 rounded text-xs font-semibold border border-gray-700 bg-gray-800 text-gray-500 transition-all">IS</button>
+    <button data-filter="OOS"  class="filter-btn px-3 py-1 rounded text-xs font-semibold border border-gray-700 bg-gray-800 text-gray-500 transition-all">OOS</button>
+    <button data-filter="SHORT" class="filter-btn px-3 py-1 rounded text-xs font-semibold border border-gray-700 bg-gray-800 text-gray-500 transition-all">↓ SHORT</button>
+    <button data-filter="LONG"  class="filter-btn px-3 py-1 rounded text-xs font-semibold border border-gray-700 bg-gray-800 text-gray-500 transition-all">↑ LONG</button>
+  </div>
+
+  <!-- Chart full width -->
+  <div id="chart-container" class="w-full rounded-lg overflow-hidden shadow-2xl bg-[#1a1e26] mb-2" style="height: 62vh">
+    <div id="chart-placeholder" class="flex items-center justify-center h-full text-gray-500 text-sm">
+      Seleccioná un símbolo para cargar el chart
+    </div>
+  </div>
+
+  <!-- Stats bar -->
+  <div id="stats-bar" class="hidden flex-wrap gap-5 mb-3 text-xs text-gray-400 bg-gray-800 rounded-lg px-4 py-2.5 font-mono"></div>
+
+  <!-- Navigator -->
+  <div id="trade-nav" class="bg-gray-800 rounded-lg px-3 py-2 items-center justify-between mb-3" style="display:none">
+    <button id="nav-prev" class="px-3 py-1 rounded bg-gray-700 hover:bg-gray-600 text-gray-300 text-sm font-mono transition-all">‹</button>
+    <div class="text-center flex-1 px-2">
+      <div id="nav-label" class="text-xs font-mono text-gray-300"></div>
+      <div id="nav-date"  class="text-xs text-gray-500 mt-0.5"></div>
+    </div>
+    <button id="nav-next" class="px-3 py-1 rounded bg-gray-700 hover:bg-gray-600 text-gray-300 text-sm font-mono transition-all">›</button>
+  </div>
+
+  <!-- 3 paneles en fila -->
+  <div class="grid grid-cols-3 gap-3 mb-4">
+
+    <!-- Panel 1: IC Signal -->
+    <div class="bg-[#0d1117] rounded-lg border border-gray-700 flex flex-col" style="min-height: 22vh">
+      <div class="flex items-center gap-2 px-3 py-1.5 border-b border-gray-700">
+        <span class="w-2 h-2 rounded-full bg-yellow-400"></span>
+        <span class="text-xs text-gray-400 font-mono font-semibold">IC MATRIX → SEÑAL</span>
+      </div>
+      <div id="console-signal"
+        class="flex-1 overflow-y-auto px-3 py-2 font-mono text-xs text-yellow-200 whitespace-pre leading-relaxed">
+        <span class="text-gray-600">— sin trade seleccionado —</span>
+      </div>
+    </div>
+
+    <!-- Panel 2: Lupa -->
+    <div class="bg-[#0d1117] rounded-lg border border-gray-700 flex flex-col" style="min-height: 22vh">
+      <div class="flex items-center gap-2 px-3 py-1.5 border-b border-gray-700">
+        <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
+        <span class="text-xs text-gray-400 font-mono font-semibold">SEÑAL → LUPA</span>
+      </div>
+      <div id="console-lupa"
+        class="flex-1 overflow-y-auto px-3 py-2 font-mono text-xs text-indigo-200 whitespace-pre leading-relaxed">
+        <span class="text-gray-600">— sin trade seleccionado —</span>
+      </div>
+    </div>
+
+    <!-- Panel 3: Resultado -->
+    <div class="bg-[#0d1117] rounded-lg border border-gray-700 flex flex-col" style="min-height: 22vh">
+      <div class="flex items-center gap-2 px-3 py-1.5 border-b border-gray-700">
+        <span class="w-2 h-2 rounded-full bg-emerald-400" id="result-dot"></span>
+        <span class="text-xs text-gray-400 font-mono font-semibold">LUPA → RESULTADO</span>
+      </div>
+      <div id="console-result"
+        class="flex-1 overflow-y-auto px-3 py-2 font-mono text-xs text-emerald-200 whitespace-pre leading-relaxed">
+        <span class="text-gray-600">— sin trade seleccionado —</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Tabla -->
+  <div id="operations-container" class="w-full"></div>
+
+</div>
+
+<style>
+  [data-layer][data-active="0"] {
+    background-color: rgb(31 41 55) !important;
+    border-color:     rgb(75 85 99) !important;
+    color:            rgb(107 114 128) !important;
+  }
+  [data-filter][data-active="1"] {
+    border-color: rgb(99 102 241) !important;
+    background-color: rgb(30 27 75) !important;
+    color: rgb(165 180 252) !important;
+  }
+  #console-signal, #console-lupa, #console-result {
+    scrollbar-width: thin;
+    scrollbar-color: #374151 transparent;
+  }
+</style>
+
+<script src="./index.ts"></script>

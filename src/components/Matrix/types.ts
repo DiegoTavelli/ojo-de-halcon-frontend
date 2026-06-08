@@ -96,4 +96,4 @@ export interface CapitalState {
   updatedAt: number;
 }
 
-export type NavSection = 'capital' | 'operations';
+export type NavSection = 'capital' | 'operations' | 'history';

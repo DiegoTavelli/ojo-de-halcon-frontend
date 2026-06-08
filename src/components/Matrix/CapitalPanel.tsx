@@ -86,7 +86,7 @@ export default function CapitalPanel({ capital }: Props) {
         </div>
       </div>
 
-      <div style={{ fontSize: 10, color: '#1e293b', fontFamily: 'monospace', textAlign: 'center', marginTop: 4 }}>
+      <div suppressHydrationWarning style={{ fontSize: 10, color: '#1e293b', fontFamily: 'monospace', textAlign: 'center', marginTop: 4 }}>
         actualizado {ago(capital.updatedAt)}
       </div>
     </div>

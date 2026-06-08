@@ -54,6 +54,16 @@ export default function Sidebar({ active, onNav, capital, motorOnline }: Props) 
             </svg>
           }
         />
+        <NavBtn
+          label="History"
+          active={active === 'history'}
+          onClick={() => onNav('history')}
+          icon={
+            <svg style={{ width: 16, height: 16 }} fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+            </svg>
+          }
+        />
       </nav>
 
       {/* Capital panel */}
