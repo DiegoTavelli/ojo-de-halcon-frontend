@@ -68,55 +68,90 @@ function Divider({ label }: { label: string }) {
 
 // ─── Slide renders ────────────────────────────────────────────────────────────
 
+function Ic4hBar({ value }: { value: number }) {
+  const isNeg = value < 0;
+  const pct = Math.min(Math.abs(value), 1) * 100;
+  const color = isNeg ? '#f87171' : '#38bdf8';
+  return (
+    <div style={{ height: 4, background: '#1e293b', borderRadius: 99, overflow: 'hidden' }}>
+      <div style={{ height: '100%', width: `${pct}%`, background: color, borderRadius: 99, transition: 'width 0.4s' }} />
+    </div>
+  );
+}
+
 function SlideSignal({ slide, direction }: { slide: SlideIcSignal; direction?: string }) {
   const s1Color = slide.s1 === 'BEAR' ? '#f87171' : slide.s1 === 'BULL' ? '#4ade80' : '#94a3b8';
+  const s2Color = '#94a3b8';
 
   return (
     <div>
-      {/* S1 + N */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
+      {/* S1 + S2 + N */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 10, flexWrap: 'wrap' }}>
         <span style={{
           fontSize: 11, fontWeight: 700, fontFamily: 'monospace', padding: '2px 8px', borderRadius: 4,
           color: s1Color, background: `${s1Color}14`, border: `1px solid ${s1Color}30`,
         }}>
           S1 {slide.s1}
         </span>
-        <span style={{ fontSize: 10, color: '#475569', fontFamily: 'monospace' }}>n={slide.n}</span>
-        {slide.freshGateBlocked && (
-          <span style={{ fontSize: 9, color: '#60a5fa' }}>🚪 FG</span>
+        {slide.s2 && (
+          <span style={{
+            fontSize: 10, fontFamily: 'monospace', padding: '2px 6px', borderRadius: 4,
+            color: s2Color, background: 'rgba(148,163,184,0.08)', border: '1px solid rgba(148,163,184,0.2)',
+          }}>
+            {slide.s2}
+          </span>
         )}
+        <span style={{ fontSize: 9, color: '#334155', fontFamily: 'monospace', marginLeft: 'auto' }}>n={slide.n}</span>
+        {slide.freshGateBlocked && <span style={{ fontSize: 9, color: '#60a5fa' }}>🚪 FG</span>}
       </div>
+
+      {/* Mechanism badge (antes de Lupa) */}
+      {slide.mechanism && !slide.lupa && (
+        <div style={{ marginBottom: 10 }}>
+          <span style={{ fontSize: 9, fontFamily: 'monospace', color: '#fbbf24', padding: '1px 6px', borderRadius: 3, background: 'rgba(251,191,36,0.08)', border: '1px solid rgba(251,191,36,0.2)' }}>
+            ⚡ {slide.mechanism}
+          </span>
+        </div>
+      )}
 
       {/* Two IC bars */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 14 }}>
         <div>
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-            <Label>ic4h</Label>
-            <span style={{ fontSize: 10, fontFamily: 'monospace', color: '#94a3b8' }}>{slide.ic4h.toFixed(2)}</span>
+            <Label>ic4h {slide.ic4h < 0 ? '(negativo)' : ''}</Label>
+            <span style={{ fontSize: 10, fontFamily: 'monospace', color: slide.ic4h < 0 ? '#f87171' : '#94a3b8' }}>
+              {slide.ic4h.toFixed(2)}
+            </span>
           </div>
-          <Bar value={slide.ic4h} max={1} color="#38bdf8" />
+          <Ic4hBar value={slide.ic4h} />
         </div>
         <div>
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
             <Label>icir</Label>
-            <span style={{ fontSize: 10, fontFamily: 'monospace', color: '#94a3b8' }}>{slide.icir.toFixed(2)}</span>
+            <span style={{ fontSize: 10, fontFamily: 'monospace', color: slide.icir >= 2 ? '#4ade80' : '#94a3b8' }}>{slide.icir.toFixed(2)}</span>
           </div>
-          <Bar value={slide.icir} max={2} color="#818cf8" />
+          <Bar value={slide.icir} max={4} color="#818cf8" />
         </div>
       </div>
 
       {/* RSI 1h */}
       {slide.rsi1h != null && (
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
           <Label>RSI 1h</Label>
-          <span style={{ fontSize: 13, fontFamily: 'monospace', color: direction === 'SHORT' ? '#fb923c' : '#4ade80', fontWeight: 600 }}>
+          <span style={{ fontSize: 14, fontFamily: 'monospace', fontWeight: 700, color: direction === 'SHORT' ? '#fb923c' : '#4ade80' }}>
             {slide.rsi1h.toFixed(1)}
           </span>
           {direction === 'SHORT' && slide.rsi1h >= 60 && (
-            <span style={{ fontSize: 9, color: '#fb923c' }}>zona SHORT</span>
+            <span style={{ fontSize: 9, color: '#fb923c', fontFamily: 'monospace' }}>zona SHORT ✓</span>
+          )}
+          {direction === 'SHORT' && slide.rsi1h < 60 && (
+            <span style={{ fontSize: 9, color: '#475569', fontFamily: 'monospace' }}>faltan {(60 - slide.rsi1h).toFixed(1)}pp</span>
           )}
           {direction === 'LONG' && slide.rsi1h <= 40 && (
-            <span style={{ fontSize: 9, color: '#4ade80' }}>zona LONG</span>
+            <span style={{ fontSize: 9, color: '#4ade80', fontFamily: 'monospace' }}>zona LONG ✓</span>
+          )}
+          {direction === 'LONG' && slide.rsi1h > 40 && (
+            <span style={{ fontSize: 9, color: '#475569', fontFamily: 'monospace' }}>faltan {(slide.rsi1h - 40).toFixed(1)}pp</span>
           )}
         </div>
       )}
@@ -152,7 +187,45 @@ function SlideSignal({ slide, direction }: { slide: SlideIcSignal; direction?: s
   );
 }
 
-function SlideSwing({ slide }: { slide: SlideFailureSwing }) {
+function RsiProgress({ slide, direction }: { slide: SlideFailureSwing; direction?: string }) {
+  const rsi = slide.currentRsi!;
+  const prev = slide.prevRsi;
+  const isShort = direction !== 'LONG';
+  const threshold = isShort ? 60 : 40;
+  const delta = prev != null ? rsi - prev : null;
+  const rising = delta != null ? delta > 0 : null;
+  const pct = isShort
+    ? Math.min(rsi / threshold, 1) * 100
+    : Math.min((100 - rsi) / (100 - threshold), 1) * 100;
+  const inZone = isShort ? rsi >= threshold : rsi <= threshold;
+  const dist = isShort ? threshold - rsi : rsi - threshold;
+
+  return (
+    <div style={{ marginBottom: 12 }}>
+      <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginBottom: 6 }}>
+        <span style={{ fontSize: 22, fontFamily: 'monospace', fontWeight: 700, color: '#e2e8f0' }}>
+          {rsi.toFixed(1)}
+        </span>
+        {delta != null && Math.abs(delta) > 0.01 && (
+          <span style={{ fontSize: 11, fontFamily: 'monospace', color: rising ? '#4ade80' : '#f87171' }}>
+            {rising ? '▲' : '▼'} {Math.abs(delta).toFixed(1)}pp
+          </span>
+        )}
+      </div>
+      <div style={{ height: 4, background: '#1e293b', borderRadius: 99, overflow: 'hidden', marginBottom: 4 }}>
+        <div style={{ height: '100%', width: `${pct}%`, background: inZone ? '#4ade80' : '#fbbf24', borderRadius: 99, transition: 'width 0.4s' }} />
+      </div>
+      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+        <span style={{ fontSize: 9, color: '#334155', fontFamily: 'monospace' }}>RSI 15m</span>
+        <span style={{ fontSize: 9, color: inZone ? '#4ade80' : '#475569', fontFamily: 'monospace' }}>
+          {inZone ? `zona ${direction ?? 'SHORT'} ✓` : `faltan ${dist.toFixed(1)}pp → ${threshold}`}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function SlideSwing({ slide, direction }: { slide: SlideFailureSwing; direction?: string }) {
   const swingPhaseColor: Record<string, string> = {
     WAITING_M1: '#fbbf24',
     WAITING_M1_CONFIRMATION: '#fde047',
@@ -161,10 +234,11 @@ function SlideSwing({ slide }: { slide: SlideFailureSwing }) {
     WAITING_BREAK: '#22d3ee',
   };
   const phaseColor = swingPhaseColor[slide.swingPhase] ?? '#94a3b8';
+  const hasM1 = slide.m1Rsi != null && slide.m1Rsi > 0;
 
   return (
     <div>
-      {/* Phase + RSI row */}
+      {/* Phase badge */}
       <div style={{ marginBottom: 14 }}>
         <span style={{
           fontSize: 10, fontFamily: 'monospace', fontWeight: 700,
@@ -175,20 +249,29 @@ function SlideSwing({ slide }: { slide: SlideFailureSwing }) {
         </span>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-        {slide.m1Rsi != null && (
-          <div>
-            <Label>RSI M1</Label>
-            <Val color="#fb923c">{slide.m1Rsi.toFixed(1)}</Val>
-          </div>
-        )}
-        {slide.rsi15m != null && (
-          <div>
-            <Label>RSI 15m</Label>
-            <Val>{slide.rsi15m.toFixed(1)}</Val>
-          </div>
-        )}
-      </div>
+      {hasM1 || slide.rsi15m != null ? (
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+          {hasM1 && (
+            <div>
+              <Label>RSI M1</Label>
+              <Val color="#fb923c">{slide.m1Rsi!.toFixed(1)}</Val>
+            </div>
+          )}
+          {slide.rsi15m != null && (
+            <div>
+              <Label>RSI 15m</Label>
+              <Val>{slide.rsi15m.toFixed(1)}</Val>
+            </div>
+          )}
+        </div>
+      ) : slide.currentRsi != null ? (
+        <RsiProgress slide={slide} direction={direction} />
+      ) : (
+        <div style={{ fontSize: 10, color: '#475569', fontFamily: 'monospace', marginBottom: 10 }}>
+          Esperando M1…
+        </div>
+      )}
+
 
       {/* Entry mechanism section */}
       {slide.entry && (
@@ -378,7 +461,7 @@ export default function SlideCard({ state }: Props) {
           <SlideSignal slide={currentSlide} direction={state.direction} />
         )}
         {currentSlide?.type === 'FAILURE_SWING' && (
-          <SlideSwing slide={currentSlide} />
+          <SlideSwing slide={currentSlide} direction={state.direction} />
         )}
         {currentSlide?.type === 'VETO' && (
           <SlideVetoContent slide={currentSlide} />

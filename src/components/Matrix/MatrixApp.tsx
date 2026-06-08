@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import type { SymbolState, CapitalState, NavSection, CardSlide } from './types';
 import { MOCK_SYMBOLS, MOCK_CAPITAL, MOTOR_BASE_URL } from './mockData';
 import Sidebar from './Sidebar';
@@ -8,8 +8,8 @@ import SlideCard from './SlideCard';
 // ─── Map motor API response → SymbolState ────────────────────────────────────
 
 function buildSlides(sym: {
-  signal?: { s1: string; ic4h: number; icir: number; n: number; rsi1h?: number };
-  swing?: { phase: string; m1Rsi: number; lupaScore: number; lupaCapitalRatio?: number; mechanism?: string };
+  signal?: { key?: string; s1: string; ic4h: number; icir: number; n: number; rsi1h?: number };
+  swing?: { phase: string; m1Rsi: number; lupaScore: number; lupaCapitalRatio?: number; mechanism?: string; currentRsi?: number; prevRsi?: number };
   trigger?: { scoreA: number; scoreB: number; total: number; rsi1m: number; obAvg: number; ttlLeft: number };
   invalidation?: { reason: string; detail?: string; invalidatedAt: number };
 }): CardSlide[] {
@@ -17,9 +17,15 @@ function buildSlides(sym: {
 
   if (sym.signal) {
     const lupaReady = sym.swing && sym.swing.lupaScore > 0;
+    // Parsear S2 del key: "BEAR+GRIS_CLEAN+NEUTRAL" → s2 = "GRIS_CLEAN"
+    const keyParts = (sym.signal.key ?? '').split('+');
+    const s2 = keyParts.length > 1 ? keyParts[1] : undefined;
     slides.push({
       type: 'IC_SIGNAL',
       s1: sym.signal.s1,
+      s2,
+      signalKey: sym.signal.key,
+      mechanism: sym.swing?.mechanism,
       ic4h: sym.signal.ic4h,
       icir: sym.signal.icir,
       n: sym.signal.n,
@@ -51,6 +57,8 @@ function buildSlides(sym: {
       type: 'FAILURE_SWING',
       swingPhase: sym.swing.phase,
       m1Rsi: sym.swing.m1Rsi,
+      currentRsi: sym.swing.currentRsi,
+      prevRsi: sym.swing.prevRsi,
       entry,
     });
   }
@@ -66,19 +74,45 @@ function buildSlides(sym: {
   return slides;
 }
 
+type ApiPosition = {
+  entry_price: number;
+  sl_price: number;
+  tp_price: number;
+  capital_usd: number;
+  pnl_usd: number | null;
+  pnl_updated_at: string | null;
+};
+
 function mapApiSymbol(raw: Record<string, unknown>): SymbolState {
   const slides = buildSlides(raw as Parameters<typeof buildSlides>[0]);
-  const phase = (raw.phase as string) === 'WAITING_S1' || slides.length === 0
-    ? (raw.phase as SymbolState['phase'])
-    : slides[slides.length - 1]?.type === 'VETO'
-      ? 'CANCELLED'
-      : (raw.phase as SymbolState['phase']);
+  const rawPhase = raw.phase as string;
+  const phase: SymbolState['phase'] =
+    rawPhase === 'POSITION_OPEN'
+      ? 'POSITION_OPEN'
+      : rawPhase === 'WAITING_S1' || slides.length === 0
+        ? (rawPhase as SymbolState['phase'])
+        : slides[slides.length - 1]?.type === 'VETO'
+          ? 'CANCELLED'
+          : (rawPhase as SymbolState['phase']);
+
+  const rawPos = raw.position as ApiPosition | undefined | null;
+  const position = rawPos
+    ? {
+        entryPrice: rawPos.entry_price,
+        slPrice: rawPos.sl_price,
+        tpPrice: rawPos.tp_price,
+        capitalUsd: rawPos.capital_usd,
+        pnlUsd: rawPos.pnl_usd ?? undefined,
+      }
+    : undefined;
+
   return {
     symbol: raw.symbol as string,
     phase,
     direction: raw.direction as 'SHORT' | 'LONG' | undefined,
     updatedAt: raw.updatedAt as number,
     slides: slides.length > 0 ? slides : undefined,
+    position,
     lupaMax: 8,
   };
 }
@@ -110,17 +144,12 @@ export default function MatrixApp() {
   const [nav, setNav]           = useState<NavSection>('operations');
   const [filter, setFilter]     = useState<Filter>('all');
   const [motorOnline, setMotor] = useState(false);
-  const [useMock, setUseMock]   = useState(true);
+  const [useMock, setUseMock]   = useState(() => typeof window !== 'undefined' && localStorage.getItem('matrix_mode') === 'DEMO');
   const [tick, setTick]         = useState(0);
+  const useMockRef              = useRef(useMock);
+  useMockRef.current = useMock;
 
-  const fetchData = useCallback(async (forceMock = false) => {
-    if (forceMock) {
-      setMotor(false);
-      setUseMock(true);
-      setSymbols(sortSymbols(MOCK_SYMBOLS));
-      setCapital(MOCK_CAPITAL);
-      return;
-    }
+  const fetchLive = useCallback(async () => {
     try {
       const res = await fetch(`${MOTOR_BASE_URL}/ic-matrix/status`, { signal: AbortSignal.timeout(3000) });
       if (res.ok) {
@@ -129,22 +158,26 @@ export default function MatrixApp() {
         setSymbols(sortSymbols(mapped.length > 0 ? mapped : MOCK_SYMBOLS));
         setCapital(data.capital ?? MOCK_CAPITAL);
         setMotor(true);
-        setUseMock(false);
         return;
       }
     } catch { /* motor offline */ }
     setMotor(false);
-    setUseMock(true);
+    setSymbols(sortSymbols(MOCK_SYMBOLS));
+    setCapital(MOCK_CAPITAL);
+  }, []);
+
+  const showMock = useCallback(() => {
+    setMotor(false);
     setSymbols(sortSymbols(MOCK_SYMBOLS));
     setCapital(MOCK_CAPITAL);
   }, []);
 
   useEffect(() => {
-    if (!useMock) fetchData();
-    const poll = setInterval(() => { if (!useMock) fetchData(); }, 5000);
+    if (useMockRef.current) showMock(); else void fetchLive();
+    const poll  = setInterval(() => { if (!useMockRef.current) void fetchLive(); }, 5000);
     const clock = setInterval(() => setTick(t => t + 1), 1000);
     return () => { clearInterval(poll); clearInterval(clock); };
-  }, [fetchData, useMock]);
+  }, [fetchLive, showMock]);
 
   const activeCount = symbols.filter(s =>
     ['POSITION_OPEN','TRIGGER_ACTIVE','WAITING_M1_CONFIRMATION','M1_DETECTED'].includes(s.phase)
@@ -201,8 +234,10 @@ export default function MatrixApp() {
           {/* Demo toggle */}
           <button
             onClick={() => {
-              if (useMock) { fetchData(false); }
-              else { fetchData(true); }
+              const next = !useMock;
+              setUseMock(next);
+              localStorage.setItem('matrix_mode', next ? 'DEMO' : 'LIVE');
+              if (next) showMock(); else void fetchLive();
             }}
             style={{
               display: 'flex', alignItems: 'center', gap: 6,

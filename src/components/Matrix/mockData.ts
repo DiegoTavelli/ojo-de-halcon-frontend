@@ -4,21 +4,24 @@ const now = Date.now();
 
 // ─── Mock slides ──────────────────────────────────────────────────────────────
 
+// TRIGGER_ACTIVE — slide IC con lupa + slide FS con trigger A/B/total
 const solSlides: CardSlide[] = [
   {
     type: 'IC_SIGNAL',
     s1: 'BEAR',
+    s2: 'GRIS_CLEAN',
+    signalKey: 'BEAR+GRIS_CLEAN+NEUTRAL',
+    mechanism: 'FAILURE_SWING',
     ic4h: 0.72,
-    icir: 1.40,
+    icir: 2.14,
     n: 287,
     rsi1h: 61.5,
-    lupa: { score: 6, scoreMax: 8, capitalRatio: 0.75, mechanism: 'TRIGGER_1M' },
+    lupa: { score: 6, scoreMax: 8, capitalRatio: 0.75, mechanism: 'FAILURE_SWING' },
   },
   {
     type: 'FAILURE_SWING',
     swingPhase: 'WAITING_M1_CONFIRMATION',
     m1Rsi: 67.3,
-    rsi15m: 63.1,
     entry: {
       mechanism: 'TRIGGER_1M',
       scoreA: 3,
@@ -31,35 +34,61 @@ const solSlides: CardSlide[] = [
   },
 ];
 
+// M1_DETECTED — M1 confirmado, esperando confirmación del tick siguiente
 const linkSlides: CardSlide[] = [
   {
     type: 'IC_SIGNAL',
     s1: 'BEAR',
+    s2: 'ROJO',
+    signalKey: 'BEAR+ROJO+NEUTRAL',
+    mechanism: 'FAILURE_SWING',
     ic4h: 0.68,
-    icir: 1.25,
+    icir: 1.88,
     n: 194,
     rsi1h: 59.8,
-    lupa: { score: 4, scoreMax: 8, capitalRatio: 0.5, mechanism: 'FAILURE_SWING' },
+    lupa: { score: 7, scoreMax: 8, capitalRatio: 0.75, mechanism: 'FAILURE_SWING' },
   },
   {
     type: 'FAILURE_SWING',
-    swingPhase: 'WAITING_M1',
+    swingPhase: 'WAITING_M1_CONFIRMATION',
     m1Rsi: 64.1,
   },
 ];
 
+// WAITING_M1 — RSI avanzando hacia 60, todavía sin M1
+const aptSlides: CardSlide[] = [
+  {
+    type: 'IC_SIGNAL',
+    s1: 'BEAR',
+    s2: 'GRIS_CLEAN',
+    signalKey: 'BEAR+GRIS_CLEAN+NEUTRAL',
+    mechanism: 'FAILURE_SWING',
+    ic4h: -0.50,
+    icir: 2.14,
+    n: 940,
+    rsi1h: 44.7,
+  },
+  {
+    type: 'FAILURE_SWING',
+    swingPhase: 'WAITING_M1',
+    currentRsi: 45.7,
+    prevRsi: 43.3,
+  },
+];
+
+// CANCELLED — veto siempre último slide
 const injSlides: CardSlide[] = [
   {
     type: 'IC_SIGNAL',
     s1: 'BEAR',
     ic4h: 0.79,
-    icir: 1.65,
+    icir: 2.65,
     n: 312,
     rsi1h: 62.0,
   },
   {
     type: 'FAILURE_SWING',
-    swingPhase: 'WAITING_M1',
+    swingPhase: 'WAITING_M1_CONFIRMATION',
     m1Rsi: 65.8,
   },
   {
@@ -70,12 +99,16 @@ const injSlides: CardSlide[] = [
   },
 ];
 
+// POSITION_OPEN — IC slide + barra de posición + PnL
 const avaxSlides: CardSlide[] = [
   {
     type: 'IC_SIGNAL',
     s1: 'BEAR',
+    s2: 'ROJO',
+    signalKey: 'BEAR+ROJO+NEUTRAL',
+    mechanism: 'FAILURE_SWING',
     ic4h: 0.81,
-    icir: 1.72,
+    icir: 2.72,
     n: 341,
     rsi1h: 57.0,
     lupa: { score: 8, scoreMax: 8, capitalRatio: 1.0, mechanism: 'FAILURE_SWING' },
@@ -85,7 +118,6 @@ const avaxSlides: CardSlide[] = [
 // ─── Symbol list ─────────────────────────────────────────────────────────────
 
 export const MOCK_SYMBOLS: SymbolState[] = [
-  // Trigger 1m activo — slide 2 visible con scores A/B/total
   {
     symbol: 'SOLUSDT',
     phase: 'TRIGGER_ACTIVE',
@@ -94,7 +126,6 @@ export const MOCK_SYMBOLS: SymbolState[] = [
     slides: solSlides,
     lupaMax: 8,
   },
-  // Failure swing activo, esperando M1
   {
     symbol: 'LINKUSDT',
     phase: 'M1_DETECTED',
@@ -103,7 +134,14 @@ export const MOCK_SYMBOLS: SymbolState[] = [
     slides: linkSlides,
     lupaMax: 8,
   },
-  // Vetada — slide veto como último
+  {
+    symbol: 'APTUSDT',
+    phase: 'WAITING_M1',
+    direction: 'SHORT',
+    updatedAt: now - 65_000,
+    slides: aptSlides,
+    lupaMax: 8,
+  },
   {
     symbol: 'INJUSDT',
     phase: 'CANCELLED',
@@ -112,7 +150,6 @@ export const MOCK_SYMBOLS: SymbolState[] = [
     slides: injSlides,
     lupaMax: 8,
   },
-  // Posición abierta
   {
     symbol: 'AVAXUSDT',
     phase: 'POSITION_OPEN',
@@ -122,7 +159,6 @@ export const MOCK_SYMBOLS: SymbolState[] = [
     position: { entryPrice: 29.42, slPrice: 30.18, tpPrice: 28.66, capitalUsd: 38, pnlUsd: 4.2 },
     lupaMax: 8,
   },
-  // Esperando señal — sin slides (card simple)
   {
     symbol: 'NEARUSDT',
     phase: 'WAITING_S1',
@@ -131,15 +167,6 @@ export const MOCK_SYMBOLS: SymbolState[] = [
     lupaMax: 13,
     distToThreshold: 2.7,
     updatedAt: now - 2000,
-    s1: 'BULL',
-  },
-  {
-    symbol: 'ATOMUSDT',
-    phase: 'WAITING_S1',
-    direction: undefined,
-    rsi15m: 48.2, rsiDelta: -0.3, rsi1h: 47.1,
-    lupaMax: 13,
-    updatedAt: now - 5000,
     s1: 'BULL',
   },
   {
@@ -152,26 +179,16 @@ export const MOCK_SYMBOLS: SymbolState[] = [
     updatedAt: now - 2000,
     s1: 'BEAR',
   },
-  {
-    symbol: 'DOTUSDT',
-    phase: 'WAITING_S1',
-    direction: 'SHORT',
-    rsi15m: 57.9, rsiDelta: 0.6, rsi1h: 55.8,
-    lupaMax: 13,
-    distToThreshold: 2.1,
-    updatedAt: now - 2000,
-    s1: 'BEAR',
-  },
 ];
 
 export const MOCK_CAPITAL: CapitalState = {
   totalUsd: 500,
-  availableUsd: 462,
-  inUseUsd: 38,
+  availableUsd: 424,
+  inUseUsd: 76,
   openPositions: 1,
   maxConcurrent: 5,
   dailyBudgetUsd: 50,
-  dailyUsedUsd: 0,
+  dailyUsedUsd: 12,
   updatedAt: now - 1000,
 };
 

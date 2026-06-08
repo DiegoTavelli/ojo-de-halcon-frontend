@@ -13,6 +13,9 @@ export type SymbolPhase =
 export interface SlideIcSignal {
   type: 'IC_SIGNAL';
   s1: string;
+  s2?: string;
+  signalKey?: string;
+  mechanism?: string;
   ic4h: number;
   icir: number;
   n: number;
@@ -31,6 +34,8 @@ export interface SlideFailureSwing {
   swingPhase: string;
   m1Rsi?: number;
   rsi15m?: number;
+  currentRsi?: number;
+  prevRsi?: number;
   entry?: {
     mechanism: string;
     scoreA?: number;
