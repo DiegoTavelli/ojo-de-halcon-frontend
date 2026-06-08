@@ -1,8 +1,121 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import type { SymbolState, CapitalState, NavSection } from './types';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import type { SymbolState, CapitalState, NavSection, CardSlide } from './types';
 import { MOCK_SYMBOLS, MOCK_CAPITAL, MOTOR_BASE_URL } from './mockData';
 import Sidebar from './Sidebar';
 import SymbolCard from './SymbolCard';
+import SlideCard from './SlideCard';
+
+// ─── Map motor API response → SymbolState ────────────────────────────────────
+
+function buildSlides(sym: {
+  signal?: { key?: string; s1: string; ic4h: number; icir: number; n: number; rsi1h?: number };
+  swing?: { phase: string; m1Rsi: number; lupaScore: number; lupaCapitalRatio?: number; mechanism?: string; currentRsi?: number; prevRsi?: number };
+  trigger?: { scoreA: number; scoreB: number; total: number; rsi1m: number; obAvg: number; ttlLeft: number };
+  invalidation?: { reason: string; detail?: string; invalidatedAt: number };
+}): CardSlide[] {
+  const slides: CardSlide[] = [];
+
+  if (sym.signal) {
+    const lupaReady = sym.swing && sym.swing.lupaScore > 0;
+    // Parsear S2 del key: "BEAR+GRIS_CLEAN+NEUTRAL" → s2 = "GRIS_CLEAN"
+    const keyParts = (sym.signal.key ?? '').split('+');
+    const s2 = keyParts.length > 1 ? keyParts[1] : undefined;
+    slides.push({
+      type: 'IC_SIGNAL',
+      s1: sym.signal.s1,
+      s2,
+      signalKey: sym.signal.key,
+      mechanism: sym.swing?.mechanism,
+      ic4h: sym.signal.ic4h,
+      icir: sym.signal.icir,
+      n: sym.signal.n,
+      rsi1h: sym.signal.rsi1h,
+      lupa: lupaReady && sym.swing
+        ? {
+            score: sym.swing.lupaScore,
+            scoreMax: 8,
+            capitalRatio: sym.swing.lupaCapitalRatio ?? 0.5,
+            mechanism: sym.swing.mechanism ?? 'FAILURE_SWING',
+          }
+        : undefined,
+    });
+  }
+
+  if (sym.swing) {
+    const entry = sym.trigger
+      ? {
+          mechanism: 'TRIGGER_1M',
+          scoreA: sym.trigger.scoreA,
+          scoreB: sym.trigger.scoreB,
+          scoreTotal: sym.trigger.total,
+          rsi1m: sym.trigger.rsi1m,
+          obAvg: sym.trigger.obAvg,
+          ttlLeft: sym.trigger.ttlLeft,
+        }
+      : undefined;
+    slides.push({
+      type: 'FAILURE_SWING',
+      swingPhase: sym.swing.phase,
+      m1Rsi: sym.swing.m1Rsi,
+      currentRsi: sym.swing.currentRsi,
+      prevRsi: sym.swing.prevRsi,
+      entry,
+    });
+  }
+
+  if (sym.invalidation) {
+    slides.push({
+      type: 'VETO',
+      reason: sym.invalidation.reason,
+      ts: sym.invalidation.invalidatedAt,
+    });
+  }
+
+  return slides;
+}
+
+type ApiPosition = {
+  entry_price: number;
+  sl_price: number;
+  tp_price: number;
+  capital_usd: number;
+  pnl_usd: number | null;
+  pnl_updated_at: string | null;
+};
+
+function mapApiSymbol(raw: Record<string, unknown>): SymbolState {
+  const slides = buildSlides(raw as Parameters<typeof buildSlides>[0]);
+  const rawPhase = raw.phase as string;
+  const phase: SymbolState['phase'] =
+    rawPhase === 'POSITION_OPEN'
+      ? 'POSITION_OPEN'
+      : rawPhase === 'WAITING_S1' || slides.length === 0
+        ? (rawPhase as SymbolState['phase'])
+        : slides[slides.length - 1]?.type === 'VETO'
+          ? 'CANCELLED'
+          : (rawPhase as SymbolState['phase']);
+
+  const rawPos = raw.position as ApiPosition | undefined | null;
+  const position = rawPos
+    ? {
+        entryPrice: rawPos.entry_price,
+        slPrice: rawPos.sl_price,
+        tpPrice: rawPos.tp_price,
+        capitalUsd: rawPos.capital_usd,
+        pnlUsd: rawPos.pnl_usd ?? undefined,
+      }
+    : undefined;
+
+  return {
+    symbol: raw.symbol as string,
+    phase,
+    direction: raw.direction as 'SHORT' | 'LONG' | undefined,
+    updatedAt: raw.updatedAt as number,
+    slides: slides.length > 0 ? slides : undefined,
+    position,
+    lupaMax: 8,
+  };
+}
 
 const PHASE_ORDER: Record<string, number> = {
   POSITION_OPEN: 0,
@@ -31,33 +144,40 @@ export default function MatrixApp() {
   const [nav, setNav]           = useState<NavSection>('operations');
   const [filter, setFilter]     = useState<Filter>('all');
   const [motorOnline, setMotor] = useState(false);
-  const [useMock, setUseMock]   = useState(true);
+  const [useMock, setUseMock]   = useState(() => typeof window !== 'undefined' && localStorage.getItem('matrix_mode') === 'DEMO');
   const [tick, setTick]         = useState(0);
+  const useMockRef              = useRef(useMock);
+  useMockRef.current = useMock;
 
-  const fetchData = useCallback(async () => {
+  const fetchLive = useCallback(async () => {
     try {
       const res = await fetch(`${MOTOR_BASE_URL}/ic-matrix/status`, { signal: AbortSignal.timeout(3000) });
       if (res.ok) {
         const data = await res.json();
-        setSymbols(sortSymbols(data.symbols ?? MOCK_SYMBOLS));
+        const mapped = (data.symbols ?? []).map(mapApiSymbol);
+        setSymbols(sortSymbols(mapped.length > 0 ? mapped : MOCK_SYMBOLS));
         setCapital(data.capital ?? MOCK_CAPITAL);
         setMotor(true);
-        setUseMock(false);
         return;
       }
     } catch { /* motor offline */ }
     setMotor(false);
-    setUseMock(true);
+    setSymbols(sortSymbols(MOCK_SYMBOLS));
+    setCapital(MOCK_CAPITAL);
+  }, []);
+
+  const showMock = useCallback(() => {
+    setMotor(false);
     setSymbols(sortSymbols(MOCK_SYMBOLS));
     setCapital(MOCK_CAPITAL);
   }, []);
 
   useEffect(() => {
-    fetchData();
-    const poll = setInterval(fetchData, 5000);
+    if (useMockRef.current) showMock(); else void fetchLive();
+    const poll  = setInterval(() => { if (!useMockRef.current) void fetchLive(); }, 5000);
     const clock = setInterval(() => setTick(t => t + 1), 1000);
     return () => { clearInterval(poll); clearInterval(clock); };
-  }, [fetchData]);
+  }, [fetchLive, showMock]);
 
   const activeCount = symbols.filter(s =>
     ['POSITION_OPEN','TRIGGER_ACTIVE','WAITING_M1_CONFIRMATION','M1_DETECTED'].includes(s.phase)
@@ -111,12 +231,25 @@ export default function MatrixApp() {
             ))}
           </div>
 
-          {/* Demo badge */}
-          {useMock && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '4px 10px', background: 'rgba(251,191,36,0.08)', border: '1px solid rgba(251,191,36,0.2)', borderRadius: 8 }}>
-              <span style={{ fontSize: 10, color: '#fbbf24', fontFamily: 'monospace' }}>DEMO — motor offline</span>
-            </div>
-          )}
+          {/* Demo toggle */}
+          <button
+            onClick={() => {
+              const next = !useMock;
+              setUseMock(next);
+              localStorage.setItem('matrix_mode', next ? 'DEMO' : 'LIVE');
+              if (next) showMock(); else void fetchLive();
+            }}
+            style={{
+              display: 'flex', alignItems: 'center', gap: 6,
+              padding: '4px 10px', borderRadius: 8, cursor: 'pointer', border: 'none',
+              background: useMock ? 'rgba(251,191,36,0.08)' : 'rgba(30,41,59,0.5)',
+              color: useMock ? '#fbbf24' : '#475569',
+              fontFamily: 'monospace', fontSize: 10,
+              outline: useMock ? '1px solid rgba(251,191,36,0.25)' : '1px solid #1e293b',
+            }}
+          >
+            {useMock ? '⬡ DEMO' : '⬡ LIVE'}
+          </button>
         </div>
 
         {/* Symbol grid */}
@@ -131,7 +264,11 @@ export default function MatrixApp() {
               gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))',
               gap: 12,
             }}>
-              {filtered.map(s => <SymbolCard key={s.symbol} state={s} />)}
+              {filtered.map(s =>
+                s.slides && s.slides.length > 0
+                  ? <SlideCard key={s.symbol} state={s} />
+                  : <SymbolCard key={s.symbol} state={s} />
+              )}
             </div>
           )}
         </div>

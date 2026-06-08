@@ -132,25 +132,25 @@ export default function SymbolCard({ state }: Props) {
         )}
 
         {/* Posición abierta */}
-        {state.phase === 'POSITION_OPEN' && state.entryPrice != null && (
+        {state.phase === 'POSITION_OPEN' && state.position != null && (
           <div style={{ borderTop: '1px solid #1e293b', paddingTop: 12, marginTop: 4 }}>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 8, textAlign: 'center' }}>
               <div>
                 <div style={{ fontSize: 9, color: '#475569' }}>Entry</div>
-                <div style={{ fontSize: 11, fontFamily: 'monospace', color: '#e2e8f0' }}>${state.entryPrice}</div>
+                <div style={{ fontSize: 11, fontFamily: 'monospace', color: '#e2e8f0' }}>${state.position.entryPrice}</div>
               </div>
               <div>
                 <div style={{ fontSize: 9, color: '#f87171' }}>SL</div>
-                <div style={{ fontSize: 11, fontFamily: 'monospace', color: '#f87171' }}>${state.slPrice}</div>
+                <div style={{ fontSize: 11, fontFamily: 'monospace', color: '#f87171' }}>${state.position.slPrice}</div>
               </div>
               <div>
                 <div style={{ fontSize: 9, color: '#4ade80' }}>TP</div>
-                <div style={{ fontSize: 11, fontFamily: 'monospace', color: '#4ade80' }}>${state.tpPrice}</div>
+                <div style={{ fontSize: 11, fontFamily: 'monospace', color: '#4ade80' }}>${state.position.tpPrice}</div>
               </div>
             </div>
-            {state.pnlUsd != null && (
-              <div style={{ marginTop: 8, textAlign: 'center', fontSize: 14, fontWeight: 700, fontFamily: 'monospace', color: state.pnlUsd >= 0 ? '#4ade80' : '#f87171' }}>
-                {state.pnlUsd >= 0 ? '+' : ''}${state.pnlUsd.toFixed(2)}
+            {state.position.pnlUsd != null && (
+              <div style={{ marginTop: 8, textAlign: 'center', fontSize: 14, fontWeight: 700, fontFamily: 'monospace', color: state.position.pnlUsd >= 0 ? '#4ade80' : '#f87171' }}>
+                {state.position.pnlUsd >= 0 ? '+' : ''}${state.position.pnlUsd.toFixed(2)}
               </div>
             )}
           </div>
