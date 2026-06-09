@@ -105,34 +105,57 @@ function SlideSignal({ slide, direction }: { slide: SlideIcSignal; direction?: s
         {slide.freshGateBlocked && <span style={{ fontSize: 9, color: '#60a5fa' }}>🚪 FG</span>}
       </div>
 
-      {/* Mechanism badge (antes de Lupa) */}
-      {slide.mechanism && !slide.lupa && (
-        <div style={{ marginBottom: 10 }}>
-          <span style={{ fontSize: 9, fontFamily: 'monospace', color: '#fbbf24', padding: '1px 6px', borderRadius: 3, background: 'rgba(251,191,36,0.08)', border: '1px solid rgba(251,191,36,0.2)' }}>
-            ⚡ {slide.mechanism}
-          </span>
+      {/* Mecanismo B — badge destacado, sin barras IC */}
+      {slide.mechanism === 'MECHANISM_B' ? (
+        <div style={{ marginBottom: 14 }}>
+          <div style={{
+            display: 'flex', alignItems: 'center', gap: 8,
+            padding: '8px 12px', borderRadius: 6,
+            background: 'rgba(139,92,246,0.08)', border: '1px solid rgba(139,92,246,0.25)',
+          }}>
+            <span style={{ fontSize: 13 }}>⚡</span>
+            <div>
+              <div style={{ fontSize: 11, fontWeight: 700, fontFamily: 'monospace', color: '#a78bfa', letterSpacing: '0.05em' }}>
+                MECANISMO B
+              </div>
+              <div style={{ fontSize: 9, color: '#6d28d9', fontFamily: 'monospace', marginTop: 2 }}>
+                pico simultáneo RSI 1h live + RSI 15m
+              </div>
+            </div>
+          </div>
         </div>
-      )}
+      ) : (
+        <>
+          {/* Mechanism badge (antes de Lupa) — solo para señales A */}
+          {slide.mechanism && !slide.lupa && (
+            <div style={{ marginBottom: 10 }}>
+              <span style={{ fontSize: 9, fontFamily: 'monospace', color: '#fbbf24', padding: '1px 6px', borderRadius: 3, background: 'rgba(251,191,36,0.08)', border: '1px solid rgba(251,191,36,0.2)' }}>
+                ⚡ {slide.mechanism}
+              </span>
+            </div>
+          )}
 
-      {/* Two IC bars */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 14 }}>
-        <div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-            <Label>ic4h {slide.ic4h < 0 ? '(negativo)' : ''}</Label>
-            <span style={{ fontSize: 10, fontFamily: 'monospace', color: slide.ic4h < 0 ? '#f87171' : '#94a3b8' }}>
-              {slide.ic4h.toFixed(2)}
-            </span>
+          {/* Two IC bars */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 14 }}>
+            <div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
+                <Label>ic4h {slide.ic4h < 0 ? '(negativo)' : ''}</Label>
+                <span style={{ fontSize: 10, fontFamily: 'monospace', color: slide.ic4h < 0 ? '#f87171' : '#94a3b8' }}>
+                  {slide.ic4h.toFixed(2)}
+                </span>
+              </div>
+              <Ic4hBar value={slide.ic4h} />
+            </div>
+            <div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
+                <Label>icir</Label>
+                <span style={{ fontSize: 10, fontFamily: 'monospace', color: slide.icir >= 2 ? '#4ade80' : '#94a3b8' }}>{slide.icir.toFixed(2)}</span>
+              </div>
+              <Bar value={slide.icir} max={4} color="#818cf8" />
+            </div>
           </div>
-          <Ic4hBar value={slide.ic4h} />
-        </div>
-        <div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-            <Label>icir</Label>
-            <span style={{ fontSize: 10, fontFamily: 'monospace', color: slide.icir >= 2 ? '#4ade80' : '#94a3b8' }}>{slide.icir.toFixed(2)}</span>
-          </div>
-          <Bar value={slide.icir} max={4} color="#818cf8" />
-        </div>
-      </div>
+        </>
+      )}
 
       {/* RSI 1h */}
       {slide.rsi1h != null && (
@@ -360,9 +383,9 @@ function SlideVetoContent({ slide }: { slide: SlideVeto }) {
 
 // ─── Main component ───────────────────────────────────────────────────────────
 
-interface Props { state: SymbolState; }
+interface Props { state: SymbolState; globalStep?: 1 | 2 | 3 | null; }
 
-export default function SlideCard({ state }: Props) {
+export default function SlideCard({ state, globalStep }: Props) {
   const slides = state.slides ?? [];
   const [activeIdx, setActiveIdx] = useState(slides.length > 0 ? slides.length - 1 : 0);
   const prevLenRef = useRef(slides.length);
@@ -377,7 +400,13 @@ export default function SlideCard({ state }: Props) {
 
   const phase = state.phase;
   const theme = PHASE_THEME[phase] ?? PHASE_THEME.WAITING_M1;
-  const currentSlide = slides[activeIdx];
+
+  // Global step override: clamp to last available if card doesn't have that step
+  const effectiveIdx = globalStep != null
+    ? Math.min(globalStep - 1, slides.length - 1)
+    : activeIdx;
+
+  const currentSlide = slides[effectiveIdx];
 
   const cardStyle: React.CSSProperties = {
     position: 'relative',
@@ -476,7 +505,7 @@ export default function SlideCard({ state }: Props) {
         {/* Dots */}
         <div style={{ display: 'flex', gap: 5 }}>
           {slides.map((s, i) => {
-            const isActive = i === activeIdx;
+            const isActive = i === effectiveIdx;
             const dotColor = s.type === 'VETO' ? '#f87171' : s.type === 'IC_SIGNAL' ? '#38bdf8' : '#818cf8';
             return (
               <button

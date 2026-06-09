@@ -9,7 +9,7 @@ import HistoryPanel from './HistoryPanel';
 // ─── Map motor API response → SymbolState ────────────────────────────────────
 
 function buildSlides(sym: {
-  signal?: { key?: string; s1: string; ic4h: number; icir: number; n: number; rsi1h?: number };
+  signal?: { key?: string; s1: string; ic4h: number; icir: number; n: number; rsi1h?: number; mechanism?: string };
   swing?: { phase: string; m1Rsi: number; lupaScore: number; lupaCapitalRatio?: number; mechanism?: string; currentRsi?: number; prevRsi?: number };
   trigger?: { scoreA: number; scoreB: number; total: number; rsi1m: number; obAvg: number; ttlLeft: number };
   invalidation?: { reason: string; detail?: string; invalidatedAt: number };
@@ -18,15 +18,17 @@ function buildSlides(sym: {
 
   if (sym.signal) {
     const lupaReady = sym.swing && sym.swing.lupaScore > 0;
+    const isMechB = sym.signal.mechanism === 'B';
     // Parsear S2 del key: "BEAR+GRIS_CLEAN+NEUTRAL" → s2 = "GRIS_CLEAN"
+    // Para señales B el key es "MECHANISM_B+DIR" — no tiene S2 real
     const keyParts = (sym.signal.key ?? '').split('+');
-    const s2 = keyParts.length > 1 ? keyParts[1] : undefined;
+    const s2 = !isMechB && keyParts.length > 1 ? keyParts[1] : undefined;
     slides.push({
       type: 'IC_SIGNAL',
       s1: sym.signal.s1,
       s2,
       signalKey: sym.signal.key,
-      mechanism: sym.swing?.mechanism,
+      mechanism: isMechB ? 'MECHANISM_B' : (sym.swing?.mechanism),
       ic4h: sym.signal.ic4h,
       icir: sym.signal.icir,
       n: sym.signal.n,
@@ -147,6 +149,7 @@ export default function MatrixApp() {
   const [motorOnline, setMotor] = useState(false);
   const [useMock, setUseMock]   = useState(() => typeof window !== 'undefined' && localStorage.getItem('matrix_mode') === 'DEMO');
   const [tick, setTick]         = useState(0);
+  const [globalStep, setGlobalStep] = useState<1 | 2 | 3 | null>(null);
   const useMockRef              = useRef(useMock);
   useMockRef.current = useMock;
 
@@ -219,6 +222,29 @@ export default function MatrixApp() {
                 </div>
               </div>
 
+              {/* Global step switcher */}
+              <div style={{ display: 'flex', gap: 2, background: '#0f1117', border: '1px solid #1e293b', borderRadius: 8, padding: 4 }}>
+                {([1, 2, 3] as const).map(step => (
+                  <button
+                    key={step}
+                    onClick={() => setGlobalStep(g => g === step ? null : step)}
+                    style={{
+                      padding: '4px 10px',
+                      borderRadius: 6,
+                      border: 'none',
+                      cursor: 'pointer',
+                      fontSize: 11,
+                      fontFamily: 'monospace',
+                      background: globalStep === step ? '#1e293b' : 'transparent',
+                      color: globalStep === step ? '#e2e8f0' : '#475569',
+                      transition: 'all 0.15s',
+                    }}
+                  >
+                    {step}
+                  </button>
+                ))}
+              </div>
+
               {/* Filtros */}
               <div style={{ display: 'flex', gap: 2, background: '#0f1117', border: '1px solid #1e293b', borderRadius: 8, padding: 4 }}>
                 {(['all', 'active', 'waiting'] as Filter[]).map(f => (
@@ -277,7 +303,7 @@ export default function MatrixApp() {
                 }}>
                   {filtered.map(s =>
                     s.slides && s.slides.length > 0
-                      ? <SlideCard key={s.symbol} state={s} />
+                      ? <SlideCard key={s.symbol} state={s} globalStep={globalStep} />
                       : <SymbolCard key={s.symbol} state={s} />
                   )}
                 </div>

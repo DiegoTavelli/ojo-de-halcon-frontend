@@ -8,6 +8,7 @@ interface MatrixTrade {
   id: number;
   isOos: 'IS' | 'OOS';
   direction: 'SHORT' | 'LONG';
+  mechanism?: 'A' | 'B';
   entryTs: number;
   exitTs: number;
   entryPrice: number;
@@ -52,7 +53,7 @@ let markersTP:         LightweightCharts.SeriesMarker<LightweightCharts.Time>[] 
 let markersSL:         LightweightCharts.SeriesMarker<LightweightCharts.Time>[] = [];
 
 type LayerKey = 'entries-short' | 'entries-long' | 'tp' | 'sl';
-type FilterKey = 'ALL' | 'IS' | 'OOS' | 'SHORT' | 'LONG';
+type FilterKey = 'ALL' | 'IS' | 'OOS' | 'SHORT' | 'LONG' | 'MECH_A' | 'MECH_B';
 
 const vis: Record<LayerKey, boolean> = {
   'entries-short': true,
@@ -82,10 +83,12 @@ function fmtDuration(bars: number) {
 
 function applyFilter(): MatrixTrade[] {
   return allTrades.filter(t => {
-    if (activeFilter === 'IS')    return t.isOos === 'IS';
-    if (activeFilter === 'OOS')   return t.isOos === 'OOS';
-    if (activeFilter === 'SHORT') return t.direction === 'SHORT';
-    if (activeFilter === 'LONG')  return t.direction === 'LONG';
+    if (activeFilter === 'IS')     return t.isOos === 'IS';
+    if (activeFilter === 'OOS')    return t.isOos === 'OOS';
+    if (activeFilter === 'SHORT')  return t.direction === 'SHORT';
+    if (activeFilter === 'LONG')   return t.direction === 'LONG';
+    if (activeFilter === 'MECH_A') return (t.mechanism ?? 'A') === 'A';
+    if (activeFilter === 'MECH_B') return t.mechanism === 'B';
     return true;
   }).filter(t => {
     if (!vis['entries-short'] && t.direction === 'SHORT') return false;
@@ -220,12 +223,13 @@ function buildMarkers(trades: MatrixTrade[]) {
     const exitS  = Math.floor(t.exitTs  / 1000) as LightweightCharts.UTCTimestamp;
     const isShort = t.direction === 'SHORT';
 
+    const isMechB = t.mechanism === 'B';
     const entryM: LightweightCharts.SeriesMarker<LightweightCharts.Time> = {
       time: entryS,
       position: isShort ? 'aboveBar' : 'belowBar',
-      color: isShort ? '#22d3ee' : '#34d399',
+      color: isMechB ? '#a78bfa' : (isShort ? '#22d3ee' : '#34d399'),
       shape: isShort ? 'arrowDown' : 'arrowUp',
-      text: `#${t.id} ${t.direction} $${t.entryPrice.toFixed(2)}`,
+      text: `#${t.id} ${isMechB ? '⚡B' : ''} ${t.direction} $${t.entryPrice.toFixed(2)}`,
     };
     if (isShort) markersShortEntry.push(entryM);
     else         markersLongEntry.push(entryM);
@@ -292,10 +296,14 @@ function updateStatsBar(trades: MatrixTrade[]) {
   const nOOS  = trades.filter(t => t.isOos === 'OOS').length;
   const nS    = trades.filter(t => t.direction === 'SHORT').length;
   const nL    = trades.filter(t => t.direction === 'LONG').length;
+  const nA    = trades.filter(t => (t.mechanism ?? 'A') === 'A').length;
+  const nB    = trades.filter(t => t.mechanism === 'B').length;
   const wrS   = nS ? (trades.filter(t => t.direction === 'SHORT' && t.result === 'TP').length / nS * 100).toFixed(0) : '—';
   const wrL   = nL ? (trades.filter(t => t.direction === 'LONG'  && t.result === 'TP').length / nL * 100).toFixed(0) : '—';
   const wrIS  = nIS  ? (trades.filter(t => t.isOos === 'IS'  && t.result === 'TP').length / nIS  * 100).toFixed(0) : '—';
   const wrOOS = nOOS ? (trades.filter(t => t.isOos === 'OOS' && t.result === 'TP').length / nOOS * 100).toFixed(0) : '—';
+  const wrA   = nA ? (trades.filter(t => (t.mechanism ?? 'A') === 'A' && t.result === 'TP').length / nA * 100).toFixed(0) : '—';
+  const wrB   = nB ? (trades.filter(t => t.mechanism === 'B' && t.result === 'TP').length / nB * 100).toFixed(0) : '—';
   const wrColor = +wr >= 65 ? 'text-emerald-400' : +wr >= 50 ? 'text-yellow-400' : 'text-red-400';
 
   bar.innerHTML = `
@@ -308,6 +316,9 @@ function updateStatsBar(trades: MatrixTrade[]) {
     <span class="text-gray-600">│</span>
     <span class="text-gray-400">IS <b>${nIS}</b> · WR ${wrIS}%</span>
     <span class="text-indigo-400">OOS <b>${nOOS}</b> · WR ${wrOOS}%</span>
+    <span class="text-gray-600">│</span>
+    <span class="text-gray-400">⚡A <b>${nA}</b> · WR ${wrA}%</span>
+    <span class="text-purple-400">⚡B <b>${nB}</b> · WR ${wrB}%</span>
     ${lastData ? `<span class="text-gray-600 ml-auto text-xs font-mono">gen ${new Date(lastData.generatedAt).toLocaleDateString('es-AR')}</span>` : ''}
   `;
 }
@@ -330,6 +341,9 @@ function buildTable(trades: MatrixTrade[]) {
         cellStyle: (p: any) => ({ color: p.value === 'LONG' ? '#34d399' : '#22d3ee', fontWeight: '600' }) },
       { field: 'isOos',      headerName: 'IS/OOS',    width: 70,
         cellStyle: (p: any) => ({ color: p.value === 'OOS' ? '#818cf8' : '#9ca3af' }) },
+      { field: 'mechanism',  headerName: 'Mec',       width: 60,
+        valueFormatter: (p: any) => p.value ?? 'A',
+        cellStyle: (p: any) => ({ color: p.value === 'B' ? '#a78bfa' : '#475569', fontWeight: '600' }) },
       { field: 'entryTs',    headerName: 'Entrada',   width: 145, sortable: true,
         valueFormatter: (p: any) => fmtDate(p.value) },
       { field: 'entryPrice', headerName: 'P.Entrada', width: 110,
