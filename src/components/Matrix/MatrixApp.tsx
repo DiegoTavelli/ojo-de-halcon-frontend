@@ -9,7 +9,7 @@ import HistoryPanel from './HistoryPanel';
 // ─── Map motor API response → SymbolState ────────────────────────────────────
 
 function buildSlides(sym: {
-  signal?: { key?: string; s1: string; ic4h: number; icir: number; n: number; rsi1h?: number };
+  signal?: { key?: string; s1: string; ic4h: number; icir: number; n: number; rsi1h?: number; mechanism?: string };
   swing?: { phase: string; m1Rsi: number; lupaScore: number; lupaCapitalRatio?: number; mechanism?: string; currentRsi?: number; prevRsi?: number };
   trigger?: { scoreA: number; scoreB: number; total: number; rsi1m: number; obAvg: number; ttlLeft: number };
   invalidation?: { reason: string; detail?: string; invalidatedAt: number };
@@ -18,15 +18,17 @@ function buildSlides(sym: {
 
   if (sym.signal) {
     const lupaReady = sym.swing && sym.swing.lupaScore > 0;
+    const isMechB = sym.signal.mechanism === 'B';
     // Parsear S2 del key: "BEAR+GRIS_CLEAN+NEUTRAL" → s2 = "GRIS_CLEAN"
+    // Para señales B el key es "MECHANISM_B+DIR" — no tiene S2 real
     const keyParts = (sym.signal.key ?? '').split('+');
-    const s2 = keyParts.length > 1 ? keyParts[1] : undefined;
+    const s2 = !isMechB && keyParts.length > 1 ? keyParts[1] : undefined;
     slides.push({
       type: 'IC_SIGNAL',
       s1: sym.signal.s1,
       s2,
       signalKey: sym.signal.key,
-      mechanism: sym.swing?.mechanism,
+      mechanism: isMechB ? 'MECHANISM_B' : (sym.swing?.mechanism),
       ic4h: sym.signal.ic4h,
       icir: sym.signal.icir,
       n: sym.signal.n,
