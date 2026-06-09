@@ -149,6 +149,7 @@ export default function MatrixApp() {
   const [motorOnline, setMotor] = useState(false);
   const [useMock, setUseMock]   = useState(() => typeof window !== 'undefined' && localStorage.getItem('matrix_mode') === 'DEMO');
   const [tick, setTick]         = useState(0);
+  const [globalStep, setGlobalStep] = useState<1 | 2 | 3 | null>(null);
   const useMockRef              = useRef(useMock);
   useMockRef.current = useMock;
 
@@ -221,6 +222,29 @@ export default function MatrixApp() {
                 </div>
               </div>
 
+              {/* Global step switcher */}
+              <div style={{ display: 'flex', gap: 2, background: '#0f1117', border: '1px solid #1e293b', borderRadius: 8, padding: 4 }}>
+                {([1, 2, 3] as const).map(step => (
+                  <button
+                    key={step}
+                    onClick={() => setGlobalStep(g => g === step ? null : step)}
+                    style={{
+                      padding: '4px 10px',
+                      borderRadius: 6,
+                      border: 'none',
+                      cursor: 'pointer',
+                      fontSize: 11,
+                      fontFamily: 'monospace',
+                      background: globalStep === step ? '#1e293b' : 'transparent',
+                      color: globalStep === step ? '#e2e8f0' : '#475569',
+                      transition: 'all 0.15s',
+                    }}
+                  >
+                    {step}
+                  </button>
+                ))}
+              </div>
+
               {/* Filtros */}
               <div style={{ display: 'flex', gap: 2, background: '#0f1117', border: '1px solid #1e293b', borderRadius: 8, padding: 4 }}>
                 {(['all', 'active', 'waiting'] as Filter[]).map(f => (
@@ -279,7 +303,7 @@ export default function MatrixApp() {
                 }}>
                   {filtered.map(s =>
                     s.slides && s.slides.length > 0
-                      ? <SlideCard key={s.symbol} state={s} />
+                      ? <SlideCard key={s.symbol} state={s} globalStep={globalStep} />
                       : <SymbolCard key={s.symbol} state={s} />
                   )}
                 </div>

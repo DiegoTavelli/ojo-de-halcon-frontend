@@ -383,9 +383,9 @@ function SlideVetoContent({ slide }: { slide: SlideVeto }) {
 
 // ─── Main component ───────────────────────────────────────────────────────────
 
-interface Props { state: SymbolState; }
+interface Props { state: SymbolState; globalStep?: 1 | 2 | 3 | null; }
 
-export default function SlideCard({ state }: Props) {
+export default function SlideCard({ state, globalStep }: Props) {
   const slides = state.slides ?? [];
   const [activeIdx, setActiveIdx] = useState(slides.length > 0 ? slides.length - 1 : 0);
   const prevLenRef = useRef(slides.length);
@@ -400,7 +400,13 @@ export default function SlideCard({ state }: Props) {
 
   const phase = state.phase;
   const theme = PHASE_THEME[phase] ?? PHASE_THEME.WAITING_M1;
-  const currentSlide = slides[activeIdx];
+
+  // Global step override: clamp to last available if card doesn't have that step
+  const effectiveIdx = globalStep != null
+    ? Math.min(globalStep - 1, slides.length - 1)
+    : activeIdx;
+
+  const currentSlide = slides[effectiveIdx];
 
   const cardStyle: React.CSSProperties = {
     position: 'relative',
@@ -499,7 +505,7 @@ export default function SlideCard({ state }: Props) {
         {/* Dots */}
         <div style={{ display: 'flex', gap: 5 }}>
           {slides.map((s, i) => {
-            const isActive = i === activeIdx;
+            const isActive = i === effectiveIdx;
             const dotColor = s.type === 'VETO' ? '#f87171' : s.type === 'IC_SIGNAL' ? '#38bdf8' : '#818cf8';
             return (
               <button
