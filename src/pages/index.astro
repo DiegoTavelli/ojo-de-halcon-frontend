@@ -18,6 +18,34 @@ import Layout from '../layouts/Layout.astro';
     <!-- Cards -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-3xl">
 
+      <!-- Card 0: Smart Grid -->
+      <a
+        href="/smart-grids"
+        class="group relative flex flex-col bg-[#111118] border border-[#1e1e2e] rounded-2xl p-8 transition-all duration-300 hover:border-blue-500/60 hover:shadow-xl hover:shadow-blue-500/10 cursor-pointer"
+      >
+        <div class="flex items-start justify-between mb-6">
+          <div class="p-3 rounded-xl bg-blue-500/10 border border-blue-500/20">
+            <svg class="w-6 h-6 text-blue-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+            </svg>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <div class="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse"></div>
+            <span class="text-xs text-blue-400 font-mono">LIVE</span>
+          </div>
+        </div>
+        <h2 class="text-xl font-bold text-card-foreground mb-2">Smart Grid</h2>
+        <p class="text-sm text-muted-foreground leading-relaxed flex-1">
+          Grids autónomos multi-símbolo. Estado de cada grid (neutral / trending), órdenes activas, stop dinámico y pool de capital.
+        </p>
+        <div class="mt-6 flex items-center gap-2 text-sm font-semibold text-blue-400 group-hover:gap-3 transition-all">
+          <span>Abrir</span>
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </div>
+      </a>
+
       <!-- Card 1: Live Operations -->
       <a
         href="/matrix"
