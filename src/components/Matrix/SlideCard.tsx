@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import type { SymbolState, CardSlide, SlideIcSignal, SlideFailureSwing, SlideVeto } from './types';
+import type { SymbolState, CardSlide, SlideIcSignal, SlideFailureSwing, SlideVeto, MecCDisplay } from './types';
 
 // ─── Phase theme ─────────────────────────────────────────────────────────────
 
@@ -124,6 +124,24 @@ function SlideSignal({ slide, direction }: { slide: SlideIcSignal; direction?: s
             </div>
           </div>
         </div>
+      ) : slide.mechanism === 'WEAK_RECOVERY' ? (
+        <div style={{ marginBottom: 14 }}>
+          <div style={{
+            display: 'flex', alignItems: 'center', gap: 8,
+            padding: '8px 12px', borderRadius: 6,
+            background: 'rgba(20,184,166,0.08)', border: '1px solid rgba(20,184,166,0.25)',
+          }}>
+            <span style={{ fontSize: 13 }}>🔄</span>
+            <div>
+              <div style={{ fontSize: 11, fontWeight: 700, fontFamily: 'monospace', color: '#2dd4bf', letterSpacing: '0.05em' }}>
+                WEAK RECOVERY
+              </div>
+              <div style={{ fontSize: 9, color: '#0d9488', fontFamily: 'monospace', marginTop: 2 }}>
+                Cardwell — recuperación débil post-M1
+              </div>
+            </div>
+          </div>
+        </div>
       ) : (
         <>
           {/* Mechanism badge (antes de Lupa) — solo para señales A */}
@@ -210,21 +228,80 @@ function SlideSignal({ slide, direction }: { slide: SlideIcSignal; direction?: s
   );
 }
 
+function fmtMs(ms: number): string {
+  const h = Math.floor(ms / 3_600_000);
+  const m = Math.floor((ms % 3_600_000) / 60_000);
+  if (h > 0) return `${h}h${m > 0 ? `${m}m` : ''}`;
+  return `${m}m`;
+}
+
+function MecCBadge({ mecC }: { mecC: MecCDisplay }) {
+  const timeLeft = mecC.expiresAt - Date.now();
+  if (timeLeft <= 0) return null;
+  return (
+    <div style={{
+      marginTop: 8, padding: '6px 10px', borderRadius: 6,
+      background: mecC.dropValidated ? 'rgba(20,184,166,0.1)' : 'rgba(251,191,36,0.07)',
+      border: `1px solid ${mecC.dropValidated ? 'rgba(20,184,166,0.3)' : 'rgba(251,191,36,0.2)'}`,
+    }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 3 }}>
+        <span style={{ fontSize: 10 }}>🔄</span>
+        <span style={{ fontSize: 10, fontWeight: 700, fontFamily: 'monospace', color: mecC.dropValidated ? '#2dd4bf' : '#fbbf24' }}>
+          Mec C {mecC.dropValidated ? '— drop ✓' : '— esperando drop'}
+        </span>
+        <span style={{ fontSize: 9, color: '#475569', fontFamily: 'monospace', marginLeft: 'auto' }}>
+          vence {fmtMs(timeLeft)}
+        </span>
+      </div>
+      <div style={{ display: 'flex', gap: 12 }}>
+        <span style={{ fontSize: 9, color: '#64748b', fontFamily: 'monospace' }}>
+          Peak1: <span style={{ color: '#94a3b8' }}>{mecC.peakRsi.toFixed(1)}</span>
+        </span>
+        <span style={{ fontSize: 9, color: '#64748b', fontFamily: 'monospace' }}>
+          drop min: <span style={{ color: mecC.dropValidated ? '#2dd4bf' : '#f87171' }}>{mecC.dropMin.toFixed(1)}</span>
+        </span>
+        <span style={{ fontSize: 9, color: '#64748b', fontFamily: 'monospace' }}>
+          hace {fmtMs(mecC.ageMs)}
+        </span>
+      </div>
+    </div>
+  );
+}
+
 function RsiProgress({ slide, direction }: { slide: SlideFailureSwing; direction?: string }) {
   const rsi = slide.currentRsi!;
   const prev = slide.prevRsi;
   const isShort = direction !== 'LONG';
-  const threshold = isShort ? 60 : 40;
+  // Thresholds from motor context (passed via rsi1hAtSignal + s1AtSignal)
+  const rsi1h = slide.rsi1hAtSignal;
+  const s1 = slide.s1AtSignal;
+  const thresholdA = isShort ? 60 : 40;
+  const thresholdB = isShort ? 55 : 45;
+  const rsi1hGateOk = rsi1h != null && (isShort ? rsi1h <= 55 : rsi1h >= 45);
+  const s1GateOk = s1 != null && (isShort ? (s1 === 'BEAR' || s1 === 'NEUTRAL') : (s1 === 'BULL' || s1 === 'NEUTRAL'));
+  const mecBEligible = rsi1hGateOk && s1GateOk;
+  // Bar uses the lower threshold if B is possible, else A
+  const barThreshold = mecBEligible ? thresholdB : thresholdA;
   const delta = prev != null ? rsi - prev : null;
   const rising = delta != null ? delta > 0 : null;
   const pct = isShort
-    ? Math.min(rsi / threshold, 1) * 100
-    : Math.min((100 - rsi) / (100 - threshold), 1) * 100;
-  const inZone = isShort ? rsi >= threshold : rsi <= threshold;
-  const dist = isShort ? threshold - rsi : rsi - threshold;
+    ? Math.min(rsi / barThreshold, 1) * 100
+    : Math.min((100 - rsi) / (100 - barThreshold), 1) * 100;
+  const inZoneA = isShort ? rsi >= thresholdA : rsi <= thresholdA;
+  const inZoneB = mecBEligible && (isShort ? (rsi >= thresholdB && rsi < thresholdA) : (rsi <= thresholdB && rsi > thresholdA));
+  const inZone = inZoneA || inZoneB;
+  const distA = isShort ? thresholdA - rsi : rsi - thresholdA;
+  const distB = isShort ? thresholdB - rsi : rsi - thresholdB;
+
+  // Gate failure reason for M1-B
+  const mecBGateReason = !rsi1hGateOk
+    ? `rsi1h ${rsi1h != null ? rsi1h.toFixed(0) : '?'} ${isShort ? '>55' : '<45'}`
+    : !s1GateOk
+      ? `S1 ${s1 ?? '?'}`
+      : null;
 
   return (
-    <div style={{ marginBottom: 12 }}>
+    <div style={{ marginBottom: 8 }}>
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginBottom: 6 }}>
         <span style={{ fontSize: 22, fontFamily: 'monospace', fontWeight: 700, color: '#e2e8f0' }}>
           {rsi.toFixed(1)}
@@ -235,14 +312,44 @@ function RsiProgress({ slide, direction }: { slide: SlideFailureSwing; direction
           </span>
         )}
       </div>
-      <div style={{ height: 4, background: '#1e293b', borderRadius: 99, overflow: 'hidden', marginBottom: 4 }}>
+      <div style={{ height: 4, background: '#1e293b', borderRadius: 99, overflow: 'hidden', marginBottom: 5 }}>
         <div style={{ height: '100%', width: `${pct}%`, background: inZone ? '#4ade80' : '#fbbf24', borderRadius: 99, transition: 'width 0.4s' }} />
       </div>
-      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-        <span style={{ fontSize: 9, color: '#334155', fontFamily: 'monospace' }}>RSI 15m</span>
-        <span style={{ fontSize: 9, color: inZone ? '#4ade80' : '#475569', fontFamily: 'monospace' }}>
-          {inZone ? `zona ${direction ?? 'SHORT'} ✓` : `faltan ${dist.toFixed(1)}pp → ${threshold}`}
-        </span>
+      {/* Mechanism distance rows */}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginTop: 2 }}>
+        {/* M1-A */}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <span style={{ fontSize: 9, color: '#334155', fontFamily: 'monospace' }}>RSI 15m</span>
+          {inZoneA ? (
+            <span style={{ fontSize: 11, fontWeight: 700, color: '#4ade80', fontFamily: 'monospace' }}>zona M1-A ✓</span>
+          ) : (
+            <span style={{ fontSize: 11, fontFamily: 'monospace', color: '#94a3b8' }}>
+              <span style={{ fontWeight: 700 }}>{distA.toFixed(1)}pp</span>
+              {' → '}
+              <span style={{ color: '#e2e8f0', fontWeight: 700 }}>M1-A</span>
+            </span>
+          )}
+        </div>
+        {/* M1-B — eligible o bloqueado */}
+        {mecBEligible && !inZoneA ? (
+          <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center' }}>
+            {inZoneB ? (
+              <span style={{ fontSize: 11, fontWeight: 700, color: '#4ade80', fontFamily: 'monospace' }}>zona M1-B ✓</span>
+            ) : (
+              <span style={{ fontSize: 11, fontFamily: 'monospace', color: '#a78bfa' }}>
+                <span style={{ fontWeight: 700 }}>{distB.toFixed(1)}pp</span>
+                {' → '}
+                <span style={{ color: '#c4b5fd', fontWeight: 700 }}>M1-B</span>
+              </span>
+            )}
+          </div>
+        ) : mecBGateReason ? (
+          <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+            <span style={{ fontSize: 9, color: '#374151', fontFamily: 'monospace' }}>
+              M1-B bloq: {mecBGateReason}
+            </span>
+          </div>
+        ) : null}
       </div>
     </div>
   );
@@ -295,6 +402,8 @@ function SlideSwing({ slide, direction }: { slide: SlideFailureSwing; direction?
         </div>
       )}
 
+      {/* Mec C — PeakMemory activo */}
+      {slide.mecC && <MecCBadge mecC={slide.mecC} />}
 
       {/* Entry mechanism section */}
       {slide.entry && (
@@ -489,9 +598,10 @@ export default function SlideCard({ state, globalStep }: Props) {
         {currentSlide?.type === 'IC_SIGNAL' && (
           <SlideSignal slide={currentSlide} direction={state.direction} />
         )}
-        {currentSlide?.type === 'FAILURE_SWING' && (
-          <SlideSwing slide={currentSlide} direction={state.direction} />
-        )}
+        {currentSlide?.type === 'FAILURE_SWING' && (() => {
+          const ic = slides.find(s => s.type === 'IC_SIGNAL') as SlideIcSignal | undefined;
+          return <SlideSwing slide={currentSlide} direction={state.direction} />;
+        })()}
         {currentSlide?.type === 'VETO' && (
           <SlideVetoContent slide={currentSlide} />
         )}

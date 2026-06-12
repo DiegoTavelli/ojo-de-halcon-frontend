@@ -10,7 +10,12 @@ import HistoryPanel from './HistoryPanel';
 
 function buildSlides(sym: {
   signal?: { key?: string; s1: string; ic4h: number; icir: number; n: number; rsi1h?: number; mechanism?: string };
-  swing?: { phase: string; m1Rsi: number; lupaScore: number; lupaCapitalRatio?: number; mechanism?: string; currentRsi?: number; prevRsi?: number };
+  swing?: {
+    phase: string; m1Rsi: number; lupaScore: number; lupaCapitalRatio?: number; mechanism?: string;
+    currentRsi?: number; prevRsi?: number;
+    lastEvaluatedPeakRsi?: number; rsi1hAtSignal?: number; s1AtSignal?: string;
+    mecC?: { peakRsi: number; dropMin: number; dropValidated: boolean; expiresAt: number; ageMs: number } | null;
+  };
   trigger?: { scoreA: number; scoreB: number; total: number; rsi1m: number; obAvg: number; ttlLeft: number };
   invalidation?: { reason: string; detail?: string; invalidatedAt: number };
 }): CardSlide[] {
@@ -62,6 +67,11 @@ function buildSlides(sym: {
       m1Rsi: sym.swing.m1Rsi,
       currentRsi: sym.swing.currentRsi,
       prevRsi: sym.swing.prevRsi,
+      lastEvaluatedPeakRsi: sym.swing.lastEvaluatedPeakRsi,
+      // Fallback al slide IC si el motor no envía el contexto del swing (ej: estado persistido)
+      rsi1hAtSignal: sym.swing.rsi1hAtSignal ?? sym.signal?.rsi1h,
+      s1AtSignal: sym.swing.s1AtSignal ?? sym.signal?.s1,
+      mecC: sym.swing.mecC,
       entry,
     });
   }

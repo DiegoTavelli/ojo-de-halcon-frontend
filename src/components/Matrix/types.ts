@@ -29,6 +29,14 @@ export interface SlideIcSignal {
   };
 }
 
+export interface MecCDisplay {
+  peakRsi: number;
+  dropMin: number;
+  dropValidated: boolean;
+  expiresAt: number;
+  ageMs: number;
+}
+
 export interface SlideFailureSwing {
   type: 'FAILURE_SWING';
   swingPhase: string;
@@ -36,6 +44,10 @@ export interface SlideFailureSwing {
   rsi15m?: number;
   currentRsi?: number;
   prevRsi?: number;
+  lastEvaluatedPeakRsi?: number;
+  rsi1hAtSignal?: number;
+  s1AtSignal?: string;
+  mecC?: MecCDisplay | null;
   entry?: {
     mechanism: string;
     scoreA?: number;
