@@ -29,14 +29,6 @@ export interface SlideIcSignal {
   };
 }
 
-export interface MecCDisplay {
-  peakRsi: number;
-  dropMin: number;
-  dropValidated: boolean;
-  expiresAt: number;
-  ageMs: number;
-}
-
 export interface SlideFailureSwing {
   type: 'FAILURE_SWING';
   swingPhase: string;
@@ -47,12 +39,13 @@ export interface SlideFailureSwing {
   lastEvaluatedPeakRsi?: number;
   rsi1hAtSignal?: number;
   s1AtSignal?: string;
-  mecC?: MecCDisplay | null;
   entry?: {
+    /** 'M1-A' | 'CIMA' */
     mechanism: string;
-    scoreA?: number;
-    scoreB?: number;
-    scoreTotal?: number;
+    /** Score del mecanismo activo (M1A lupa score o CIMA score) */
+    score?: number;
+    scoreMax?: number;
+    capitalRatio?: number;
     rsi1m?: number;
     obAvg?: number;
     ttlLeft?: number;
@@ -75,11 +68,8 @@ export interface SymbolState {
   phase: SymbolPhase;
   direction?: 'SHORT' | 'LONG';
   updatedAt: number;
-  // Slide-based display (present when signal is active)
   slides?: CardSlide[];
-  // For sorting (available even without slides)
   distToThreshold?: number;
-  // Position data (POSITION_OPEN)
   position?: {
     entryPrice: number;
     slPrice: number;
@@ -87,7 +77,7 @@ export interface SymbolState {
     capitalUsd: number;
     pnlUsd?: number;
   };
-  // Legacy flat fields — used by SymbolCard for WAITING_S1
+  // Legacy flat fields — usados por SymbolCard para WAITING_S1
   rsi15m?: number;
   rsiDelta?: number;
   rsi1h?: number;

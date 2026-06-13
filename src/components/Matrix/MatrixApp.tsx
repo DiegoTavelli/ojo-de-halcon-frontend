@@ -71,7 +71,6 @@ function buildSlides(sym: {
       // Fallback al slide IC si el motor no envía el contexto del swing (ej: estado persistido)
       rsi1hAtSignal: sym.swing.rsi1hAtSignal ?? sym.signal?.rsi1h,
       s1AtSignal: sym.swing.s1AtSignal ?? sym.signal?.s1,
-      mecC: sym.swing.mecC,
       entry,
     });
   }

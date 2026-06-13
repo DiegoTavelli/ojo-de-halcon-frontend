@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import type { SymbolState, CardSlide, SlideIcSignal, SlideFailureSwing, SlideVeto, MecCDisplay } from './types';
+import type { SymbolState, CardSlide, SlideIcSignal, SlideFailureSwing, SlideVeto } from './types';
 
 // ─── Phase theme ─────────────────────────────────────────────────────────────
 
@@ -105,46 +105,9 @@ function SlideSignal({ slide, direction }: { slide: SlideIcSignal; direction?: s
         {slide.freshGateBlocked && <span style={{ fontSize: 9, color: '#60a5fa' }}>🚪 FG</span>}
       </div>
 
-      {/* Mecanismo B — badge destacado, sin barras IC */}
-      {slide.mechanism === 'MECHANISM_B' ? (
-        <div style={{ marginBottom: 14 }}>
-          <div style={{
-            display: 'flex', alignItems: 'center', gap: 8,
-            padding: '8px 12px', borderRadius: 6,
-            background: 'rgba(139,92,246,0.08)', border: '1px solid rgba(139,92,246,0.25)',
-          }}>
-            <span style={{ fontSize: 13 }}>⚡</span>
-            <div>
-              <div style={{ fontSize: 11, fontWeight: 700, fontFamily: 'monospace', color: '#a78bfa', letterSpacing: '0.05em' }}>
-                MECANISMO B
-              </div>
-              <div style={{ fontSize: 9, color: '#6d28d9', fontFamily: 'monospace', marginTop: 2 }}>
-                pico simultáneo RSI 1h live + RSI 15m
-              </div>
-            </div>
-          </div>
-        </div>
-      ) : slide.mechanism === 'WEAK_RECOVERY' ? (
-        <div style={{ marginBottom: 14 }}>
-          <div style={{
-            display: 'flex', alignItems: 'center', gap: 8,
-            padding: '8px 12px', borderRadius: 6,
-            background: 'rgba(20,184,166,0.08)', border: '1px solid rgba(20,184,166,0.25)',
-          }}>
-            <span style={{ fontSize: 13 }}>🔄</span>
-            <div>
-              <div style={{ fontSize: 11, fontWeight: 700, fontFamily: 'monospace', color: '#2dd4bf', letterSpacing: '0.05em' }}>
-                WEAK RECOVERY
-              </div>
-              <div style={{ fontSize: 9, color: '#0d9488', fontFamily: 'monospace', marginTop: 2 }}>
-                Cardwell — recuperación débil post-M1
-              </div>
-            </div>
-          </div>
-        </div>
-      ) : (
-        <>
-          {/* Mechanism badge (antes de Lupa) — solo para señales A */}
+      {/* IC bars + optional mechanism badge */}
+      <>
+        {/* Mechanism badge (antes de Lupa) */}
           {slide.mechanism && !slide.lupa && (
             <div style={{ marginBottom: 10 }}>
               <span style={{ fontSize: 9, fontFamily: 'monospace', color: '#fbbf24', padding: '1px 6px', borderRadius: 3, background: 'rgba(251,191,36,0.08)', border: '1px solid rgba(251,191,36,0.2)' }}>
@@ -172,8 +135,7 @@ function SlideSignal({ slide, direction }: { slide: SlideIcSignal; direction?: s
               <Bar value={slide.icir} max={4} color="#818cf8" />
             </div>
           </div>
-        </>
-      )}
+      </>
 
       {/* RSI 1h */}
       {slide.rsi1h != null && (
@@ -228,77 +190,34 @@ function SlideSignal({ slide, direction }: { slide: SlideIcSignal; direction?: s
   );
 }
 
-function fmtMs(ms: number): string {
-  const h = Math.floor(ms / 3_600_000);
-  const m = Math.floor((ms % 3_600_000) / 60_000);
-  if (h > 0) return `${h}h${m > 0 ? `${m}m` : ''}`;
-  return `${m}m`;
-}
-
-function MecCBadge({ mecC }: { mecC: MecCDisplay }) {
-  const timeLeft = mecC.expiresAt - Date.now();
-  if (timeLeft <= 0) return null;
-  return (
-    <div style={{
-      marginTop: 8, padding: '6px 10px', borderRadius: 6,
-      background: mecC.dropValidated ? 'rgba(20,184,166,0.1)' : 'rgba(251,191,36,0.07)',
-      border: `1px solid ${mecC.dropValidated ? 'rgba(20,184,166,0.3)' : 'rgba(251,191,36,0.2)'}`,
-    }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 3 }}>
-        <span style={{ fontSize: 10 }}>🔄</span>
-        <span style={{ fontSize: 10, fontWeight: 700, fontFamily: 'monospace', color: mecC.dropValidated ? '#2dd4bf' : '#fbbf24' }}>
-          Mec C {mecC.dropValidated ? '— drop ✓' : '— esperando drop'}
-        </span>
-        <span style={{ fontSize: 9, color: '#475569', fontFamily: 'monospace', marginLeft: 'auto' }}>
-          vence {fmtMs(timeLeft)}
-        </span>
-      </div>
-      <div style={{ display: 'flex', gap: 12 }}>
-        <span style={{ fontSize: 9, color: '#64748b', fontFamily: 'monospace' }}>
-          Peak1: <span style={{ color: '#94a3b8' }}>{mecC.peakRsi.toFixed(1)}</span>
-        </span>
-        <span style={{ fontSize: 9, color: '#64748b', fontFamily: 'monospace' }}>
-          drop min: <span style={{ color: mecC.dropValidated ? '#2dd4bf' : '#f87171' }}>{mecC.dropMin.toFixed(1)}</span>
-        </span>
-        <span style={{ fontSize: 9, color: '#64748b', fontFamily: 'monospace' }}>
-          hace {fmtMs(mecC.ageMs)}
-        </span>
-      </div>
-    </div>
-  );
-}
-
 function RsiProgress({ slide, direction }: { slide: SlideFailureSwing; direction?: string }) {
   const rsi = slide.currentRsi!;
   const prev = slide.prevRsi;
   const isShort = direction !== 'LONG';
-  // Thresholds from motor context (passed via rsi1hAtSignal + s1AtSignal)
-  const rsi1h = slide.rsi1hAtSignal;
   const s1 = slide.s1AtSignal;
-  const thresholdA = isShort ? 60 : 40;
-  const thresholdB = isShort ? 55 : 45;
-  const rsi1hGateOk = rsi1h != null && (isShort ? rsi1h <= 55 : rsi1h >= 45);
-  const s1GateOk = s1 != null && (isShort ? (s1 === 'BEAR' || s1 === 'NEUTRAL') : (s1 === 'BULL' || s1 === 'NEUTRAL'));
-  const mecBEligible = rsi1hGateOk && s1GateOk;
-  // Bar uses the lower threshold if B is possible, else A
-  const barThreshold = mecBEligible ? thresholdB : thresholdA;
-  const delta = prev != null ? rsi - prev : null;
-  const rising = delta != null ? delta > 0 : null;
-  const pct = isShort
-    ? Math.min(rsi / barThreshold, 1) * 100
-    : Math.min((100 - rsi) / (100 - barThreshold), 1) * 100;
-  const inZoneA = isShort ? rsi >= thresholdA : rsi <= thresholdA;
-  const inZoneB = mecBEligible && (isShort ? (rsi >= thresholdB && rsi < thresholdA) : (rsi <= thresholdB && rsi > thresholdA));
-  const inZone = inZoneA || inZoneB;
-  const distA = isShort ? thresholdA - rsi : rsi - thresholdA;
-  const distB = isShort ? thresholdB - rsi : rsi - thresholdB;
 
-  // Gate failure reason for M1-B
-  const mecBGateReason = !rsi1hGateOk
-    ? `rsi1h ${rsi1h != null ? rsi1h.toFixed(0) : '?'} ${isShort ? '>55' : '<45'}`
-    : !s1GateOk
-      ? `S1 ${s1 ?? '?'}`
-      : null;
+  // M1-A: RSI >= 60 (SHORT) / <= 40 (LONG)
+  const thresholdA = isShort ? 60 : 40;
+  // CIMA zone: [48, 60) SHORT / (40, 52] LONG — requires matching S1
+  const cimaLow  = isShort ? 48 : 40;
+  const cimaHigh = isShort ? 60 : 52;
+  const cimaS1Ok = s1 != null && (isShort ? s1 === 'BEAR' : s1 === 'BULL');
+
+  const inZoneA    = isShort ? rsi >= thresholdA : rsi <= thresholdA;
+  const inZoneCima = cimaS1Ok && !inZoneA && (isShort ? (rsi >= cimaLow && rsi < cimaHigh) : (rsi > cimaLow && rsi <= cimaHigh));
+  const inZone     = inZoneA || inZoneCima;
+
+  const distA    = isShort ? thresholdA - rsi : rsi - thresholdA;
+  const distCima = isShort ? cimaLow - rsi : rsi - cimaHigh;
+
+  const delta  = prev != null ? rsi - prev : null;
+  const rising = delta != null ? delta > 0 : null;
+
+  // Progress bar: aim for the closer active threshold
+  const barTarget = (!inZoneA && cimaS1Ok) ? (isShort ? cimaLow : cimaHigh) : thresholdA;
+  const pct = isShort
+    ? Math.min(rsi / barTarget, 1) * 100
+    : Math.min((100 - rsi) / (100 - barTarget), 1) * 100;
 
   return (
     <div style={{ marginBottom: 8 }}>
@@ -315,41 +234,44 @@ function RsiProgress({ slide, direction }: { slide: SlideFailureSwing; direction
       <div style={{ height: 4, background: '#1e293b', borderRadius: 99, overflow: 'hidden', marginBottom: 5 }}>
         <div style={{ height: '100%', width: `${pct}%`, background: inZone ? '#4ade80' : '#fbbf24', borderRadius: 99, transition: 'width 0.4s' }} />
       </div>
-      {/* Mechanism distance rows */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginTop: 2 }}>
-        {/* M1-A */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <span style={{ fontSize: 9, color: '#334155', fontFamily: 'monospace' }}>RSI 15m</span>
-          {inZoneA ? (
-            <span style={{ fontSize: 11, fontWeight: 700, color: '#4ade80', fontFamily: 'monospace' }}>zona M1-A ✓</span>
-          ) : (
-            <span style={{ fontSize: 11, fontFamily: 'monospace', color: '#94a3b8' }}>
-              <span style={{ fontWeight: 700 }}>{distA.toFixed(1)}pp</span>
-              {' → '}
-              <span style={{ color: '#e2e8f0', fontWeight: 700 }}>M1-A</span>
-            </span>
-          )}
-        </div>
-        {/* M1-B — eligible o bloqueado */}
-        {mecBEligible && !inZoneA ? (
-          <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center' }}>
-            {inZoneB ? (
-              <span style={{ fontSize: 11, fontWeight: 700, color: '#4ade80', fontFamily: 'monospace' }}>zona M1-B ✓</span>
+        {/* M1-A row — hidden when CIMA already fired (entry.mechanism = CIMA) */}
+        {!inZoneCima && (
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <span style={{ fontSize: 9, color: '#334155', fontFamily: 'monospace' }}>RSI 15m</span>
+            {inZoneA ? (
+              <span style={{ fontSize: 11, fontWeight: 700, color: '#4ade80', fontFamily: 'monospace' }}>zona M1-A ✓</span>
             ) : (
-              <span style={{ fontSize: 11, fontFamily: 'monospace', color: '#a78bfa' }}>
-                <span style={{ fontWeight: 700 }}>{distB.toFixed(1)}pp</span>
+              <span style={{ fontSize: 11, fontFamily: 'monospace', color: '#94a3b8' }}>
+                <span style={{ fontWeight: 700 }}>{distA.toFixed(1)}pp</span>
                 {' → '}
-                <span style={{ color: '#c4b5fd', fontWeight: 700 }}>M1-B</span>
+                <span style={{ color: '#e2e8f0', fontWeight: 700 }}>M1-A</span>
               </span>
             )}
           </div>
-        ) : mecBGateReason ? (
+        )}
+        {/* CIMA row — shown when S1 gate allows and not in M1-A zone */}
+        {cimaS1Ok && !inZoneA && (
+          <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center' }}>
+            {inZoneCima ? (
+              <span style={{ fontSize: 11, fontWeight: 700, color: '#4ade80', fontFamily: 'monospace' }}>zona CIMA ✓</span>
+            ) : (
+              <span style={{ fontSize: 11, fontFamily: 'monospace', color: '#2dd4bf' }}>
+                <span style={{ fontWeight: 700 }}>{Math.max(0, distCima).toFixed(1)}pp</span>
+                {' → '}
+                <span style={{ color: '#5eead4', fontWeight: 700 }}>CIMA</span>
+              </span>
+            )}
+          </div>
+        )}
+        {/* S1 gate note when CIMA not eligible */}
+        {!cimaS1Ok && s1 != null && !inZoneA && (
           <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
             <span style={{ fontSize: 9, color: '#374151', fontFamily: 'monospace' }}>
-              M1-B bloq: {mecBGateReason}
+              CIMA bloq: S1 {s1}
             </span>
           </div>
-        ) : null}
+        )}
       </div>
     </div>
   );
@@ -402,34 +324,40 @@ function SlideSwing({ slide, direction }: { slide: SlideFailureSwing; direction?
         </div>
       )}
 
-      {/* Mec C — PeakMemory activo */}
-      {slide.mecC && <MecCBadge mecC={slide.mecC} />}
-
       {/* Entry mechanism section */}
       {slide.entry && (
         <>
           <Divider label={slide.entry.mechanism} />
-          {slide.entry.scoreTotal != null ? (
+          {slide.entry.score != null ? (
             <>
-              <div style={{ display: 'flex', gap: 8, marginBottom: 10 }}>
-                <div style={{ flex: 1, textAlign: 'center', background: '#0f1117', borderRadius: 6, padding: '6px 4px' }}>
-                  <div style={{ fontSize: 8, color: '#475569', marginBottom: 2 }}>A</div>
-                  <div style={{ fontSize: 14, fontFamily: 'monospace', fontWeight: 700, color: '#38bdf8' }}>
-                    {slide.entry.scoreA ?? '—'}
+              <div style={{ display: 'flex', gap: 8, marginBottom: 10, alignItems: 'center' }}>
+                {/* Mechanism badge */}
+                <div style={{
+                  padding: '4px 10px', borderRadius: 6,
+                  background: slide.entry.mechanism === 'CIMA' ? 'rgba(20,184,166,0.1)' : 'rgba(56,189,248,0.1)',
+                  border: `1px solid ${slide.entry.mechanism === 'CIMA' ? 'rgba(20,184,166,0.3)' : 'rgba(56,189,248,0.25)'}`,
+                }}>
+                  <div style={{ fontSize: 9, color: '#475569', marginBottom: 1 }}>mecanismo</div>
+                  <div style={{ fontSize: 12, fontFamily: 'monospace', fontWeight: 700, color: slide.entry.mechanism === 'CIMA' ? '#2dd4bf' : '#38bdf8' }}>
+                    {slide.entry.mechanism}
                   </div>
                 </div>
-                <div style={{ flex: 1, textAlign: 'center', background: '#0f1117', borderRadius: 6, padding: '6px 4px' }}>
-                  <div style={{ fontSize: 8, color: '#475569', marginBottom: 2 }}>B</div>
-                  <div style={{ fontSize: 14, fontFamily: 'monospace', fontWeight: 700, color: '#818cf8' }}>
-                    {slide.entry.scoreB ?? '—'}
+                {/* Score box */}
+                <div style={{ flex: 1, textAlign: 'center', background: '#0f1117', borderRadius: 6, padding: '6px 4px', border: '1px solid rgba(34,211,238,0.15)' }}>
+                  <div style={{ fontSize: 8, color: '#475569', marginBottom: 2 }}>score</div>
+                  <div style={{ fontSize: 14, fontFamily: 'monospace', fontWeight: 700, color: (slide.entry.score >= (slide.entry.scoreMax ?? 8) * 0.75) ? '#22d3ee' : '#fbbf24' }}>
+                    {slide.entry.score}<span style={{ fontSize: 9, color: '#334155' }}>/{slide.entry.scoreMax ?? 8}</span>
                   </div>
                 </div>
-                <div style={{ flex: 1, textAlign: 'center', background: '#0f1117', borderRadius: 6, padding: '6px 4px', border: '1px solid rgba(34,211,238,0.2)' }}>
-                  <div style={{ fontSize: 8, color: '#475569', marginBottom: 2 }}>TOTAL</div>
-                  <div style={{ fontSize: 14, fontFamily: 'monospace', fontWeight: 700, color: slide.entry.scoreTotal >= 7 ? '#22d3ee' : '#fbbf24' }}>
-                    {slide.entry.scoreTotal}<span style={{ fontSize: 9, color: '#334155' }}>/9</span>
+                {/* Kelly % */}
+                {slide.entry.capitalRatio != null && (
+                  <div style={{ textAlign: 'center', background: '#0f1117', borderRadius: 6, padding: '6px 8px' }}>
+                    <div style={{ fontSize: 8, color: '#475569', marginBottom: 2 }}>Kelly</div>
+                    <div style={{ fontSize: 12, fontFamily: 'monospace', fontWeight: 700, color: '#94a3b8' }}>
+                      {Math.round(slide.entry.capitalRatio * 100)}%
+                    </div>
                   </div>
-                </div>
+                )}
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 8, marginTop: 4 }}>
                 {slide.entry.rsi1m != null && (
