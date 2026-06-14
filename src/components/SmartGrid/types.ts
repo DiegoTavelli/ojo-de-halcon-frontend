@@ -79,5 +79,16 @@ export interface EpisodeRecord {
   closePrice: number;
 }
 
+// ─── Eventos del grid (espeja SgGridEvent del motor) ─────────────────────────
+
+export type GridEventType = 'FILL' | 'ROUND_TRIP' | 'REPLENISH' | 'REANCHOR' | 'STOP_HIT';
+
+export type GridEvent =
+  | { ts: number; sym: string; event: 'FILL'; side: 'BUY' | 'SELL'; price: number; qty: number }
+  | { ts: number; sym: string; event: 'ROUND_TRIP'; buyPrice: number; sellPrice: number; pnlUSD: number; roundTripN: number }
+  | { ts: number; sym: string; event: 'REPLENISH'; buyPrice: number; sellPrice: number; newBuyId: string | null; newSellId: string | null }
+  | { ts: number; sym: string; event: 'REANCHOR'; dir: 'UP' | 'DOWN'; oldCenter: number; newCenter: number }
+  | { ts: number; sym: string; event: 'STOP_HIT'; stopPrice: number };
+
 // Sección activa del navbar
-export type NavSection = 'grids' | 'orders' | 'pool';
+export type NavSection = 'grids' | 'orders' | 'pool' | 'events';
