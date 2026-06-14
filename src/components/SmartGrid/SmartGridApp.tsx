@@ -1,8 +1,9 @@
 import { useState, useEffect, useCallback } from 'react';
-import type { SymbolState, PoolState, EpisodeRecord, NavSection, ApiResponse } from './types';
+import type { SymbolState, PoolState, EpisodeRecord, NavSection, ApiResponse, GridEvent } from './types';
 import GridCard from './GridCard';
 import OrdersPanel from './OrdersPanel';
 import PoolPanel from './PoolPanel';
+import EventsPanel from './EventsPanel';
 
 const MOTOR_BASE_URL = 'http://localhost:7331';
 const POLL_MS = 15_000;
@@ -38,6 +39,7 @@ export default function SmartGridApp() {
   const [symbols, setSymbols]       = useState<SymbolState[]>([]);
   const [pool, setPool]             = useState<PoolState | null>(null);
   const [episodes, setEpisodes]     = useState<EpisodeRecord[]>([]);
+  const [events, setEvents]         = useState<GridEvent[]>([]);
   const [section, setSection]       = useState<NavSection>('grids');
   const [selected, setSelected]     = useState<string | null>(null);
   const [lastUpdate, setLastUpdate] = useState<number>(0);
@@ -45,17 +47,20 @@ export default function SmartGridApp() {
 
   const fetchData = useCallback(async () => {
     try {
-      const [stateRes, histRes] = await Promise.all([
+      const [stateRes, histRes, eventsRes] = await Promise.all([
         fetch(`${MOTOR_BASE_URL}/smart-grid/state`),
         fetch(`${MOTOR_BASE_URL}/smart-grid/history`),
+        fetch(`${MOTOR_BASE_URL}/smart-grid/events`),
       ]);
       if (!stateRes.ok) throw new Error(`HTTP ${stateRes.status}`);
       const data: ApiResponse = await stateRes.json();
       const hist: EpisodeRecord[] = histRes.ok ? await histRes.json() : [];
+      const evs: GridEvent[] = eventsRes.ok ? await eventsRes.json() : [];
 
       setSymbols(sortStates(Object.values(data.symbols)));
       setPool(data.pool);
       setEpisodes(hist);
+      setEvents(evs);
       setLastUpdate(Date.now());
       setError(null);
     } catch (e) {
@@ -91,7 +96,7 @@ export default function SmartGridApp() {
           ⬡ Smart Grid
         </div>
 
-        {(['grids', 'orders', 'pool'] as NavSection[]).map((sec) => (
+        {(['grids', 'orders', 'pool', 'events'] as NavSection[]).map((sec) => (
           <button
             key={sec}
             onClick={() => setSection(sec)}
@@ -104,7 +109,7 @@ export default function SmartGridApp() {
               transition: 'color 0.15s',
             }}
           >
-            {sec === 'grids' ? 'Grids' : sec === 'orders' ? 'Órdenes' : 'Pool'}
+            {sec === 'grids' ? 'Grids' : sec === 'orders' ? 'Órdenes' : sec === 'pool' ? 'Pool' : `Eventos${events.length ? ` (${events.length})` : ''}`}
           </button>
         ))}
 
@@ -188,6 +193,14 @@ export default function SmartGridApp() {
         {/* Vista 3 — Pool + historial */}
         {section === 'pool' && pool && (
           <PoolPanel pool={pool} episodes={episodes} />
+        )}
+
+        {/* Vista 4 — Eventos del día (FILL, ROUND_TRIP, REPLENISH…) */}
+        {section === 'events' && (
+          <EventsPanel
+            events={events}
+            symbols={symbols.filter((s) => s.state !== 'IDLE').map((s) => s.symbol)}
+          />
         )}
       </div>
     </div>
