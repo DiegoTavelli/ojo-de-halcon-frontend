@@ -15,7 +15,7 @@ interface MatrixTrade {
   tpPrice: number;
   slPrice: number;
   exitPrice: number;
-  result: 'TP' | 'SL';
+  result: 'TP' | 'SL' | 'LOCK';
   bars: number;
   pnlPct: number;
   icSignal: {
@@ -140,8 +140,8 @@ function buildLupaText(t: MatrixTrade): string {
 
 function buildResultText(t: MatrixTrade): string {
   const fs = t.failureSwing;
-  const ico = t.result === 'TP' ? '✅' : '❌';
-  const resultStr = t.result === 'TP' ? 'TP ALCANZADO' : 'SL EJECUTADO';
+  const ico = t.result === 'TP' ? '✅' : t.result === 'LOCK' ? '🔒' : '❌';
+  const resultStr = t.result === 'TP' ? 'TP ALCANZADO' : t.result === 'LOCK' ? 'LOCK — GANANCIA PARCIAL' : 'SL EJECUTADO';
   const pnlSign = t.pnlPct >= 0 ? '+' : '';
   return [
     `[FAILURE SWING → ENTRADA]`,
@@ -171,7 +171,7 @@ function showTrade(idx: number) {
   const navLabel = document.getElementById('nav-label')!;
   const navDate  = document.getElementById('nav-date')!;
   const dirColor = t.direction === 'SHORT' ? 'text-cyan-400' : 'text-emerald-400';
-  const resColor = t.result === 'TP' ? 'text-emerald-400' : 'text-red-400';
+  const resColor = t.result === 'TP' ? 'text-emerald-400' : t.result === 'LOCK' ? 'text-yellow-400' : 'text-red-400';
   const pnlSign  = t.pnlPct >= 0 ? '+' : '';
   navLabel.innerHTML =
     `<span class="font-bold text-gray-300">#${t.id}</span> ` +
@@ -187,7 +187,7 @@ function showTrade(idx: number) {
   document.getElementById('console-result')!.textContent = buildResultText(t);
 
   const resDot = document.getElementById('result-dot')!;
-  resDot.className = `w-2 h-2 rounded-full ${t.result === 'TP' ? 'bg-emerald-400' : 'bg-red-400'}`;
+  resDot.className = `w-2 h-2 rounded-full ${t.result === 'TP' ? 'bg-emerald-400' : t.result === 'LOCK' ? 'bg-yellow-400' : 'bg-red-400'}`;
 
   if (chart) {
     const entryS = Math.floor(t.entryTs / 1000);
@@ -234,14 +234,16 @@ function buildMarkers(trades: MatrixTrade[]) {
     if (isShort) markersShortEntry.push(entryM);
     else         markersLongEntry.push(entryM);
 
+    const exitColor = t.result === 'TP' ? '#34d399' : t.result === 'LOCK' ? '#facc15' : '#ef5350';
     const exitM: LightweightCharts.SeriesMarker<LightweightCharts.Time> = {
       time: exitS,
       position: isShort ? 'belowBar' : 'aboveBar',
-      color: t.result === 'TP' ? '#34d399' : '#ef5350',
+      color: exitColor,
       shape: 'circle',
       text: `#${t.id} ${t.result} $${t.exitPrice.toFixed(2)} (${t.pnlPct >= 0 ? '+' : ''}${t.pnlPct.toFixed(2)}%)`,
     };
     if (t.result === 'TP') markersTP.push(exitM);
+    else if (t.result === 'LOCK') markersTP.push(exitM);  // LOCK en capa TP (ganancia)
     else                   markersSL.push(exitM);
   }
 }
@@ -290,8 +292,9 @@ function updateStatsBar(trades: MatrixTrade[]) {
   bar.style.display = 'flex';
 
   const nTP   = trades.filter(t => t.result === 'TP').length;
+  const nLOCK = trades.filter(t => t.result === 'LOCK').length;
   const nSL   = trades.filter(t => t.result === 'SL').length;
-  const wr    = (nTP / trades.length * 100).toFixed(1);
+  const wr    = ((nTP + nLOCK) / trades.length * 100).toFixed(1);  // LOCK = ganancia
   const nIS   = trades.filter(t => t.isOos === 'IS').length;
   const nOOS  = trades.filter(t => t.isOos === 'OOS').length;
   const nS    = trades.filter(t => t.direction === 'SHORT').length;
@@ -309,7 +312,7 @@ function updateStatsBar(trades: MatrixTrade[]) {
   bar.innerHTML = `
     <span class="text-gray-500 text-xs uppercase tracking-wide self-center">IC Matrix</span>
     <span>📊 <b>${trades.length}</b> trades · WR <b class="${wrColor}">${wr}%</b></span>
-    <span class="text-gray-500 text-xs">TP <b class="text-emerald-400">${nTP}</b> · SL <b class="text-red-400">${nSL}</b></span>
+    <span class="text-gray-500 text-xs">TP <b class="text-emerald-400">${nTP}</b> · 🔒 <b class="text-yellow-400">${nLOCK}</b> · SL <b class="text-red-400">${nSL}</b></span>
     <span class="text-gray-600">│</span>
     <span class="text-cyan-400">↓ SHORT <b>${nS}</b> · WR ${wrS}%</span>
     <span class="text-emerald-400">↑ LONG <b>${nL}</b> · WR ${wrL}%</span>
@@ -351,7 +354,7 @@ function buildTable(trades: MatrixTrade[]) {
       { field: 'exitPrice',  headerName: 'P.Salida',  width: 110,
         valueFormatter: (p: any) => `$${(p.value as number)?.toFixed(3)}` },
       { field: 'result',     headerName: 'Resultado', width: 95,
-        cellStyle: (p: any) => ({ color: p.value === 'TP' ? '#34d399' : '#f87171' }) },
+        cellStyle: (p: any) => ({ color: p.value === 'TP' ? '#34d399' : p.value === 'LOCK' ? '#facc15' : '#f87171' }) },
       { field: 'pnlPct',     headerName: 'PnL %',     width: 90,  sortable: true,
         valueFormatter: (p: any) => {
           const v = p.value as number;
