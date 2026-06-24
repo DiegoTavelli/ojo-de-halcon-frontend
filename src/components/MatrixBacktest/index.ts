@@ -301,12 +301,13 @@ function updateStatsBar(trades: MatrixTrade[]) {
   const nL    = trades.filter(t => t.direction === 'LONG').length;
   const nA    = trades.filter(t => (t.mechanism ?? 'M1A') === 'M1A').length;
   const nB    = trades.filter(t => t.mechanism === 'CIMA').length;
-  const wrS   = nS ? (trades.filter(t => t.direction === 'SHORT' && t.result === 'TP').length / nS * 100).toFixed(0) : '—';
-  const wrL   = nL ? (trades.filter(t => t.direction === 'LONG'  && t.result === 'TP').length / nL * 100).toFixed(0) : '—';
-  const wrIS  = nIS  ? (trades.filter(t => t.isOos === 'IS'  && t.result === 'TP').length / nIS  * 100).toFixed(0) : '—';
-  const wrOOS = nOOS ? (trades.filter(t => t.isOos === 'OOS' && t.result === 'TP').length / nOOS * 100).toFixed(0) : '—';
-  const wrA   = nA ? (trades.filter(t => (t.mechanism ?? 'M1A') === 'M1A' && t.result === 'TP').length / nA * 100).toFixed(0) : '—';
-  const wrB   = nB ? (trades.filter(t => t.mechanism === 'CIMA' && t.result === 'TP').length / nB * 100).toFixed(0) : '—';
+  const isWin = (t: MatrixTrade) => t.result === 'TP' || t.result === 'LOCK';
+  const wrS   = nS ? (trades.filter(t => t.direction === 'SHORT' && isWin(t)).length / nS * 100).toFixed(0) : '—';
+  const wrL   = nL ? (trades.filter(t => t.direction === 'LONG'  && isWin(t)).length / nL * 100).toFixed(0) : '—';
+  const wrIS  = nIS  ? (trades.filter(t => t.isOos === 'IS'  && isWin(t)).length / nIS  * 100).toFixed(0) : '—';
+  const wrOOS = nOOS ? (trades.filter(t => t.isOos === 'OOS' && isWin(t)).length / nOOS * 100).toFixed(0) : '—';
+  const wrA   = nA ? (trades.filter(t => (t.mechanism ?? 'M1A') === 'M1A' && isWin(t)).length / nA * 100).toFixed(0) : '—';
+  const wrB   = nB ? (trades.filter(t => t.mechanism === 'CIMA' && isWin(t)).length / nB * 100).toFixed(0) : '—';
   const wrColor = +wr >= 65 ? 'text-emerald-400' : +wr >= 50 ? 'text-yellow-400' : 'text-red-400';
 
   bar.innerHTML = `
