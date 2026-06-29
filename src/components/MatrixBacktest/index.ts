@@ -28,6 +28,8 @@ interface MatrixTrade {
     rsiScore: number; peakScore: number; timingScore: number;
     slopeScore: number; wickScore: number; rsi4hScore: number;
     macdComboA: number; peakFlipPenalty: number;
+    anchorFired?: boolean; tierLabel?: string; capitalRatio?: number;
+    rsi1hNorm?: number; breakdown?: string;
   };
   failureSwing: { m1Rsi: number; m1Price: number; m1Ts: number; };
 }
@@ -115,27 +117,34 @@ function buildSignalText(t: MatrixTrade): string {
 
 function buildLupaText(t: MatrixTrade): string {
   const l = t.lupa;
-  const boostedStr = l.boosted
-    ? `BOOST +2 activo (rsi1h ${l.rsi1h.toFixed(1)} ${t.direction === 'SHORT' ? '<' : '>'} ${t.direction === 'SHORT' ? '55' : '45'})`
-    : '';
-  const passStr = l.score >= l.threshold ? '✅ PASA' : '❌ NO PASA';
+
+  if (t.mechanism === 'CIMA') {
+    const passStr = l.score >= l.threshold ? '✅ PASA' : '❌ NO PASA';
+    return [
+      `[LUPA:CIMA]  Score ${l.score} / umbral ${l.threshold}  ${passStr}`,
+      l.boosted ? `⚡ PREMIUM (score≥4)` : '',
+      ``,
+      `  ${l.breakdown ?? '—'}`,
+      `  ─────────────────`,
+      `  Total          :  ${l.score}`,
+      ``,
+      `RSI 1h al signal : ${l.rsi1h.toFixed(1)}`,
+    ].filter(s => s !== '').join('\n');
+  }
+
+  // M1A — gate hermético: ANCHOR (tier 1-4) o VAV_RESCUE (rsi1hNorm≤40)
+  const anchorStr = l.anchorFired
+    ? `✅ ANCHOR (drop acumulado ≤2 velas)`
+    : `⚠️ VAV_RESCUE (drop 1 vela, rsi1hNorm≤40)`;
   return [
-    `[LUPA:v3]  Score ${l.score} / umbral ${l.threshold}  ${passStr}`,
-    boostedStr ? `⚡ ${boostedStr}` : '',
+    `[LUPA:M1A]  ${anchorStr}`,
     ``,
-    `  RSI height     : +${l.rsiScore}`,
-    `  Peak count     : +${l.peakScore}`,
-    `  Timing         : +${l.timingScore}`,
-    `  RSI slope 3b   : +${l.slopeScore}`,
-    `  Wick ratio     : +${l.wickScore}`,
-    `  RSI 4h dir     : +${l.rsi4hScore}`,
-    `  MACD combo A   : +${l.macdComboA}`,
-    `  Peak flip pen  : ${l.peakFlipPenalty > 0 ? '-' : ''}${l.peakFlipPenalty}`,
-    `  ─────────────────`,
-    `  Total          :  ${l.score}`,
+    `  Tier           : ${l.tierLabel ?? '—'}`,
+    `  capitalRatio   : ${l.capitalRatio?.toFixed(2) ?? '—'}`,
+    `  rsi1hNorm      : ${l.rsi1hNorm?.toFixed(1) ?? '—'}`,
     ``,
     `RSI 1h al signal : ${l.rsi1h.toFixed(1)}`,
-  ].filter(s => s !== undefined).join('\n');
+  ].join('\n');
 }
 
 function buildResultText(t: MatrixTrade): string {
@@ -488,7 +497,7 @@ async function loadSymbol(symbol: string) {
       candlesRes.text(),
     ]);
 
-    const wins = data.trades.filter(t => t.result === 'TP').length;
+    const wins = data.trades.filter(t => t.result === 'TP' || t.result === 'LOCK').length;
     const wr   = data.trades.length ? (wins / data.trades.length * 100).toFixed(1) : '0';
     dot.className   = 'w-2 h-2 rounded-full bg-emerald-400';
     label.textContent = `${symbol} · ${data.trades.length} trades · WR ${wr}%`;
