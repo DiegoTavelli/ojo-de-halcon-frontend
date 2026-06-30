@@ -7,8 +7,8 @@
   <div class="flex items-center gap-2 mb-3 flex-wrap">
     <select id="symbol-select"
       class="px-3 py-2 rounded-lg font-semibold text-sm bg-gray-800 border border-gray-600 text-indigo-300 cursor-pointer focus:outline-none focus:border-indigo-500">
-      <option value="SOLUSDT">SOL / USDT</option>
       <option value="ETHUSDT">ETH / USDT</option>
+      <option value="SOLUSDT">SOL / USDT</option>
       <option value="XRPUSDT">XRP / USDT</option>
       <option value="ADAUSDT">ADA / USDT</option>
       <option value="AVAXUSDT">AVAX / USDT</option>
@@ -63,10 +63,29 @@
     <button data-filter="MECH_B" class="filter-btn px-3 py-1 rounded text-xs font-semibold border border-purple-900 bg-gray-800 text-purple-400 transition-all">CIMA</button>
   </div>
 
-  <!-- Chart full width -->
-  <div id="chart-container" class="w-full rounded-lg overflow-hidden shadow-2xl bg-[#1a1e26] mb-2" style="height: 62vh">
+  <!-- Toggle temporalidad -->
+  <div class="flex items-center gap-2 mb-1.5 px-1">
+    <button id="tf-15m" data-active="1"
+      class="tf-btn px-3 py-1 rounded text-xs font-semibold border transition-all">
+      15m · Panorámica
+    </button>
+    <button id="tf-1m" data-active="0"
+      class="tf-btn px-3 py-1 rounded text-xs font-semibold border transition-all">
+      1m · Trigger real
+    </button>
+    <span id="chart-1m-outcome" class="text-xs font-mono font-semibold ml-2"></span>
+    <span id="chart-1m-fill"    class="text-xs font-mono text-gray-400"></span>
+  </div>
+
+  <!-- Chart full width — alterna entre vista 15m (panorámica) y 1m (trigger real del trade) -->
+  <div id="chart-container" class="w-full rounded-lg shadow-2xl bg-[#1a1e26] mb-2 relative" style="height: 62vh; overflow: hidden">
     <div id="chart-placeholder" class="flex items-center justify-center h-full text-gray-500 text-sm">
       Seleccioná un símbolo para cargar el chart
+    </div>
+    <!-- Leyenda RSI crosshair — visible solo en vista 1m -->
+    <div id="rsi-crosshair-legend"
+      class="hidden absolute left-2 pointer-events-none z-10 font-mono text-xs leading-tight px-2 py-1 rounded"
+      style="background: rgba(13,17,23,0.82); bottom: 128px">
     </div>
   </div>
 
@@ -74,13 +93,29 @@
   <div id="stats-bar" class="hidden flex-wrap gap-5 mb-3 text-xs text-gray-400 bg-gray-800 rounded-lg px-4 py-2.5 font-mono"></div>
 
   <!-- Navigator -->
-  <div id="trade-nav" class="bg-gray-800 rounded-lg px-3 py-2 items-center justify-between mb-3" style="display:none">
-    <button id="nav-prev" class="px-3 py-1 rounded bg-gray-700 hover:bg-gray-600 text-gray-300 text-sm font-mono transition-all">‹</button>
-    <div class="text-center flex-1 px-2">
-      <div id="nav-label" class="text-xs font-mono text-gray-300"></div>
-      <div id="nav-date"  class="text-xs text-gray-500 mt-0.5"></div>
+  <div id="trade-nav" class="bg-gray-800 rounded-lg px-3 py-2 items-center gap-2 mb-3" style="display:none">
+    <!-- Izquierda: flechas + jump pegados -->
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button id="nav-prev" class="px-5 py-2 rounded bg-gray-700 hover:bg-gray-600 text-gray-200 text-lg font-mono transition-all select-none">‹</button>
+      <button id="nav-next" class="px-5 py-2 rounded bg-gray-700 hover:bg-gray-600 text-gray-200 text-lg font-mono transition-all select-none">›</button>
+      <span class="text-xs text-gray-600 font-mono ml-1">#</span>
+      <input id="nav-jump"
+        type="number" min="1"
+        class="w-20 px-2 py-1.5 rounded bg-gray-900 border border-gray-600 text-gray-200 text-xs font-mono text-center
+               focus:outline-none focus:border-indigo-500 [appearance:textfield]
+               [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+        placeholder="ir a…" />
+      <button id="nav-jump-btn"
+        class="px-3 py-1.5 rounded bg-indigo-700 hover:bg-indigo-600 text-indigo-100 text-xs font-mono transition-all">
+        ir
+      </button>
     </div>
-    <button id="nav-next" class="px-3 py-1 rounded bg-gray-700 hover:bg-gray-600 text-gray-300 text-sm font-mono transition-all">›</button>
+
+    <!-- Centro: info del trade -->
+    <div class="flex flex-col items-center flex-1 gap-0.5">
+      <div id="nav-label" class="text-xs font-mono text-gray-300"></div>
+      <div id="nav-date"  class="text-xs text-gray-500"></div>
+    </div>
   </div>
 
   <!-- 3 paneles en fila -->
@@ -136,6 +171,16 @@
     color:            rgb(107 114 128) !important;
   }
   [data-filter][data-active="1"] {
+    border-color: rgb(99 102 241) !important;
+    background-color: rgb(30 27 75) !important;
+    color: rgb(165 180 252) !important;
+  }
+  .tf-btn {
+    border-color: rgb(75 85 99);
+    background-color: rgb(31 41 55);
+    color: rgb(156 163 175);
+  }
+  .tf-btn[data-active="1"] {
     border-color: rgb(99 102 241) !important;
     background-color: rgb(30 27 75) !important;
     color: rgb(165 180 252) !important;
