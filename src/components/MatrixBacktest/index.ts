@@ -8,14 +8,14 @@ interface MatrixTrade {
   id: number;
   isOos: 'IS' | 'OOS';
   direction: 'SHORT' | 'LONG';
-  mechanism?: 'A' | 'B';
+  mechanism?: 'M1A' | 'CIMA';
   entryTs: number;
   exitTs: number;
   entryPrice: number;
   tpPrice: number;
   slPrice: number;
   exitPrice: number;
-  result: 'TP' | 'SL';
+  result: 'TP' | 'SL' | 'LOCK';
   bars: number;
   pnlPct: number;
   icSignal: {
@@ -28,6 +28,8 @@ interface MatrixTrade {
     rsiScore: number; peakScore: number; timingScore: number;
     slopeScore: number; wickScore: number; rsi4hScore: number;
     macdComboA: number; peakFlipPenalty: number;
+    anchorFired?: boolean; tierLabel?: string; capitalRatio?: number;
+    rsi1hNorm?: number; breakdown?: string;
   };
   failureSwing: { m1Rsi: number; m1Price: number; m1Ts: number; };
 }
@@ -87,8 +89,8 @@ function applyFilter(): MatrixTrade[] {
     if (activeFilter === 'OOS')    return t.isOos === 'OOS';
     if (activeFilter === 'SHORT')  return t.direction === 'SHORT';
     if (activeFilter === 'LONG')   return t.direction === 'LONG';
-    if (activeFilter === 'MECH_A') return (t.mechanism ?? 'A') === 'A';
-    if (activeFilter === 'MECH_B') return t.mechanism === 'B';
+    if (activeFilter === 'MECH_A') return (t.mechanism ?? 'M1A') === 'M1A';
+    if (activeFilter === 'MECH_B') return t.mechanism === 'CIMA';
     return true;
   }).filter(t => {
     if (!vis['entries-short'] && t.direction === 'SHORT') return false;
@@ -115,33 +117,40 @@ function buildSignalText(t: MatrixTrade): string {
 
 function buildLupaText(t: MatrixTrade): string {
   const l = t.lupa;
-  const boostedStr = l.boosted
-    ? `BOOST +2 activo (rsi1h ${l.rsi1h.toFixed(1)} ${t.direction === 'SHORT' ? '<' : '>'} ${t.direction === 'SHORT' ? '55' : '45'})`
-    : '';
-  const passStr = l.score >= l.threshold ? '✅ PASA' : '❌ NO PASA';
+
+  if (t.mechanism === 'CIMA') {
+    const passStr = l.score >= l.threshold ? '✅ PASA' : '❌ NO PASA';
+    return [
+      `[LUPA:CIMA]  Score ${l.score} / umbral ${l.threshold}  ${passStr}`,
+      l.boosted ? `⚡ PREMIUM (score≥4)` : '',
+      ``,
+      `  ${l.breakdown ?? '—'}`,
+      `  ─────────────────`,
+      `  Total          :  ${l.score}`,
+      ``,
+      `RSI 1h al signal : ${l.rsi1h.toFixed(1)}`,
+    ].filter(s => s !== '').join('\n');
+  }
+
+  // M1A — gate hermético: ANCHOR (tier 1-4) o VAV_RESCUE (rsi1hNorm≤40)
+  const anchorStr = l.anchorFired
+    ? `✅ ANCHOR (drop acumulado ≤2 velas)`
+    : `⚠️ VAV_RESCUE (drop 1 vela, rsi1hNorm≤40)`;
   return [
-    `[LUPA:v3]  Score ${l.score} / umbral ${l.threshold}  ${passStr}`,
-    boostedStr ? `⚡ ${boostedStr}` : '',
+    `[LUPA:M1A]  ${anchorStr}`,
     ``,
-    `  RSI height     : +${l.rsiScore}`,
-    `  Peak count     : +${l.peakScore}`,
-    `  Timing         : +${l.timingScore}`,
-    `  RSI slope 3b   : +${l.slopeScore}`,
-    `  Wick ratio     : +${l.wickScore}`,
-    `  RSI 4h dir     : +${l.rsi4hScore}`,
-    `  MACD combo A   : +${l.macdComboA}`,
-    `  Peak flip pen  : ${l.peakFlipPenalty > 0 ? '-' : ''}${l.peakFlipPenalty}`,
-    `  ─────────────────`,
-    `  Total          :  ${l.score}`,
+    `  Tier           : ${l.tierLabel ?? '—'}`,
+    `  capitalRatio   : ${l.capitalRatio?.toFixed(2) ?? '—'}`,
+    `  rsi1hNorm      : ${l.rsi1hNorm?.toFixed(1) ?? '—'}`,
     ``,
     `RSI 1h al signal : ${l.rsi1h.toFixed(1)}`,
-  ].filter(s => s !== undefined).join('\n');
+  ].join('\n');
 }
 
 function buildResultText(t: MatrixTrade): string {
   const fs = t.failureSwing;
-  const ico = t.result === 'TP' ? '✅' : '❌';
-  const resultStr = t.result === 'TP' ? 'TP ALCANZADO' : 'SL EJECUTADO';
+  const ico = t.result === 'TP' ? '✅' : t.result === 'LOCK' ? '🔒' : '❌';
+  const resultStr = t.result === 'TP' ? 'TP ALCANZADO' : t.result === 'LOCK' ? 'LOCK — GANANCIA PARCIAL' : 'SL EJECUTADO';
   const pnlSign = t.pnlPct >= 0 ? '+' : '';
   return [
     `[FAILURE SWING → ENTRADA]`,
@@ -171,7 +180,7 @@ function showTrade(idx: number) {
   const navLabel = document.getElementById('nav-label')!;
   const navDate  = document.getElementById('nav-date')!;
   const dirColor = t.direction === 'SHORT' ? 'text-cyan-400' : 'text-emerald-400';
-  const resColor = t.result === 'TP' ? 'text-emerald-400' : 'text-red-400';
+  const resColor = t.result === 'TP' ? 'text-emerald-400' : t.result === 'LOCK' ? 'text-yellow-400' : 'text-red-400';
   const pnlSign  = t.pnlPct >= 0 ? '+' : '';
   navLabel.innerHTML =
     `<span class="font-bold text-gray-300">#${t.id}</span> ` +
@@ -187,7 +196,7 @@ function showTrade(idx: number) {
   document.getElementById('console-result')!.textContent = buildResultText(t);
 
   const resDot = document.getElementById('result-dot')!;
-  resDot.className = `w-2 h-2 rounded-full ${t.result === 'TP' ? 'bg-emerald-400' : 'bg-red-400'}`;
+  resDot.className = `w-2 h-2 rounded-full ${t.result === 'TP' ? 'bg-emerald-400' : t.result === 'LOCK' ? 'bg-yellow-400' : 'bg-red-400'}`;
 
   if (chart) {
     const entryS = Math.floor(t.entryTs / 1000);
@@ -223,25 +232,27 @@ function buildMarkers(trades: MatrixTrade[]) {
     const exitS  = Math.floor(t.exitTs  / 1000) as LightweightCharts.UTCTimestamp;
     const isShort = t.direction === 'SHORT';
 
-    const isMechB = t.mechanism === 'B';
+    const isCima = t.mechanism === 'CIMA';
     const entryM: LightweightCharts.SeriesMarker<LightweightCharts.Time> = {
       time: entryS,
       position: isShort ? 'aboveBar' : 'belowBar',
-      color: isMechB ? '#a78bfa' : (isShort ? '#22d3ee' : '#34d399'),
+      color: isCima ? '#a78bfa' : (isShort ? '#22d3ee' : '#34d399'),
       shape: isShort ? 'arrowDown' : 'arrowUp',
-      text: `#${t.id} ${isMechB ? '⚡B' : ''} ${t.direction} $${t.entryPrice.toFixed(2)}`,
+      text: `#${t.id} ${isCima ? '[C]' : ''} ${t.direction} $${t.entryPrice.toFixed(2)}`,
     };
     if (isShort) markersShortEntry.push(entryM);
     else         markersLongEntry.push(entryM);
 
+    const exitColor = t.result === 'TP' ? '#34d399' : t.result === 'LOCK' ? '#facc15' : '#ef5350';
     const exitM: LightweightCharts.SeriesMarker<LightweightCharts.Time> = {
       time: exitS,
       position: isShort ? 'belowBar' : 'aboveBar',
-      color: t.result === 'TP' ? '#34d399' : '#ef5350',
+      color: exitColor,
       shape: 'circle',
       text: `#${t.id} ${t.result} $${t.exitPrice.toFixed(2)} (${t.pnlPct >= 0 ? '+' : ''}${t.pnlPct.toFixed(2)}%)`,
     };
     if (t.result === 'TP') markersTP.push(exitM);
+    else if (t.result === 'LOCK') markersTP.push(exitM);  // LOCK en capa TP (ganancia)
     else                   markersSL.push(exitM);
   }
 }
@@ -290,26 +301,28 @@ function updateStatsBar(trades: MatrixTrade[]) {
   bar.style.display = 'flex';
 
   const nTP   = trades.filter(t => t.result === 'TP').length;
+  const nLOCK = trades.filter(t => t.result === 'LOCK').length;
   const nSL   = trades.filter(t => t.result === 'SL').length;
-  const wr    = (nTP / trades.length * 100).toFixed(1);
+  const wr    = ((nTP + nLOCK) / trades.length * 100).toFixed(1);  // LOCK = ganancia
   const nIS   = trades.filter(t => t.isOos === 'IS').length;
   const nOOS  = trades.filter(t => t.isOos === 'OOS').length;
   const nS    = trades.filter(t => t.direction === 'SHORT').length;
   const nL    = trades.filter(t => t.direction === 'LONG').length;
-  const nA    = trades.filter(t => (t.mechanism ?? 'A') === 'A').length;
-  const nB    = trades.filter(t => t.mechanism === 'B').length;
-  const wrS   = nS ? (trades.filter(t => t.direction === 'SHORT' && t.result === 'TP').length / nS * 100).toFixed(0) : '—';
-  const wrL   = nL ? (trades.filter(t => t.direction === 'LONG'  && t.result === 'TP').length / nL * 100).toFixed(0) : '—';
-  const wrIS  = nIS  ? (trades.filter(t => t.isOos === 'IS'  && t.result === 'TP').length / nIS  * 100).toFixed(0) : '—';
-  const wrOOS = nOOS ? (trades.filter(t => t.isOos === 'OOS' && t.result === 'TP').length / nOOS * 100).toFixed(0) : '—';
-  const wrA   = nA ? (trades.filter(t => (t.mechanism ?? 'A') === 'A' && t.result === 'TP').length / nA * 100).toFixed(0) : '—';
-  const wrB   = nB ? (trades.filter(t => t.mechanism === 'B' && t.result === 'TP').length / nB * 100).toFixed(0) : '—';
+  const nA    = trades.filter(t => (t.mechanism ?? 'M1A') === 'M1A').length;
+  const nB    = trades.filter(t => t.mechanism === 'CIMA').length;
+  const isWin = (t: MatrixTrade) => t.result === 'TP' || t.result === 'LOCK';
+  const wrS   = nS ? (trades.filter(t => t.direction === 'SHORT' && isWin(t)).length / nS * 100).toFixed(0) : '—';
+  const wrL   = nL ? (trades.filter(t => t.direction === 'LONG'  && isWin(t)).length / nL * 100).toFixed(0) : '—';
+  const wrIS  = nIS  ? (trades.filter(t => t.isOos === 'IS'  && isWin(t)).length / nIS  * 100).toFixed(0) : '—';
+  const wrOOS = nOOS ? (trades.filter(t => t.isOos === 'OOS' && isWin(t)).length / nOOS * 100).toFixed(0) : '—';
+  const wrA   = nA ? (trades.filter(t => (t.mechanism ?? 'M1A') === 'M1A' && isWin(t)).length / nA * 100).toFixed(0) : '—';
+  const wrB   = nB ? (trades.filter(t => t.mechanism === 'CIMA' && isWin(t)).length / nB * 100).toFixed(0) : '—';
   const wrColor = +wr >= 65 ? 'text-emerald-400' : +wr >= 50 ? 'text-yellow-400' : 'text-red-400';
 
   bar.innerHTML = `
     <span class="text-gray-500 text-xs uppercase tracking-wide self-center">IC Matrix</span>
     <span>📊 <b>${trades.length}</b> trades · WR <b class="${wrColor}">${wr}%</b></span>
-    <span class="text-gray-500 text-xs">TP <b class="text-emerald-400">${nTP}</b> · SL <b class="text-red-400">${nSL}</b></span>
+    <span class="text-gray-500 text-xs">TP <b class="text-emerald-400">${nTP}</b> · 🔒 <b class="text-yellow-400">${nLOCK}</b> · SL <b class="text-red-400">${nSL}</b></span>
     <span class="text-gray-600">│</span>
     <span class="text-cyan-400">↓ SHORT <b>${nS}</b> · WR ${wrS}%</span>
     <span class="text-emerald-400">↑ LONG <b>${nL}</b> · WR ${wrL}%</span>
@@ -317,8 +330,8 @@ function updateStatsBar(trades: MatrixTrade[]) {
     <span class="text-gray-400">IS <b>${nIS}</b> · WR ${wrIS}%</span>
     <span class="text-indigo-400">OOS <b>${nOOS}</b> · WR ${wrOOS}%</span>
     <span class="text-gray-600">│</span>
-    <span class="text-gray-400">⚡A <b>${nA}</b> · WR ${wrA}%</span>
-    <span class="text-purple-400">⚡B <b>${nB}</b> · WR ${wrB}%</span>
+    <span class="text-gray-400">M1A <b>${nA}</b> · WR ${wrA}%</span>
+    <span class="text-purple-400">CIMA <b>${nB}</b> · WR ${wrB}%</span>
     ${lastData ? `<span class="text-gray-600 ml-auto text-xs font-mono">gen ${new Date(lastData.generatedAt).toLocaleDateString('es-AR')}</span>` : ''}
   `;
 }
@@ -341,9 +354,9 @@ function buildTable(trades: MatrixTrade[]) {
         cellStyle: (p: any) => ({ color: p.value === 'LONG' ? '#34d399' : '#22d3ee', fontWeight: '600' }) },
       { field: 'isOos',      headerName: 'IS/OOS',    width: 70,
         cellStyle: (p: any) => ({ color: p.value === 'OOS' ? '#818cf8' : '#9ca3af' }) },
-      { field: 'mechanism',  headerName: 'Mec',       width: 60,
-        valueFormatter: (p: any) => p.value ?? 'A',
-        cellStyle: (p: any) => ({ color: p.value === 'B' ? '#a78bfa' : '#475569', fontWeight: '600' }) },
+      { field: 'mechanism',  headerName: 'Mec',       width: 70,
+        valueFormatter: (p: any) => p.value ?? 'M1A',
+        cellStyle: (p: any) => ({ color: p.value === 'CIMA' ? '#a78bfa' : '#475569', fontWeight: '600' }) },
       { field: 'entryTs',    headerName: 'Entrada',   width: 145, sortable: true,
         valueFormatter: (p: any) => fmtDate(p.value) },
       { field: 'entryPrice', headerName: 'P.Entrada', width: 110,
@@ -351,7 +364,7 @@ function buildTable(trades: MatrixTrade[]) {
       { field: 'exitPrice',  headerName: 'P.Salida',  width: 110,
         valueFormatter: (p: any) => `$${(p.value as number)?.toFixed(3)}` },
       { field: 'result',     headerName: 'Resultado', width: 95,
-        cellStyle: (p: any) => ({ color: p.value === 'TP' ? '#34d399' : '#f87171' }) },
+        cellStyle: (p: any) => ({ color: p.value === 'TP' ? '#34d399' : p.value === 'LOCK' ? '#facc15' : '#f87171' }) },
       { field: 'pnlPct',     headerName: 'PnL %',     width: 90,  sortable: true,
         valueFormatter: (p: any) => {
           const v = p.value as number;
@@ -484,7 +497,7 @@ async function loadSymbol(symbol: string) {
       candlesRes.text(),
     ]);
 
-    const wins = data.trades.filter(t => t.result === 'TP').length;
+    const wins = data.trades.filter(t => t.result === 'TP' || t.result === 'LOCK').length;
     const wr   = data.trades.length ? (wins / data.trades.length * 100).toFixed(1) : '0';
     dot.className   = 'w-2 h-2 rounded-full bg-emerald-400';
     label.textContent = `${symbol} · ${data.trades.length} trades · WR ${wr}%`;
