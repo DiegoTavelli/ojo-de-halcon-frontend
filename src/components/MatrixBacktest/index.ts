@@ -21,6 +21,7 @@ interface MatrixTrade {
   isOos: 'IS' | 'OOS';
   direction: 'SHORT' | 'LONG';
   mechanism?: 'M1A' | 'CIMA';
+  icTableGateOk?: boolean;
   entryTs: number;
   exitTs: number;
   entryPrice: number;
@@ -66,6 +67,7 @@ let ro: ResizeObserver | null = null;
 /** '15m' = panorámica con todos los trades · '1m' = trigger real del trade actual */
 let viewMode: '15m' | '1m' = '15m';
 let candles15m: LightweightCharts.CandlestickData<LightweightCharts.UTCTimestamp>[] = [];
+let rsi15mAll: { time: LightweightCharts.UTCTimestamp; value: number }[] = [];
 
 let markersShortEntry: LightweightCharts.SeriesMarker<LightweightCharts.Time>[] = [];
 let markersLongEntry:  LightweightCharts.SeriesMarker<LightweightCharts.Time>[] = [];
@@ -73,7 +75,7 @@ let markersTP:         LightweightCharts.SeriesMarker<LightweightCharts.Time>[] 
 let markersSL:         LightweightCharts.SeriesMarker<LightweightCharts.Time>[] = [];
 
 type LayerKey = 'entries-short' | 'entries-long' | 'tp' | 'sl';
-type FilterKey = 'ALL' | 'IS' | 'OOS' | 'SHORT' | 'LONG' | 'MECH_A' | 'MECH_B';
+type FilterKey = 'ALL' | 'IS' | 'OOS' | 'SHORT' | 'LONG' | 'MECH_A' | 'MECH_B' | 'PROD';
 
 const vis: Record<LayerKey, boolean> = {
   'entries-short': true,
@@ -89,6 +91,28 @@ let navIdx = 0;
 let lastData: MatrixFile | null = null;
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
+
+function calcWilderRsi14(closes: number[]): number[] {
+  const out = new Array(closes.length).fill(NaN);
+  const period = 14;
+  if (closes.length < period + 1) return out;
+  let avgGain = 0, avgLoss = 0;
+  for (let i = 1; i <= period; i++) {
+    const d = closes[i] - closes[i - 1];
+    if (d >= 0) avgGain += d; else avgLoss += -d;
+  }
+  avgGain /= period; avgLoss /= period;
+  out[period] = avgLoss === 0 ? 100 : 100 - 100 / (1 + avgGain / avgLoss);
+  for (let i = period + 1; i < closes.length; i++) {
+    const d = closes[i] - closes[i - 1];
+    const gain = d >= 0 ? d : 0;
+    const loss = d < 0 ? -d : 0;
+    avgGain = (avgGain * (period - 1) + gain) / period;
+    avgLoss = (avgLoss * (period - 1) + loss) / period;
+    out[i] = avgLoss === 0 ? 100 : 100 - 100 / (1 + avgGain / avgLoss);
+  }
+  return out;
+}
 
 function fmtDate(tsMs: number) {
   return new Date(tsMs).toLocaleString('es-AR', {
@@ -109,6 +133,7 @@ function applyFilter(): MatrixTrade[] {
     if (activeFilter === 'LONG')   return t.direction === 'LONG';
     if (activeFilter === 'MECH_A') return (t.mechanism ?? 'M1A') === 'M1A';
     if (activeFilter === 'MECH_B') return t.mechanism === 'CIMA';
+    if (activeFilter === 'PROD')   return t.icTableGateOk === true;
     return true;
   }).filter(t => {
     if (!vis['entries-short'] && t.direction === 'SHORT') return false;
@@ -280,6 +305,75 @@ function render15mChart(t: MatrixTrade | undefined) {
   }
 
   markersHandle = LightweightCharts.createSeriesMarkers(candleSeries, getActiveMarkers());
+
+  // ── Panel RSI 15m ──────────────────────────────────────────────────────────
+  if (rsi15mAll.length) {
+    chart.applyOptions({ layout: { panes: { separatorColor: 'rgba(99,102,241,0.55)', separatorHoverColor: 'rgba(129,140,248,0.5)' } } });
+    const rsiPane15 = chart.addPane();
+    rsiPane15.setHeight(120);
+
+    const firstTs15 = rsi15mAll[0].time;
+    const lastTs15  = rsi15mAll[rsi15mAll.length - 1].time;
+
+    // Área de fondo (fill morado igual que 1m)
+    chart.addSeries(LightweightCharts.AreaSeries, {
+      topColor: 'rgba(126,87,194,0.13)', bottomColor: 'rgba(126,87,194,0.03)',
+      lineColor: 'transparent', priceScaleId: 'rsi15-bg',
+      lastValueVisible: false, priceLineVisible: false,
+    }, 1).setData([
+      { time: firstTs15 as LightweightCharts.UTCTimestamp, value: 70 },
+      { time: lastTs15  as LightweightCharts.UTCTimestamp, value: 70 },
+    ]);
+
+    // Ancla de escala (0-100)
+    const anchor15 = chart.addSeries(LightweightCharts.LineSeries, {
+      color: 'transparent', lineWidth: 1,
+      lastValueVisible: false, priceLineVisible: false,
+      priceScaleId: 'rsi15',
+    }, 1);
+    anchor15.setData([
+      { time: firstTs15 as LightweightCharts.UTCTimestamp, value: 0 },
+      { time: lastTs15  as LightweightCharts.UTCTimestamp, value: 100 },
+    ]);
+    anchor15.priceScale().applyOptions({ scaleMargins: { top: 0.0, bottom: 0.0 }, drawTicks: false });
+
+    // Líneas de nivel
+    for (const { price, color } of [
+      { price: 70, color: '#787B86' },
+      { price: 60, color: 'rgba(42,153,27,0.7)' },
+      { price: 50, color: 'rgba(120,123,134,0.4)' },
+      { price: 40, color: 'rgba(39,168,34,0.7)' },
+      { price: 30, color: '#787B86' },
+    ]) {
+      anchor15.createPriceLine({ price, color, lineWidth: 1, lineStyle: LightweightCharts.LineStyle.Solid, axisLabelVisible: false });
+    }
+
+    // RSI 15m (línea violeta)
+    const rsi15Series = chart.addSeries(LightweightCharts.LineSeries, {
+      color: '#7E57C2', lineWidth: 1,
+      lastValueVisible: false, priceLineVisible: false,
+      priceScaleId: 'rsi15',
+    }, 1);
+    rsi15Series.setData(rsi15mAll as LightweightCharts.LineData<LightweightCharts.UTCTimestamp>[]);
+
+    // Crosshair legend
+    chart.subscribeCrosshairMove(param => {
+      const leg = document.getElementById('rsi-crosshair-legend');
+      if (!leg) return;
+      const ts = param.time as number | undefined;
+      if (!ts || !param.point) { leg.classList.add('hidden'); return; }
+      const bisect = (arr: { time: number }[], t: number) => {
+        let lo = 0, hi = arr.length - 1;
+        while (lo < hi) { const mid = (lo + hi) >> 1; arr[mid].time < t ? lo = mid + 1 : hi = mid; }
+        return lo;
+      };
+      const i15 = bisect(rsi15mAll, ts);
+      const v15 = rsi15mAll[i15]?.value;
+      if (v15 === undefined) { leg.classList.add('hidden'); return; }
+      leg.classList.remove('hidden');
+      leg.innerHTML = `<span style="color:#7E57C2">RSI 15m: <b>${v15.toFixed(1)}</b></span>`;
+    });
+  }
 
   if (t) {
     const entryS = Math.floor(t.entryTs / 1000);
@@ -724,13 +818,18 @@ function buildChart(csvText: string, data: MatrixFile) {
   lastData  = data;
   viewMode  = '15m';
 
-  candles15m = csvText.trim().split('\n').slice(1).map(line => {
+  const rawBars = csvText.trim().split('\n').slice(1).map(line => {
     const [ts, o, h, l, c] = line.split(',');
-    return {
-      time: Math.floor(Number(ts) / 1000) as LightweightCharts.UTCTimestamp,
-      open: +o, high: +h, low: +l, close: +c,
-    };
+    return { tsMs: Number(ts), o: +o, h: +h, l: +l, c: +c };
   });
+  candles15m = rawBars.map(b => ({
+    time: Math.floor(b.tsMs / 1000) as LightweightCharts.UTCTimestamp,
+    open: b.o, high: b.h, low: b.l, close: b.c,
+  }));
+  const rsiValues = calcWilderRsi14(rawBars.map(b => b.c));
+  rsi15mAll = rawBars
+    .map((b, i) => ({ time: Math.floor(b.tsMs / 1000) as LightweightCharts.UTCTimestamp, value: rsiValues[i] }))
+    .filter(p => !isNaN(p.value));
 
   filteredTrades = applyFilter();
   buildMarkers(filteredTrades);
